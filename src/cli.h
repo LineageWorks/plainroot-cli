@@ -19,6 +19,8 @@ enum {
 
 bool cli_settings_arguments_valid(int argc, char **argv);
 bool cli_wallpaper_arguments_valid(int argc, char **argv);
+void cli_print_command_list(cli_output_format format);
+void cli_print_settings_list(cli_output_format format);
 int cli_run_settings(plainroot_settings_client *client, int argc, char **argv,
                      cli_output_format format);
 int cli_run_wallpaper(plainroot_settings_client *client, int argc, char **argv,

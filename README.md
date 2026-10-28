@@ -8,12 +8,18 @@ make D-Bus calls directly.
 ## Commands
 
 ```text
+plainroot-ctl [--json] list
+plainroot-ctl [--json] settings list
 plainroot-ctl [--json] settings get active-theme|color-scheme|default-output
 plainroot-ctl [--json] settings set active-theme|color-scheme|default-output VALUE
 plainroot-ctl [--json] wallpaper get OUTPUT
 plainroot-ctl [--json] wallpaper set OUTPUT ABSOLUTE_PATH
 plainroot-ctl [--json] wallpaper clear OUTPUT
 ```
+
+`list` prints the supported command tree. `settings list` prints the setting
+keys supported by the current typed settings-client API. Both commands support
+`--json` and do not require a running settings service.
 
 `wallpaper clear` removes the saved assignment for that output, allowing
 wallpaperd to use its configured fallback. Output names are stable Wayland

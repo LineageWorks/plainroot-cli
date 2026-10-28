@@ -24,6 +24,52 @@ static void write_json_string(FILE *stream, const char *value) {
   fputc('"', stream);
 }
 
+void cli_print_command_list(cli_output_format format) {
+  static const char *commands[] = {
+      "list", "settings list", "settings get KEY", "settings set KEY VALUE",
+      "wallpaper get OUTPUT", "wallpaper set OUTPUT ABS_PATH",
+      "wallpaper clear OUTPUT",
+  };
+
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"commands\":[", stdout);
+    for (size_t index = 0; index < sizeof(commands) / sizeof(commands[0]);
+         index++) {
+      if (index != 0) putchar(',');
+      write_json_string(stdout, commands[index]);
+    }
+    fputs("]}\n", stdout);
+    return;
+  }
+
+  puts("Available commands:");
+  for (size_t index = 0; index < sizeof(commands) / sizeof(commands[0]);
+       index++)
+    printf("  %s\n", commands[index]);
+}
+
+void cli_print_settings_list(cli_output_format format) {
+  static const char *settings[] = {
+      "active-theme", "color-scheme", "default-output",
+  };
+
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"settings\":[", stdout);
+    for (size_t index = 0; index < sizeof(settings) / sizeof(settings[0]);
+         index++) {
+      if (index != 0) putchar(',');
+      write_json_string(stdout, settings[index]);
+    }
+    fputs("]}\n", stdout);
+    return;
+  }
+
+  puts("Supported settings:");
+  for (size_t index = 0; index < sizeof(settings) / sizeof(settings[0]);
+       index++)
+    printf("  %s\n", settings[index]);
+}
+
 void cli_print_setting(cli_output_format format, const char *key,
                        const char *value, bool updated) {
   if (format == CLI_OUTPUT_JSON) {

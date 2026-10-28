@@ -11,6 +11,8 @@ static void print_usage(void) {
   puts("Usage: plainroot-ctl [--json] COMMAND\n"
        "\n"
        "Commands:\n"
+       "  list                              List all commands\n"
+       "  settings list                    List supported settings\n"
        "  settings get KEY                 Read a supported setting\n"
        "  settings set KEY VALUE           Update a supported setting\n"
        "  wallpaper get OUTPUT             Read an output wallpaper\n"
@@ -54,6 +56,14 @@ int main(int argc, char **argv) {
     return print_version(format);
   }
 
+  if (strcmp(argv[command_index], "list") == 0) {
+    if (command_index + 1 != argc)
+      return cli_print_error(format, CLI_EXIT_USAGE, "usage",
+                             "list does not accept arguments");
+    cli_print_command_list(format);
+    return CLI_EXIT_OK;
+  }
+
   char **command_args = argv + command_index + 1;
   int command_argc = argc - command_index - 1;
   bool settings = strcmp(argv[command_index], "settings") == 0;
@@ -67,6 +77,11 @@ int main(int argc, char **argv) {
   if (wallpaper && !cli_wallpaper_arguments_valid(command_argc, command_args))
     return cli_print_error(format, CLI_EXIT_USAGE, "usage",
                            "invalid wallpaper command; use --help for usage");
+
+  if (settings && strcmp(command_args[0], "list") == 0) {
+    cli_print_settings_list(format);
+    return CLI_EXIT_OK;
+  }
 
   client = plainroot_settings_client_create_v1(error, sizeof(error));
   if (client == NULL) {

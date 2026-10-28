@@ -9,6 +9,7 @@ static bool is_setting_key(const char *key) {
 }
 
 bool cli_settings_arguments_valid(int argc, char **argv) {
+  if (argc == 1 && strcmp(argv[0], "list") == 0) return true;
   if (argc == 2 && strcmp(argv[0], "get") == 0)
     return is_setting_key(argv[1]);
   if (argc == 3 && strcmp(argv[0], "set") == 0)
