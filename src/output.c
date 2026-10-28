@@ -1,0 +1,71 @@
+#include "cli.h"
+
+#include <stdio.h>
+
+static void write_json_string(FILE *stream, const char *value) {
+  const unsigned char *cursor = (const unsigned char *)value;
+  fputc('"', stream);
+  for (; *cursor != '\0'; cursor++) {
+    switch (*cursor) {
+      case '"': fputs("\\\"", stream); break;
+      case '\\': fputs("\\\\", stream); break;
+      case '\b': fputs("\\b", stream); break;
+      case '\f': fputs("\\f", stream); break;
+      case '\n': fputs("\\n", stream); break;
+      case '\r': fputs("\\r", stream); break;
+      case '\t': fputs("\\t", stream); break;
+      default:
+        if (*cursor < 0x20)
+          fprintf(stream, "\\u%04x", *cursor);
+        else
+          fputc(*cursor, stream);
+    }
+  }
+  fputc('"', stream);
+}
+
+void cli_print_setting(cli_output_format format, const char *key,
+                       const char *value, bool updated) {
+  if (format == CLI_OUTPUT_JSON) {
+    printf("{\"schema_version\":1,\"setting\":");
+    write_json_string(stdout, key);
+    fputs(",\"value\":", stdout);
+    write_json_string(stdout, value);
+    printf(",\"updated\":%s}\n", updated ? "true" : "false");
+    return;
+  }
+
+  if (updated)
+    printf("Updated %s: %s\n", key, value[0] == '\0' ? "<unset>" : value);
+  else
+    printf("%s: %s\n", key, value[0] == '\0' ? "<unset>" : value);
+}
+
+void cli_print_wallpaper(cli_output_format format, const char *output_name,
+                         const char *path, bool updated) {
+  if (format == CLI_OUTPUT_JSON) {
+    printf("{\"schema_version\":1,\"output\":");
+    write_json_string(stdout, output_name);
+    fputs(",\"wallpaper\":", stdout);
+    write_json_string(stdout, path);
+    printf(",\"updated\":%s}\n", updated ? "true" : "false");
+    return;
+  }
+
+  printf("%s wallpaper for %s: %s\n", updated ? "Updated" : "Wallpaper",
+         output_name, path[0] == '\0' ? "<unset>" : path);
+}
+
+int cli_print_error(cli_output_format format, int exit_code, const char *code,
+                    const char *message) {
+  if (format == CLI_OUTPUT_JSON) {
+    fprintf(stderr, "{\"schema_version\":1,\"error\":{\"code\":");
+    write_json_string(stderr, code);
+    fputs(",\"message\":", stderr);
+    write_json_string(stderr, message);
+    fputs("}}\n", stderr);
+  } else {
+    fprintf(stderr, "plainroot-ctl: %s\n", message);
+  }
+  return exit_code;
+}
