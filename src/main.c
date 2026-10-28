@@ -12,7 +12,7 @@ static void print_usage(void) {
        "\n"
        "Commands:\n"
        "  list                              List all commands\n"
-       "  settings list                    List supported settings\n"
+       "  settings list [--values]          List supported settings\n"
        "  settings get KEY                 Read a supported setting\n"
        "  settings set KEY VALUE           Update a supported setting\n"
        "  wallpaper get OUTPUT             Read an output wallpaper\n"
@@ -78,7 +78,8 @@ int main(int argc, char **argv) {
     return cli_print_error(format, CLI_EXIT_USAGE, "usage",
                            "invalid wallpaper command; use --help for usage");
 
-  if (settings && strcmp(command_args[0], "list") == 0) {
+  if (settings && command_argc == 1 &&
+      strcmp(command_args[0], "list") == 0) {
     cli_print_settings_list(format);
     return CLI_EXIT_OK;
   }
@@ -92,7 +93,9 @@ int main(int argc, char **argv) {
     return result;
   }
 
-  if (settings)
+  if (settings && strcmp(command_args[0], "list") == 0)
+    result = cli_run_settings_list(client, format);
+  else if (settings)
     result = cli_run_settings(client, command_argc, command_args, format);
   else
     result = cli_run_wallpaper(client, command_argc, command_args, format);

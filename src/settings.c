@@ -2,6 +2,10 @@
 
 #include <string.h>
 
+static const char *setting_keys[] = {
+    "active-theme", "color-scheme", "default-output",
+};
+
 static bool is_setting_key(const char *key) {
   return strcmp(key, "active-theme") == 0 ||
          strcmp(key, "color-scheme") == 0 ||
@@ -10,6 +14,9 @@ static bool is_setting_key(const char *key) {
 
 bool cli_settings_arguments_valid(int argc, char **argv) {
   if (argc == 1 && strcmp(argv[0], "list") == 0) return true;
+  if (argc == 2 && strcmp(argv[0], "list") == 0 &&
+      strcmp(argv[1], "--values") == 0)
+    return true;
   if (argc == 2 && strcmp(argv[0], "get") == 0)
     return is_setting_key(argv[1]);
   if (argc == 3 && strcmp(argv[0], "set") == 0)
@@ -55,6 +62,34 @@ static int report_result(cli_output_format format,
                            "value_too_large", error);
   return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "operation_failed",
                          error[0] == '\0' ? "settings operation failed" : error);
+}
+
+void cli_print_settings_list(cli_output_format format) {
+  cli_print_setting_keys(format, setting_keys,
+                         sizeof(setting_keys) / sizeof(setting_keys[0]));
+}
+
+int cli_run_settings_list(plainroot_settings_client *client,
+                          cli_output_format format) {
+  char values[sizeof(setting_keys) / sizeof(setting_keys[0])][4096] = {{0}};
+  char error[512] = {0};
+
+  for (size_t index = 0;
+       index < sizeof(setting_keys) / sizeof(setting_keys[0]); index++) {
+    plainroot_settings_result_v1 result = get_setting(
+        client, setting_keys[index], values[index], sizeof(values[index]),
+        error, sizeof(error));
+    int exit_code = report_result(format, result, error);
+    if (exit_code != CLI_EXIT_OK) return exit_code;
+  }
+
+  const char *value_pointers[sizeof(setting_keys) / sizeof(setting_keys[0])];
+  for (size_t index = 0;
+       index < sizeof(setting_keys) / sizeof(setting_keys[0]); index++)
+    value_pointers[index] = values[index];
+  cli_print_settings_values(format, setting_keys, value_pointers,
+                            sizeof(setting_keys) / sizeof(setting_keys[0]));
+  return CLI_EXIT_OK;
 }
 
 int cli_run_settings(plainroot_settings_client *client, int argc, char **argv,

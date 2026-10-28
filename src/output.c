@@ -26,7 +26,8 @@ static void write_json_string(FILE *stream, const char *value) {
 
 void cli_print_command_list(cli_output_format format) {
   static const char *commands[] = {
-      "list", "settings list", "settings get KEY", "settings set KEY VALUE",
+      "list", "settings list [--values]", "settings get KEY",
+      "settings set KEY VALUE",
       "wallpaper get OUTPUT", "wallpaper set OUTPUT ABS_PATH",
       "wallpaper clear OUTPUT",
   };
@@ -48,26 +49,43 @@ void cli_print_command_list(cli_output_format format) {
     printf("  %s\n", commands[index]);
 }
 
-void cli_print_settings_list(cli_output_format format) {
-  static const char *settings[] = {
-      "active-theme", "color-scheme", "default-output",
-  };
-
+void cli_print_setting_keys(cli_output_format format, const char *const *keys,
+                            size_t count) {
   if (format == CLI_OUTPUT_JSON) {
     fputs("{\"schema_version\":1,\"settings\":[", stdout);
-    for (size_t index = 0; index < sizeof(settings) / sizeof(settings[0]);
-         index++) {
+    for (size_t index = 0; index < count; index++) {
       if (index != 0) putchar(',');
-      write_json_string(stdout, settings[index]);
+      write_json_string(stdout, keys[index]);
     }
     fputs("]}\n", stdout);
     return;
   }
 
   puts("Supported settings:");
-  for (size_t index = 0; index < sizeof(settings) / sizeof(settings[0]);
-       index++)
-    printf("  %s\n", settings[index]);
+  for (size_t index = 0; index < count; index++)
+    printf("  %s\n", keys[index]);
+}
+
+void cli_print_settings_values(cli_output_format format,
+                               const char *const *keys,
+                               const char *const *values, size_t count) {
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"settings\":[", stdout);
+    for (size_t index = 0; index < count; index++) {
+      if (index != 0) putchar(',');
+      fputs("{\"key\":", stdout);
+      write_json_string(stdout, keys[index]);
+      fputs(",\"value\":", stdout);
+      write_json_string(stdout, values[index]);
+      putchar('}');
+    }
+    fputs("]}\n", stdout);
+    return;
+  }
+
+  for (size_t index = 0; index < count; index++)
+    printf("%s: %s\n", keys[index],
+           values[index][0] == '\0' ? "<unset>" : values[index]);
 }
 
 void cli_print_setting(cli_output_format format, const char *key,
