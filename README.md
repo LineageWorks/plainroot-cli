@@ -1,9 +1,11 @@
 # plainroot-cli
 
-`plainroot-cli` provides `plainroot-ctl`, a command-line client for PlainrootDE
-services. The initial release reads and updates settings through the typed
-`plainroot-settings-client` API. It does not access the settings database or
-make D-Bus calls directly.
+`plainroot-cli` provides `plainroot-ctl`, the command-line entry point for
+PlainrootDE desktop operations. It reads and updates supported settings through
+the typed `plainroot-settings-client` API; it does not access the settings
+database or make D-Bus calls directly. Consumer commands should call their
+owning typed operation APIs through CLI adapters. Consumer apps and services
+must not depend on `plainroot-ctl`.
 
 ## Commands
 
@@ -21,7 +23,9 @@ plainroot-ctl [--json] wallpaper clear OUTPUT
 `list` prints the supported command tree. `settings list` prints the setting
 keys supported by the current typed settings-client API. Add `--values` to
 read and print each key's current value; this requires the settings service.
-Data commands accept `--json` before the command name for JSON output.
+Currently, data commands accept `--json` before the command name for JSON
+output. The command position and error-path behavior are being standardized;
+see the [CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md).
 
 `wallpaper clear` removes the saved assignment for that output, allowing
 wallpaperd to use its configured fallback. Output names are stable Wayland
@@ -29,8 +33,15 @@ names such as `eDP-1`. Setting a wallpaper requires an absolute path.
 
 Text output is the default. `--json` emits UTF-8 JSON objects with
 `schema_version: 1`; errors go to standard error. Exit codes are `0` for
-success, `2` for invalid command arguments, `3` when the session settings
-service cannot be reached, and `4` when a service operation fails.
+success, `2` for invalid command arguments, `3` when a session D-Bus client
+cannot be created, and `4` when a settings operation fails. The current client
+does not yet distinguish a missing settings service from other D-Bus call
+failures; see the roadmap for the planned typed error categories.
+
+`wallpaper set` saves a per-output wallpaper assignment; it does not generate
+or apply a wallpaper-derived theme and does not confirm that wallpaperd has
+displayed the image. Full Appearance operations will be separate commands that
+share the same typed implementation as the Appearance GUI.
 
 The service must be available on the current user's session D-Bus. The
 installed D-Bus activation service can start `plainroot-settingsd` on demand.
@@ -44,9 +55,11 @@ just build
 just run-ctl --help
 ```
 
-The executable links against `plainroot-settings-client`. Its current command
-surface is limited to operations already exposed by that typed API; additional
-settings commands should be added to the client API before they are added here.
+The executable currently links against `plainroot-settings-client`. Its
+settings command surface is limited to operations exposed by that typed API;
+add service functionality there before adding corresponding CLI behavior. See
+the [PlainrootDE CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md)
+for the planned command registry, JSON contract, and Appearance integration.
 
 ## License
 
