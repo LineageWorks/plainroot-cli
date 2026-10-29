@@ -22,7 +22,11 @@ plainroot-ctl [--json] wallpaper clear OUTPUT
 
 `list` prints the supported command tree. `settings list` prints the setting
 keys supported by the current typed settings-client API. Add `--values` to
-read and print each key's current value; this requires the settings service.
+read and print the current values of exactly `active-theme`, `color-scheme`,
+and `default-output`; this requires the settings service. These values are read
+separately, not as one atomic snapshot. Per-output wallpaper assignments use
+the separate `wallpaper` commands.
+
 Currently, data commands accept `--json` before the command name for JSON
 output. The command position and error-path behavior are being standardized;
 see the [CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md).
@@ -31,12 +35,33 @@ see the [CLI and consumer integration roadmap](https://github.com/LineageWorks/p
 wallpaperd to use its configured fallback. Output names are stable Wayland
 names such as `eDP-1`. Setting a wallpaper requires an absolute path.
 
+Command arguments that are passed to settingsd must be valid UTF-8. Stable
+output names follow the service's ASCII identifier rules and are limited to
+255 bytes.
+
 Text output is the default. `--json` emits UTF-8 JSON objects with
 `schema_version: 1`; errors go to standard error. Exit codes are `0` for
 success, `2` for invalid command arguments, `3` when a session D-Bus client
 cannot be created, and `4` when a settings operation fails. The current client
 does not yet distinguish a missing settings service from other D-Bus call
 failures; see the roadmap for the planned typed error categories.
+
+Empty string values represent unset selections: human output shows
+`<unset>`, while JSON keeps the value as `""`. Use these commands to clear
+selections or wallpaper assignments:
+
+```sh
+plainroot-ctl settings set active-theme ""
+plainroot-ctl settings set default-output ""
+plainroot-ctl wallpaper clear OUTPUT
+```
+
+`color-scheme` has no unset value; it accepts `prefer-light`, `prefer-dark`, or
+`default`.
+
+The `updated` field in successful set/clear JSON responses means the write
+request was accepted. It does not indicate whether the stored value differed
+from its previous value. Human output's `Updated` wording has the same meaning.
 
 `wallpaper set` saves a per-output wallpaper assignment; it does not generate
 or apply a wallpaper-derived theme and does not confirm that wallpaperd has

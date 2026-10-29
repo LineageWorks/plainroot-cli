@@ -1,5 +1,6 @@
 #include "cli.h"
 
+#include <glib.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -21,6 +22,12 @@ static void print_usage(void) {
        "\n"
        "Setting keys: active-theme, color-scheme, default-output\n"
        "Use --json for schema_version 1 JSON output.");
+}
+
+static bool command_arguments_are_valid_utf8(int argc, char **argv) {
+  for (int index = 0; index < argc; index++)
+    if (!g_utf8_validate(argv[index], -1, NULL)) return false;
+  return true;
 }
 
 static int print_version(cli_output_format format) {
@@ -66,6 +73,9 @@ int main(int argc, char **argv) {
 
   char **command_args = argv + command_index + 1;
   int command_argc = argc - command_index - 1;
+  if (!command_arguments_are_valid_utf8(command_argc, command_args))
+    return cli_print_error(format, CLI_EXIT_USAGE, "invalid_utf8",
+                           "command arguments must be valid UTF-8");
   bool settings = strcmp(argv[command_index], "settings") == 0;
   bool wallpaper = strcmp(argv[command_index], "wallpaper") == 0;
   if (!settings && !wallpaper)

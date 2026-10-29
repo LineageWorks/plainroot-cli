@@ -12,6 +12,7 @@ project(
 )
 
 settings_client_dep = dependency('plainroot-settings-client', version: '>= 0.1.0')
+glib_dep = dependency('glib-2.0', version: '>= 2.66')
 
 executable(
   'plainroot-ctl',
@@ -22,7 +23,7 @@ executable(
     'src/wallpaper.c',
   ],
   include_directories: include_directories('src'),
-  dependencies: settings_client_dep,
+  dependencies: [settings_client_dep, glib_dep],
   c_args: ['-DPLAINROOT_CLI_VERSION="' + meson.project_version() + '"'],
   install: true,
 )
