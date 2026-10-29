@@ -22,8 +22,27 @@ static int report_result(cli_output_format format,
   if (result == PLAINROOT_SETTINGS_RESULT_BUFFER_TOO_SMALL)
     return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
                            "value_too_large", error);
-  return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "operation_failed",
-                         error[0] == '\0' ? "wallpaper operation failed" : error);
+  if (result == PLAINROOT_SETTINGS_RESULT_SERVICE_UNAVAILABLE)
+    return cli_print_error(
+        format, CLI_EXIT_SERVICE_UNAVAILABLE, "service_unavailable",
+        error[0] == '\0' ? "settings service is unavailable" : error);
+  if (result == PLAINROOT_SETTINGS_RESULT_TIMEOUT)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "timeout",
+                           error[0] == '\0' ? "wallpaper request timed out"
+                                             : error);
+  if (result == PLAINROOT_SETTINGS_RESULT_PERMISSION_DENIED)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
+                           "permission_denied",
+                           error[0] == '\0' ? "wallpaper change was denied"
+                                             : error);
+  if (result == PLAINROOT_SETTINGS_RESULT_STORAGE_FAILURE)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
+                           "storage_failure",
+                           error[0] == '\0' ? "wallpaper storage failed"
+                                             : error);
+  return cli_print_error(
+      format, CLI_EXIT_OPERATION_FAILED, "operation_failed",
+      error[0] == '\0' ? "wallpaper operation failed" : error);
 }
 
 int cli_run_wallpaper(plainroot_settings_client *client, int argc, char **argv,

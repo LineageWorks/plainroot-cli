@@ -23,9 +23,10 @@ plainroot-ctl [--json] wallpaper clear OUTPUT
 `list` prints the supported command tree. `settings list` prints the setting
 keys supported by the current typed settings-client API. Add `--values` to
 read and print the current values of exactly `active-theme`, `color-scheme`,
-and `default-output`; this requires the settings service. These values are read
-separately, not as one atomic snapshot. Per-output wallpaper assignments use
-the separate `wallpaper` commands.
+and `default-output`; this requires the settings service. The service returns
+these three values as one snapshot. Per-output wallpaper assignments use the
+separate `wallpaper` commands; there is no command to enumerate every assigned
+output yet.
 
 Currently, data commands accept `--json` before the command name for JSON
 output. The command position and error-path behavior are being standardized;
@@ -42,9 +43,10 @@ output names follow the service's ASCII identifier rules and are limited to
 Text output is the default. `--json` emits UTF-8 JSON objects with
 `schema_version: 1`; errors go to standard error. Exit codes are `0` for
 success, `2` for invalid command arguments, `3` when a session D-Bus client
-cannot be created, and `4` when a settings operation fails. The current client
-does not yet distinguish a missing settings service from other D-Bus call
-failures; see the roadmap for the planned typed error categories.
+cannot reach the settings service, and `4` for timeout, permission, storage,
+or other operation failures. JSON errors carry stable codes such as
+`service_unavailable`, `timeout`, `permission_denied`, and `storage_failure`;
+human-readable D-Bus details may vary by environment.
 
 Empty string values represent unset selections: human output shows
 `<unset>`, while JSON keeps the value as `""`. Use these commands to clear

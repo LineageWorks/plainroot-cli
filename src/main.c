@@ -39,10 +39,33 @@ static int print_version(cli_output_format format) {
   return CLI_EXIT_OK;
 }
 
+static int client_creation_exit_code(plainroot_settings_result_v1 result) {
+  if (result == PLAINROOT_SETTINGS_RESULT_SERVICE_UNAVAILABLE)
+    return CLI_EXIT_SERVICE_UNAVAILABLE;
+  if (result == PLAINROOT_SETTINGS_RESULT_INVALID_ARGUMENT)
+    return CLI_EXIT_USAGE;
+  return CLI_EXIT_OPERATION_FAILED;
+}
+
+static const char *client_creation_error_code(
+    plainroot_settings_result_v1 result) {
+  if (result == PLAINROOT_SETTINGS_RESULT_SERVICE_UNAVAILABLE)
+    return "service_unavailable";
+  if (result == PLAINROOT_SETTINGS_RESULT_TIMEOUT) return "timeout";
+  if (result == PLAINROOT_SETTINGS_RESULT_INVALID_ARGUMENT)
+    return "invalid_argument";
+  if (result == PLAINROOT_SETTINGS_RESULT_PERMISSION_DENIED)
+    return "permission_denied";
+  if (result == PLAINROOT_SETTINGS_RESULT_STORAGE_FAILURE)
+    return "storage_failure";
+  return "operation_failed";
+}
+
 int main(int argc, char **argv) {
   int command_index = 1;
   cli_output_format format = CLI_OUTPUT_TEXT;
   plainroot_settings_client *client;
+  plainroot_settings_result_v1 settings_result;
   char error[512] = {0};
   int result;
 
@@ -94,10 +117,12 @@ int main(int argc, char **argv) {
     return CLI_EXIT_OK;
   }
 
-  client = plainroot_settings_client_create_v1(error, sizeof(error));
+  client = plainroot_settings_client_create_with_result_v1(
+      error, sizeof(error), &settings_result);
   if (client == NULL) {
     result = cli_print_error(
-        format, CLI_EXIT_SERVICE_UNAVAILABLE, "service_unavailable",
+        format, client_creation_exit_code(settings_result),
+        client_creation_error_code(settings_result),
         error[0] == '\0' ? "could not connect to the session settings service"
                          : error);
     return result;

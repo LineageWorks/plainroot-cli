@@ -60,8 +60,27 @@ static int report_result(cli_output_format format,
   if (result == PLAINROOT_SETTINGS_RESULT_BUFFER_TOO_SMALL)
     return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
                            "value_too_large", error);
-  return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "operation_failed",
-                         error[0] == '\0' ? "settings operation failed" : error);
+  if (result == PLAINROOT_SETTINGS_RESULT_SERVICE_UNAVAILABLE)
+    return cli_print_error(
+        format, CLI_EXIT_SERVICE_UNAVAILABLE, "service_unavailable",
+        error[0] == '\0' ? "settings service is unavailable" : error);
+  if (result == PLAINROOT_SETTINGS_RESULT_TIMEOUT)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "timeout",
+                           error[0] == '\0' ? "settings request timed out"
+                                             : error);
+  if (result == PLAINROOT_SETTINGS_RESULT_PERMISSION_DENIED)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
+                           "permission_denied",
+                           error[0] == '\0' ? "settings change was denied"
+                                             : error);
+  if (result == PLAINROOT_SETTINGS_RESULT_STORAGE_FAILURE)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
+                           "storage_failure",
+                           error[0] == '\0' ? "settings storage failed"
+                                             : error);
+  return cli_print_error(
+      format, CLI_EXIT_OPERATION_FAILED, "operation_failed",
+      error[0] == '\0' ? "settings operation failed" : error);
 }
 
 void cli_print_settings_list(cli_output_format format) {
@@ -73,15 +92,15 @@ int cli_run_settings_list(plainroot_settings_client *client,
                           cli_output_format format) {
   char values[sizeof(setting_keys) / sizeof(setting_keys[0])][4096] = {{0}};
   char error[512] = {0};
-
-  for (size_t index = 0;
-       index < sizeof(setting_keys) / sizeof(setting_keys[0]); index++) {
-    plainroot_settings_result_v1 result = get_setting(
-        client, setting_keys[index], values[index], sizeof(values[index]),
-        error, sizeof(error));
-    int exit_code = report_result(format, result, error);
-    if (exit_code != CLI_EXIT_OK) return exit_code;
-  }
+  plainroot_settings_result_v1 result =
+      plainroot_settings_client_get_selection_snapshot_v1(
+          client,
+          values[0], sizeof(values[0]),
+          values[1], sizeof(values[1]),
+          values[2], sizeof(values[2]),
+          error, sizeof(error));
+  int exit_code = report_result(format, result, error);
+  if (exit_code != CLI_EXIT_OK) return exit_code;
 
   const char *value_pointers[sizeof(setting_keys) / sizeof(setting_keys[0])];
   for (size_t index = 0;
