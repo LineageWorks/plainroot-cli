@@ -30,6 +30,7 @@ int cli_run_wallpaper(plainroot_settings_client *client, int argc, char **argv,
                       cli_output_format format) {
   (void)argc;
   char path[4096] = {0};
+  const char *result_path = path;
   char error[512] = {0};
   bool updated = strcmp(argv[0], "set") == 0 ||
                  strcmp(argv[0], "clear") == 0;
@@ -43,11 +44,11 @@ int cli_run_wallpaper(plainroot_settings_client *client, int argc, char **argv,
     result = plainroot_settings_client_set_wallpaper_for_output_v1(
         client, argv[1], new_path, error, sizeof(error));
     if (result == PLAINROOT_SETTINGS_RESULT_OK)
-      memcpy(path, new_path, strlen(new_path) + 1);
+      result_path = new_path;
   }
 
   int exit_code = report_result(format, result, error);
   if (exit_code != CLI_EXIT_OK) return exit_code;
-  cli_print_wallpaper(format, argv[1], path, updated);
+  cli_print_wallpaper(format, argv[1], result_path, updated);
   return CLI_EXIT_OK;
 }
