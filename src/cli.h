@@ -64,6 +64,11 @@ void cli_print_appearance_apply_result(
     const char *theme_id, const char *output_name,
     const plainroot_appearance_apply_report_v1 *report,
     const char *error_code, const char *message, const char *detail);
+void cli_print_appearance_wallpapers(
+    cli_output_format format, uint32_t requested_location,
+    const plainroot_appearance_wallpaper_v1 *wallpapers, size_t count);
+int cli_run_appearance_wallpapers(int argc, char *const argv[],
+                                  cli_output_format format);
 #endif
 
 #endif

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 08:12+0200\n"
+"POT-Creation-Date: 2026-10-31 08:27+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -79,133 +79,145 @@ msgstr "Путь к изображению обоев."
 msgid "Read the current values of the supported settings."
 msgstr "Показать текущие значения поддерживаемых настроек."
 
-#: src/commands.c:47 src/commands.c:67
+#: src/commands.c:50
+msgid "Filter wallpapers by location."
+msgstr "Фильтровать обои по расположению."
+
+#: src/commands.c:57 src/commands.c:77
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "Источник палитры: nord, solarized или wallpaper."
 
-#: src/commands.c:51 src/commands.c:71
+#: src/commands.c:61 src/commands.c:81
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr ""
 "Абсолютный путь к изображению обоев; обязателен для источника wallpaper."
 
-#: src/commands.c:53 src/commands.c:73
+#: src/commands.c:63 src/commands.c:83
 msgid "Generated color variant."
 msgstr "Вариант цветовой схемы."
 
-#: src/commands.c:57 src/commands.c:77
+#: src/commands.c:67 src/commands.c:87
 msgid "Generated visual style profile."
 msgstr "Профиль визуального стиля."
 
-#: src/commands.c:61 src/commands.c:81
+#: src/commands.c:71 src/commands.c:91
 msgid "Wallpaper color extraction strategy."
 msgstr "Способ извлечения цветов из обоев."
 
-#: src/commands.c:85
+#: src/commands.c:95
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "Стабильное имя выхода; для wallpaper при отсутствии используется сохранённый "
 "выход по умолчанию."
 
-#: src/commands.c:90
+#: src/commands.c:100
 msgid "List available commands."
 msgstr "Показать список доступных команд."
 
-#: src/commands.c:91
+#: src/commands.c:101
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "Показать команды и их описания без подключения к settingsd."
 
-#: src/commands.c:94
+#: src/commands.c:104
 msgid "Show command metadata."
 msgstr "Показать метаданные команд."
 
-#: src/commands.c:95
+#: src/commands.c:105
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 "Показать пути команд, типы аргументов, варианты выбора, параметры и описания."
 
-#: src/commands.c:98
+#: src/commands.c:108
 msgid "Show command help."
 msgstr "Показать справку по командам."
 
-#: src/commands.c:99
+#: src/commands.c:109
 msgid "Show general help or help for a command or command group."
 msgstr "Показать общую справку или справку по команде либо группе команд."
 
-#: src/commands.c:102
+#: src/commands.c:112
 msgid "Show the client version."
 msgstr "Показать версию клиента."
 
-#: src/commands.c:102
+#: src/commands.c:112
 msgid "Print the plainroot-ctl version."
 msgstr "Вывести версию plainroot-ctl."
 
-#: src/commands.c:105
+#: src/commands.c:115
 msgid "List supported settings."
 msgstr "Показать список поддерживаемых настроек."
 
-#: src/commands.c:106
+#: src/commands.c:116
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 "Показать ключи поддерживаемых настроек или прочитать их текущие значения."
 
-#: src/commands.c:111
+#: src/commands.c:121
 msgid "Read a setting."
 msgstr "Прочитать настройку."
 
-#: src/commands.c:111
+#: src/commands.c:121
 msgid "Read one supported setting value."
 msgstr "Прочитать значение одной поддерживаемой настройки."
 
-#: src/commands.c:116
+#: src/commands.c:126
 msgid "Update a setting."
 msgstr "Изменить настройку."
 
-#: src/commands.c:116
+#: src/commands.c:126
 msgid "Store one supported setting value."
 msgstr "Сохранить значение поддерживаемой настройки."
 
-#: src/commands.c:121
+#: src/commands.c:131
 msgid "Read an output wallpaper."
 msgstr "Прочитать обои для выхода."
 
-#: src/commands.c:122
+#: src/commands.c:132
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "Прочитать сохраненное назначение обоев для одного выхода."
 
-#: src/commands.c:127
+#: src/commands.c:137
 msgid "Set an output wallpaper."
 msgstr "Установить обои для выхода."
 
-#: src/commands.c:128
+#: src/commands.c:138
 msgid "Save an absolute wallpaper path for one output."
 msgstr "Сохранить абсолютный путь к обоям для одного выхода."
 
-#: src/commands.c:133
+#: src/commands.c:143
 msgid "Clear an output wallpaper."
 msgstr "Очистить обои для выхода."
 
-#: src/commands.c:134
+#: src/commands.c:144
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "Удалить сохраненное назначение обоев для одного выхода."
 
-#: src/commands.c:140
+#: src/commands.c:150
 msgid "Preview a generated appearance."
 msgstr "Предварительно просмотреть оформление."
 
-#: src/commands.c:141
+#: src/commands.c:151
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr "Создать снимок темы без применения и подключения к settingsd."
 
-#: src/commands.c:147
+#: src/commands.c:157
 msgid "Apply a generated appearance."
 msgstr "Применить оформление."
 
-#: src/commands.c:148
+#: src/commands.c:158
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr "Создать файлы темы и обновить settingsd, не открывая окно."
 
-#: src/commands.c:421
+#: src/commands.c:164
+msgid "List available wallpapers."
+msgstr "Показать доступные обои."
+
+#: src/commands.c:165
+msgid "List wallpapers discovered in home or system locations."
+msgstr "Показать обои из пользовательских и системных каталогов."
+
+#: src/commands.c:442
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "Команды оформления недоступны в этой сборке."
@@ -498,6 +510,41 @@ msgstr "Не удалось применить оформление"
 #, c-format
 msgid "Output"
 msgstr "Выход"
+
+#: src/appearance_output.c:245
+#, c-format
+msgid "Home"
+msgstr "Пользовательские"
+
+#: src/appearance_output.c:247
+#, c-format
+msgid "System"
+msgstr "Системные"
+
+#: src/appearance_output.c:248
+#, c-format
+msgid "Unknown"
+msgstr "Неизвестно"
+
+#: src/appearance_output.c:275
+#, c-format
+msgid "No wallpapers were found."
+msgstr "Обои не найдены."
+
+#: src/appearance_output.c:278
+#, c-format
+msgid "Available wallpapers: %zu\n"
+msgstr "Доступные обои: %zu\n"
+
+#: src/appearance_wallpapers.c:9
+#, c-format
+msgid "Could not list available wallpapers."
+msgstr "Не удалось вывести список доступных обоев."
+
+#: src/appearance_wallpapers.c:39
+#, c-format
+msgid "Not enough memory to list wallpapers."
+msgstr "Недостаточно памяти для вывода списка обоев."
 
 #, c-format
 #~ msgid "Details"

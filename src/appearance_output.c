@@ -230,3 +230,55 @@ void cli_print_appearance_apply_result(
     fprintf(stream, "%s\n", message);
   }
 }
+
+static const char *wallpaper_location_id(uint32_t location) {
+  switch (location) {
+    case PLAINROOT_APPEARANCE_WALLPAPER_LOCATION_HOME_V1: return "home";
+    case PLAINROOT_APPEARANCE_WALLPAPER_LOCATION_SYSTEM_V1: return "system";
+    default: return "all";
+  }
+}
+
+static const char *wallpaper_location_label(uint32_t location) {
+  switch (location) {
+    case PLAINROOT_APPEARANCE_WALLPAPER_LOCATION_HOME_V1:
+      return CLI_TR("Home");
+    case PLAINROOT_APPEARANCE_WALLPAPER_LOCATION_SYSTEM_V1:
+      return CLI_TR("System");
+    default: return CLI_TR("Unknown");
+  }
+}
+
+void cli_print_appearance_wallpapers(
+    cli_output_format format, uint32_t requested_location,
+    const plainroot_appearance_wallpaper_v1 *wallpapers, size_t count) {
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"operation\":\"appearance.wallpapers\",\"location\":", stdout);
+    cli_write_json_string(stdout, wallpaper_location_id(requested_location));
+    fputs(",\"wallpapers\":[", stdout);
+    for (size_t index = 0; index < count; index++) {
+      if (index != 0) fputc(',', stdout);
+      fputs("{\"path\":", stdout);
+      cli_write_json_string(stdout, wallpapers[index].path);
+      fputs(",\"label\":", stdout);
+      cli_write_json_string(stdout, wallpapers[index].label);
+      fputs(",\"location\":", stdout);
+      cli_write_json_string(
+          stdout, wallpaper_location_id(wallpapers[index].location));
+      fputc('}', stdout);
+    }
+    fputs("]}\n", stdout);
+    return;
+  }
+
+  if (count == 0) {
+    printf("%s\n", CLI_TR("No wallpapers were found."));
+    return;
+  }
+  printf(CLI_TR("Available wallpapers: %zu\n"), count);
+  for (size_t index = 0; index < count; index++) {
+    printf("%s: %s\n", wallpaper_location_label(wallpapers[index].location),
+           wallpapers[index].label);
+    printf("  %s\n", wallpapers[index].path);
+  }
+}

@@ -23,6 +23,7 @@ plainroot-ctl [--json] wallpaper set OUTPUT ABS_PATH
 plainroot-ctl [--json] wallpaper clear OUTPUT
 plainroot-ctl [--json] appearance preview --source SOURCE [OPTIONS]
 plainroot-ctl [--json] appearance apply --source SOURCE [OPTIONS]
+plainroot-ctl [--json] appearance wallpapers [--location all|system|home]
 ```
 
 `list` prints the command tree. `describe` returns registry metadata, including
@@ -123,6 +124,20 @@ ID, optional output, and per-target statuses (`not_attempted`, `succeeded`,
 localized message in the standard error object. Built-in palette applications
 report `output: null`; wallpaper applications report the explicit or saved
 default output.
+
+`appearance wallpapers` lists images discovered in the Appearance wallpaper
+catalog. It defaults to all catalog locations. `--location system` searches
+`/usr/share/backgrounds`;
+`--location home` searches `$HOME/Pictures`, `$XDG_PICTURES_DIR`, and the
+optional `$PLAINROOT_APPEARANCE_WALLPAPER_DIR`. JSON reports each path, display
+label, and its `home` or `system` location. Manually assigned images outside
+these catalog directories are not included.
+
+```sh
+plainroot-ctl appearance wallpapers
+plainroot-ctl appearance wallpapers --location home
+plainroot-ctl --json appearance wallpapers --location system
+```
 
 The `updated` field in successful set/clear JSON responses means the write
 request was accepted. It does not indicate whether the stored value differed

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 08:12+0200\n"
+"POT-Creation-Date: 2026-10-31 08:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,128 +71,140 @@ msgstr ""
 msgid "Read the current values of the supported settings."
 msgstr ""
 
-#: src/commands.c:47 src/commands.c:67
-msgid "Palette source: nord, solarized, or wallpaper."
-msgstr ""
-
-#: src/commands.c:51 src/commands.c:71
-msgid "Absolute wallpaper image path; required for wallpaper source."
-msgstr ""
-
-#: src/commands.c:53 src/commands.c:73
-msgid "Generated color variant."
+#: src/commands.c:50
+msgid "Filter wallpapers by location."
 msgstr ""
 
 #: src/commands.c:57 src/commands.c:77
-msgid "Generated visual style profile."
+msgid "Palette source: nord, solarized, or wallpaper."
 msgstr ""
 
 #: src/commands.c:61 src/commands.c:81
+msgid "Absolute wallpaper image path; required for wallpaper source."
+msgstr ""
+
+#: src/commands.c:63 src/commands.c:83
+msgid "Generated color variant."
+msgstr ""
+
+#: src/commands.c:67 src/commands.c:87
+msgid "Generated visual style profile."
+msgstr ""
+
+#: src/commands.c:71 src/commands.c:91
 msgid "Wallpaper color extraction strategy."
 msgstr ""
 
-#: src/commands.c:85
+#: src/commands.c:95
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 
-#: src/commands.c:90
+#: src/commands.c:100
 msgid "List available commands."
 msgstr ""
 
-#: src/commands.c:91
+#: src/commands.c:101
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr ""
 
-#: src/commands.c:94
+#: src/commands.c:104
 msgid "Show command metadata."
 msgstr ""
 
-#: src/commands.c:95
+#: src/commands.c:105
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 
-#: src/commands.c:98
+#: src/commands.c:108
 msgid "Show command help."
 msgstr ""
 
-#: src/commands.c:99
+#: src/commands.c:109
 msgid "Show general help or help for a command or command group."
 msgstr ""
 
-#: src/commands.c:102
+#: src/commands.c:112
 msgid "Show the client version."
 msgstr ""
 
-#: src/commands.c:102
+#: src/commands.c:112
 msgid "Print the plainroot-ctl version."
 msgstr ""
 
-#: src/commands.c:105
+#: src/commands.c:115
 msgid "List supported settings."
 msgstr ""
 
-#: src/commands.c:106
+#: src/commands.c:116
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 
-#: src/commands.c:111
+#: src/commands.c:121
 msgid "Read a setting."
 msgstr ""
 
-#: src/commands.c:111
+#: src/commands.c:121
 msgid "Read one supported setting value."
 msgstr ""
 
-#: src/commands.c:116
+#: src/commands.c:126
 msgid "Update a setting."
 msgstr ""
 
-#: src/commands.c:116
+#: src/commands.c:126
 msgid "Store one supported setting value."
 msgstr ""
 
-#: src/commands.c:121
+#: src/commands.c:131
 msgid "Read an output wallpaper."
 msgstr ""
 
-#: src/commands.c:122
+#: src/commands.c:132
 msgid "Read the saved wallpaper assignment for one output."
 msgstr ""
 
-#: src/commands.c:127
+#: src/commands.c:137
 msgid "Set an output wallpaper."
 msgstr ""
 
-#: src/commands.c:128
+#: src/commands.c:138
 msgid "Save an absolute wallpaper path for one output."
 msgstr ""
 
-#: src/commands.c:133
+#: src/commands.c:143
 msgid "Clear an output wallpaper."
 msgstr ""
 
-#: src/commands.c:134
+#: src/commands.c:144
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr ""
 
-#: src/commands.c:140
+#: src/commands.c:150
 msgid "Preview a generated appearance."
 msgstr ""
 
-#: src/commands.c:141
+#: src/commands.c:151
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr ""
 
-#: src/commands.c:147
+#: src/commands.c:157
 msgid "Apply a generated appearance."
 msgstr ""
 
-#: src/commands.c:148
+#: src/commands.c:158
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr ""
 
-#: src/commands.c:421
+#: src/commands.c:164
+msgid "List available wallpapers."
+msgstr ""
+
+#: src/commands.c:165
+msgid "List wallpapers discovered in home or system locations."
+msgstr ""
+
+#: src/commands.c:442
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr ""
@@ -482,4 +494,39 @@ msgstr ""
 #: src/appearance_output.c:222
 #, c-format
 msgid "Output"
+msgstr ""
+
+#: src/appearance_output.c:245
+#, c-format
+msgid "Home"
+msgstr ""
+
+#: src/appearance_output.c:247
+#, c-format
+msgid "System"
+msgstr ""
+
+#: src/appearance_output.c:248
+#, c-format
+msgid "Unknown"
+msgstr ""
+
+#: src/appearance_output.c:275
+#, c-format
+msgid "No wallpapers were found."
+msgstr ""
+
+#: src/appearance_output.c:278
+#, c-format
+msgid "Available wallpapers: %zu\n"
+msgstr ""
+
+#: src/appearance_wallpapers.c:9
+#, c-format
+msgid "Could not list available wallpapers."
+msgstr ""
+
+#: src/appearance_wallpapers.c:39
+#, c-format
+msgid "Not enough memory to list wallpapers."
 msgstr ""

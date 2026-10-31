@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 08:12+0200\n"
+"POT-Creation-Date: 2026-10-31 08:27+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -71,129 +71,141 @@ msgstr "נתיב לתמונת הרקע."
 msgid "Read the current values of the supported settings."
 msgstr "קריאת הערכים הנוכחיים של ההגדרות הנתמכות."
 
-#: src/commands.c:47 src/commands.c:67
+#: src/commands.c:50
+msgid "Filter wallpapers by location."
+msgstr "סינון תמונות רקע לפי מיקום."
+
+#: src/commands.c:57 src/commands.c:77
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "מקור לוח הצבעים: nord, solarized או wallpaper."
 
-#: src/commands.c:51 src/commands.c:71
+#: src/commands.c:61 src/commands.c:81
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr "נתיב מוחלט לתמונת הרקע; נדרש עבור המקור wallpaper."
 
-#: src/commands.c:53 src/commands.c:73
+#: src/commands.c:63 src/commands.c:83
 msgid "Generated color variant."
 msgstr "גרסת הצבעים שנוצרה."
 
-#: src/commands.c:57 src/commands.c:77
+#: src/commands.c:67 src/commands.c:87
 msgid "Generated visual style profile."
 msgstr "פרופיל הסגנון שנוצר."
 
-#: src/commands.c:61 src/commands.c:81
+#: src/commands.c:71 src/commands.c:91
 msgid "Wallpaper color extraction strategy."
 msgstr "שיטת חילוץ הצבעים מתמונת הרקע."
 
-#: src/commands.c:85
+#: src/commands.c:95
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "שם מסך יציב; עבור wallpaper נעשה שימוש במסך ברירת המחדל השמור אם לא צוין מסך."
 
-#: src/commands.c:90
+#: src/commands.c:100
 msgid "List available commands."
 msgstr "הצגת הפקודות הזמינות."
 
-#: src/commands.c:91
+#: src/commands.c:101
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "הצגת פקודות והתקצירים שלהן ללא התחברות אל settingsd."
 
-#: src/commands.c:94
+#: src/commands.c:104
 msgid "Show command metadata."
 msgstr "הצגת פרטי הפקודות."
 
-#: src/commands.c:95
+#: src/commands.c:105
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr "הצגת נתיבי פקודות, סוגי ארגומנטים, בחירות, אפשרויות ותיאורים."
 
-#: src/commands.c:98
+#: src/commands.c:108
 msgid "Show command help."
 msgstr "הצגת עזרה לפקודות."
 
-#: src/commands.c:99
+#: src/commands.c:109
 msgid "Show general help or help for a command or command group."
 msgstr "הצגת עזרה כללית או עזרה לפקודה או לקבוצת פקודות."
 
-#: src/commands.c:102
+#: src/commands.c:112
 msgid "Show the client version."
 msgstr "הצגת גרסת הלקוח."
 
-#: src/commands.c:102
+#: src/commands.c:112
 msgid "Print the plainroot-ctl version."
 msgstr "הדפסת הגרסה של plainroot-ctl."
 
-#: src/commands.c:105
+#: src/commands.c:115
 msgid "List supported settings."
 msgstr "הצגת ההגדרות הנתמכות."
 
-#: src/commands.c:106
+#: src/commands.c:116
 msgid "List the supported setting keys, or read their current values."
 msgstr "הצגת מפתחות ההגדרות הנתמכות או קריאת הערכים הנוכחיים שלהן."
 
-#: src/commands.c:111
+#: src/commands.c:121
 msgid "Read a setting."
 msgstr "קריאת הגדרה."
 
-#: src/commands.c:111
+#: src/commands.c:121
 msgid "Read one supported setting value."
 msgstr "קריאת הערך של הגדרה נתמכת אחת."
 
-#: src/commands.c:116
+#: src/commands.c:126
 msgid "Update a setting."
 msgstr "עדכון הגדרה."
 
-#: src/commands.c:116
+#: src/commands.c:126
 msgid "Store one supported setting value."
 msgstr "שמירת ערך של הגדרה נתמכת."
 
-#: src/commands.c:121
+#: src/commands.c:131
 msgid "Read an output wallpaper."
 msgstr "קריאת תמונת הרקע של פלט."
 
-#: src/commands.c:122
+#: src/commands.c:132
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "קריאת שיוך תמונת הרקע השמור עבור פלט אחד."
 
-#: src/commands.c:127
+#: src/commands.c:137
 msgid "Set an output wallpaper."
 msgstr "הגדרת תמונת רקע לפלט."
 
-#: src/commands.c:128
+#: src/commands.c:138
 msgid "Save an absolute wallpaper path for one output."
 msgstr "שמירת נתיב מוחלט לתמונת רקע עבור פלט אחד."
 
-#: src/commands.c:133
+#: src/commands.c:143
 msgid "Clear an output wallpaper."
 msgstr "ניקוי תמונת הרקע של פלט."
 
-#: src/commands.c:134
+#: src/commands.c:144
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "הסרת שיוך תמונת הרקע השמור עבור פלט אחד."
 
-#: src/commands.c:140
+#: src/commands.c:150
 msgid "Preview a generated appearance."
 msgstr "תצוגה מקדימה של מראה שנוצר."
 
-#: src/commands.c:141
+#: src/commands.c:151
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr "יצירת תמונת מצב של ערכת הנושא בלי להחיל אותה או להתחבר אל settingsd."
 
-#: src/commands.c:147
+#: src/commands.c:157
 msgid "Apply a generated appearance."
 msgstr "החלת מראה שנוצר."
 
-#: src/commands.c:148
+#: src/commands.c:158
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr "יצירת קובצי ערכת הנושא ועדכון settingsd בלי לפתוח חלון."
 
-#: src/commands.c:421
+#: src/commands.c:164
+msgid "List available wallpapers."
+msgstr "הצגת תמונות הרקע הזמינות."
+
+#: src/commands.c:165
+msgid "List wallpapers discovered in home or system locations."
+msgstr "הצגת תמונות רקע שנמצאו במיקומי המשתמש או המערכת."
+
+#: src/commands.c:442
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "פקודות המראה אינן זמינות בבנייה זו."
@@ -484,6 +496,41 @@ msgstr "החלת המראה נכשלה"
 #, c-format
 msgid "Output"
 msgstr "מסך"
+
+#: src/appearance_output.c:245
+#, c-format
+msgid "Home"
+msgstr "משתמש"
+
+#: src/appearance_output.c:247
+#, c-format
+msgid "System"
+msgstr "מערכת"
+
+#: src/appearance_output.c:248
+#, c-format
+msgid "Unknown"
+msgstr "לא ידוע"
+
+#: src/appearance_output.c:275
+#, c-format
+msgid "No wallpapers were found."
+msgstr "לא נמצאו תמונות רקע."
+
+#: src/appearance_output.c:278
+#, c-format
+msgid "Available wallpapers: %zu\n"
+msgstr "תמונות רקע זמינות: %zu\n"
+
+#: src/appearance_wallpapers.c:9
+#, c-format
+msgid "Could not list available wallpapers."
+msgstr "לא ניתן להציג את תמונות הרקע הזמינות."
+
+#: src/appearance_wallpapers.c:39
+#, c-format
+msgid "Not enough memory to list wallpapers."
+msgstr "אין מספיק זיכרון להצגת תמונות הרקע."
 
 #, c-format
 #~ msgid "Details"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 08:12+0200\n"
+"POT-Creation-Date: 2026-10-31 08:27+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -76,140 +76,152 @@ msgstr "Pfad zum Hintergrundbild."
 msgid "Read the current values of the supported settings."
 msgstr "Aktuelle Werte der unterstützten Einstellungen lesen."
 
-#: src/commands.c:47 src/commands.c:67
+#: src/commands.c:50
+msgid "Filter wallpapers by location."
+msgstr "Hintergrundbilder nach Speicherort filtern."
+
+#: src/commands.c:57 src/commands.c:77
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "Palettenquelle: nord, solarized oder wallpaper."
 
-#: src/commands.c:51 src/commands.c:71
+#: src/commands.c:61 src/commands.c:81
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr ""
 "Absoluter Pfad zum Hintergrundbild; für die Quelle wallpaper erforderlich."
 
-#: src/commands.c:53 src/commands.c:73
+#: src/commands.c:63 src/commands.c:83
 msgid "Generated color variant."
 msgstr "Erzeugte Farbvariante."
 
-#: src/commands.c:57 src/commands.c:77
+#: src/commands.c:67 src/commands.c:87
 msgid "Generated visual style profile."
 msgstr "Erzeugtes Stilprofil."
 
-#: src/commands.c:61 src/commands.c:81
+#: src/commands.c:71 src/commands.c:91
 msgid "Wallpaper color extraction strategy."
 msgstr "Methode zur Farbermittlung aus dem Hintergrundbild."
 
-#: src/commands.c:85
+#: src/commands.c:95
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "Stabiler Ausgabename; bei wallpaper wird andernfalls die gespeicherte "
 "Standardausgabe verwendet."
 
-#: src/commands.c:90
+#: src/commands.c:100
 msgid "List available commands."
 msgstr "Verfügbare Befehle auflisten."
 
-#: src/commands.c:91
+#: src/commands.c:101
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "Befehle und Kurzbeschreibungen ohne Verbindung zu settingsd auflisten."
 
-#: src/commands.c:94
+#: src/commands.c:104
 msgid "Show command metadata."
 msgstr "Befehlsmetadaten anzeigen."
 
-#: src/commands.c:95
+#: src/commands.c:105
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 "Befehlspfade, Argumenttypen, Auswahlmöglichkeiten, Optionen und "
 "Beschreibungen anzeigen."
 
-#: src/commands.c:98
+#: src/commands.c:108
 msgid "Show command help."
 msgstr "Befehlshilfe anzeigen."
 
-#: src/commands.c:99
+#: src/commands.c:109
 msgid "Show general help or help for a command or command group."
 msgstr ""
 "Allgemeine Hilfe oder Hilfe zu einem Befehl beziehungsweise einer "
 "Befehlsgruppe anzeigen."
 
-#: src/commands.c:102
+#: src/commands.c:112
 msgid "Show the client version."
 msgstr "Clientversion anzeigen."
 
-#: src/commands.c:102
+#: src/commands.c:112
 msgid "Print the plainroot-ctl version."
 msgstr "Die Version von plainroot-ctl ausgeben."
 
-#: src/commands.c:105
+#: src/commands.c:115
 msgid "List supported settings."
 msgstr "Unterstützte Einstellungen auflisten."
 
-#: src/commands.c:106
+#: src/commands.c:116
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 "Unterstützte Einstellungsschlüssel auflisten oder ihre aktuellen Werte lesen."
 
-#: src/commands.c:111
+#: src/commands.c:121
 msgid "Read a setting."
 msgstr "Einstellung lesen."
 
-#: src/commands.c:111
+#: src/commands.c:121
 msgid "Read one supported setting value."
 msgstr "Den Wert einer unterstützten Einstellung lesen."
 
-#: src/commands.c:116
+#: src/commands.c:126
 msgid "Update a setting."
 msgstr "Einstellung ändern."
 
-#: src/commands.c:116
+#: src/commands.c:126
 msgid "Store one supported setting value."
 msgstr "Den Wert einer unterstützten Einstellung speichern."
 
-#: src/commands.c:121
+#: src/commands.c:131
 msgid "Read an output wallpaper."
 msgstr "Hintergrundbild eines Ausgabegeräts lesen."
 
-#: src/commands.c:122
+#: src/commands.c:132
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "Die gespeicherte Hintergrundbildzuweisung eines Ausgabegeräts lesen."
 
-#: src/commands.c:127
+#: src/commands.c:137
 msgid "Set an output wallpaper."
 msgstr "Hintergrundbild eines Ausgabegeräts festlegen."
 
-#: src/commands.c:128
+#: src/commands.c:138
 msgid "Save an absolute wallpaper path for one output."
 msgstr "Einen absoluten Hintergrundbildpfad für ein Ausgabegerät speichern."
 
-#: src/commands.c:133
+#: src/commands.c:143
 msgid "Clear an output wallpaper."
 msgstr "Hintergrundbildzuweisung eines Ausgabegeräts entfernen."
 
-#: src/commands.c:134
+#: src/commands.c:144
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "Die gespeicherte Hintergrundbildzuweisung eines Ausgabegeräts löschen."
 
-#: src/commands.c:140
+#: src/commands.c:150
 msgid "Preview a generated appearance."
 msgstr "Ein erzeugtes Erscheinungsbild anzeigen."
 
-#: src/commands.c:141
+#: src/commands.c:151
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr ""
 "Ein Theme-Abbild erstellen, ohne es anzuwenden oder settingsd zu "
 "kontaktieren."
 
-#: src/commands.c:147
+#: src/commands.c:157
 msgid "Apply a generated appearance."
 msgstr "Ein erzeugtes Erscheinungsbild anwenden."
 
-#: src/commands.c:148
+#: src/commands.c:158
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr ""
 "Theme-Dateien erstellen und settingsd aktualisieren, ohne ein Fenster zu "
 "öffnen."
 
-#: src/commands.c:421
+#: src/commands.c:164
+msgid "List available wallpapers."
+msgstr "Verfügbare Hintergrundbilder auflisten."
+
+#: src/commands.c:165
+msgid "List wallpapers discovered in home or system locations."
+msgstr "Hintergrundbilder aus Benutzer- und Systemverzeichnissen auflisten."
+
+#: src/commands.c:442
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "Appearance-Befehle sind in diesem Build nicht verfügbar."
@@ -507,6 +519,41 @@ msgstr "Erscheinungsbild konnte nicht angewendet werden"
 #, c-format
 msgid "Output"
 msgstr "Ausgabe"
+
+#: src/appearance_output.c:245
+#, c-format
+msgid "Home"
+msgstr "Benutzer"
+
+#: src/appearance_output.c:247
+#, c-format
+msgid "System"
+msgstr "System"
+
+#: src/appearance_output.c:248
+#, c-format
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: src/appearance_output.c:275
+#, c-format
+msgid "No wallpapers were found."
+msgstr "Es wurden keine Hintergrundbilder gefunden."
+
+#: src/appearance_output.c:278
+#, c-format
+msgid "Available wallpapers: %zu\n"
+msgstr "Verfügbare Hintergrundbilder: %zu\n"
+
+#: src/appearance_wallpapers.c:9
+#, c-format
+msgid "Could not list available wallpapers."
+msgstr "Verfügbare Hintergrundbilder konnten nicht aufgelistet werden."
+
+#: src/appearance_wallpapers.c:39
+#, c-format
+msgid "Not enough memory to list wallpapers."
+msgstr "Nicht genügend Speicher zum Auflisten der Hintergrundbilder."
 
 #, c-format
 #~ msgid "Details"

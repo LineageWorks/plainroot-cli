@@ -43,6 +43,16 @@ static const char *const appearance_profile_choices[] = {
 static const char *const appearance_strategy_choices[] = {
     "balanced", "dominant", "vivid",
 };
+static const char *const appearance_wallpaper_location_choices[] = {
+    "all", "system", "home",
+};
+static const cli_option_metadata appearance_wallpapers_options[] = {
+    {"--location", CLI_N("Filter wallpapers by location."), "LOCATION",
+     "enum", appearance_wallpaper_location_choices,
+     sizeof(appearance_wallpaper_location_choices) /
+         sizeof(appearance_wallpaper_location_choices[0]),
+     false},
+};
 static const cli_option_metadata appearance_preview_options[] = {
     {"--source", CLI_N("Palette source: nord, solarized, or wallpaper."),
      "SOURCE", "enum", appearance_source_choices,
@@ -149,6 +159,14 @@ static const cli_command commands[] = {
      NULL, 0, appearance_apply_options,
      sizeof(appearance_apply_options) / sizeof(appearance_apply_options[0]),
      CLI_COMMAND_APPEARANCE_APPLY},
+    {"appearance wallpapers",
+     "plainroot-ctl [--json] appearance wallpapers [--location all|system|home]",
+     CLI_N("List available wallpapers."),
+     CLI_N("List wallpapers discovered in home or system locations."),
+     NULL, 0, appearance_wallpapers_options,
+     sizeof(appearance_wallpapers_options) /
+         sizeof(appearance_wallpapers_options[0]),
+     CLI_COMMAND_APPEARANCE_WALLPAPERS},
 };
 
 size_t cli_command_count(void) {
@@ -413,7 +431,10 @@ int cli_execute_command(plainroot_settings_client *client,
     }
     case CLI_COMMAND_APPEARANCE_PREVIEW:
     case CLI_COMMAND_APPEARANCE_APPLY:
+    case CLI_COMMAND_APPEARANCE_WALLPAPERS:
 #if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
+      if (command->action == CLI_COMMAND_APPEARANCE_WALLPAPERS)
+        return cli_run_appearance_wallpapers(argc, argv, format);
       return cli_run_appearance(client, command->action, argc, argv, format);
 #else
       return cli_print_error(

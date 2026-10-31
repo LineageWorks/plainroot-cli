@@ -35,7 +35,11 @@ cli_sources = [
 cli_dependencies = [settings_client_dep, i18n_dep, glib_dep]
 cli_c_args = ['-DPLAINROOT_CLI_VERSION="' + meson.project_version() + '"']
 if appearance_cli_enabled
-  cli_sources += ['src/appearance.c', 'src/appearance_output.c']
+  cli_sources += [
+    'src/appearance.c',
+    'src/appearance_output.c',
+    'src/appearance_wallpapers.c',
+  ]
   cli_dependencies += [appearance_operations_dep, image_dep]
   cli_c_args += ['-DPLAINROOT_CLI_APPEARANCE_ENABLED=1']
 endif
