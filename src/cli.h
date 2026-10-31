@@ -6,6 +6,9 @@
 
 #include <plainroot/settings/client.h>
 #include <plainroot/i18n/i18n.h>
+#if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
+#include <plainroot/appearance/operations.h>
+#endif
 
 #define CLI_N(message) message
 #define CLI_TR(message) plainroot_i18n_gettext_v1("plainroot-cli", message)
@@ -49,5 +52,18 @@ int cli_print_error(cli_output_format format, int exit_code, const char *code,
                     const char *message);
 int cli_report_settings_result(cli_output_format format,
                                plainroot_settings_result_v1 result);
+#if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
+void cli_print_appearance_preview(
+    cli_output_format format,
+    const plainroot_appearance_selection_v1 *selection,
+    const plainroot_appearance_theme_snapshot_v1 *theme,
+    const char *theme_id);
+void cli_print_appearance_apply_result(
+    cli_output_format format, bool succeeded,
+    const plainroot_appearance_selection_v1 *selection,
+    const char *theme_id, const char *output_name,
+    const plainroot_appearance_apply_report_v1 *report,
+    const char *error_code, const char *message, const char *detail);
+#endif
 
 #endif

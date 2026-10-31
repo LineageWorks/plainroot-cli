@@ -14,6 +14,8 @@ typedef enum {
   CLI_COMMAND_WALLPAPER_GET,
   CLI_COMMAND_WALLPAPER_SET,
   CLI_COMMAND_WALLPAPER_CLEAR,
+  CLI_COMMAND_APPEARANCE_PREVIEW,
+  CLI_COMMAND_APPEARANCE_APPLY,
 } cli_command_action;
 
 typedef struct {
@@ -28,6 +30,11 @@ typedef struct {
 typedef struct {
   const char *name;
   const char *description;
+  const char *value_name;
+  const char *value_type;
+  const char *const *choices;
+  size_t choice_count;
+  bool required;
 } cli_option_metadata;
 
 typedef struct {
@@ -56,5 +63,10 @@ bool cli_command_needs_service(const cli_command *command, int argc,
 int cli_execute_command(plainroot_settings_client *client,
                         const cli_command *command, int argc,
                         char *const argv[], cli_output_format format);
+#if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
+int cli_run_appearance(plainroot_settings_client *client,
+                       cli_command_action action, int argc,
+                       char *const argv[], cli_output_format format);
+#endif
 
 #endif

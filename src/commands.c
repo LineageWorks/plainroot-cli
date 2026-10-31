@@ -1,5 +1,6 @@
 #include "commands.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 static const char *const setting_key_choices[] = {
@@ -29,7 +30,60 @@ static const cli_argument_metadata wallpaper_set_arguments[] = {
      true},
 };
 static const cli_option_metadata settings_list_options[] = {
-    {"--values", CLI_N("Read the current values of the supported settings.")},
+    {"--values", CLI_N("Read the current values of the supported settings."),
+     NULL, NULL, NULL, 0, false},
+};
+static const char *const appearance_source_choices[] = {
+    "nord", "solarized", "wallpaper",
+};
+static const char *const appearance_variant_choices[] = {"light", "dark"};
+static const char *const appearance_profile_choices[] = {
+    "default", "retro", "modern", "compact",
+};
+static const char *const appearance_strategy_choices[] = {
+    "balanced", "dominant", "vivid",
+};
+static const cli_option_metadata appearance_preview_options[] = {
+    {"--source", CLI_N("Palette source: nord, solarized, or wallpaper."),
+     "SOURCE", "enum", appearance_source_choices,
+     sizeof(appearance_source_choices) / sizeof(appearance_source_choices[0]),
+     true},
+    {"--wallpaper", CLI_N("Absolute wallpaper image path; required for wallpaper source."),
+     "ABS_PATH", "absolute-path", NULL, 0, false},
+    {"--variant", CLI_N("Generated color variant."), "VARIANT", "enum",
+     appearance_variant_choices,
+     sizeof(appearance_variant_choices) / sizeof(appearance_variant_choices[0]),
+     false},
+    {"--profile", CLI_N("Generated visual style profile."), "PROFILE", "enum",
+     appearance_profile_choices,
+     sizeof(appearance_profile_choices) / sizeof(appearance_profile_choices[0]),
+     false},
+    {"--strategy", CLI_N("Wallpaper color extraction strategy."), "STRATEGY",
+     "enum", appearance_strategy_choices,
+     sizeof(appearance_strategy_choices) / sizeof(appearance_strategy_choices[0]),
+     false},
+};
+static const cli_option_metadata appearance_apply_options[] = {
+    {"--source", CLI_N("Palette source: nord, solarized, or wallpaper."),
+     "SOURCE", "enum", appearance_source_choices,
+     sizeof(appearance_source_choices) / sizeof(appearance_source_choices[0]),
+     true},
+    {"--wallpaper", CLI_N("Absolute wallpaper image path; required for wallpaper source."),
+     "ABS_PATH", "absolute-path", NULL, 0, false},
+    {"--variant", CLI_N("Generated color variant."), "VARIANT", "enum",
+     appearance_variant_choices,
+     sizeof(appearance_variant_choices) / sizeof(appearance_variant_choices[0]),
+     false},
+    {"--profile", CLI_N("Generated visual style profile."), "PROFILE", "enum",
+     appearance_profile_choices,
+     sizeof(appearance_profile_choices) / sizeof(appearance_profile_choices[0]),
+     false},
+    {"--strategy", CLI_N("Wallpaper color extraction strategy."), "STRATEGY",
+     "enum", appearance_strategy_choices,
+     sizeof(appearance_strategy_choices) / sizeof(appearance_strategy_choices[0]),
+     false},
+    {"--output", CLI_N("Stable output name; uses the saved default for wallpaper source when omitted."),
+     "OUTPUT", "output-name", NULL, 0, false},
 };
 
 static const cli_command commands[] = {
@@ -81,6 +135,20 @@ static const cli_command commands[] = {
      output_argument,
      sizeof(output_argument) / sizeof(output_argument[0]),
      NULL, 0, CLI_COMMAND_WALLPAPER_CLEAR},
+    {"appearance preview",
+     "plainroot-ctl [--json] appearance preview --source SOURCE [OPTIONS]",
+     CLI_N("Preview a generated appearance."),
+     CLI_N("Generate a theme snapshot without applying it or contacting settingsd."),
+     NULL, 0, appearance_preview_options,
+     sizeof(appearance_preview_options) / sizeof(appearance_preview_options[0]),
+     CLI_COMMAND_APPEARANCE_PREVIEW},
+    {"appearance apply",
+     "plainroot-ctl [--json] appearance apply --source SOURCE [OPTIONS]",
+     CLI_N("Apply a generated appearance."),
+     CLI_N("Generate theme files and update settingsd without opening a window."),
+     NULL, 0, appearance_apply_options,
+     sizeof(appearance_apply_options) / sizeof(appearance_apply_options[0]),
+     CLI_COMMAND_APPEARANCE_APPLY},
 };
 
 size_t cli_command_count(void) {
@@ -159,13 +227,11 @@ bool cli_command_path_matches_query(const cli_command *command, int argc,
   return path_matches_words(command->path, argc, argv);
 }
 
-static bool argument_matches(const cli_argument_metadata *argument,
-                             const char *value) {
-  if (argument->type != NULL &&
-      strcmp(argument->type, "absolute-path") == 0)
+static bool value_matches(const char *type, const char *const *choices,
+                          size_t choice_count, const char *value) {
+  if (type != NULL && strcmp(type, "absolute-path") == 0)
     return value[0] == '/';
-  if (argument->type != NULL &&
-      strcmp(argument->type, "output-name") == 0) {
+  if (type != NULL && strcmp(type, "output-name") == 0) {
     const size_t length = strlen(value);
     if (length == 0 || length > 255) return false;
     for (const unsigned char *cursor = (const unsigned char *)value;
@@ -176,12 +242,30 @@ static bool argument_matches(const cli_argument_metadata *argument,
             *cursor == '_' || *cursor == '.' || *cursor == ':'))
         return false;
   }
-  if (argument->choice_count > 0) {
-    for (size_t index = 0; index < argument->choice_count; index++)
-      if (strcmp(value, argument->choices[index]) == 0) return true;
+  if (choice_count > 0) {
+    for (size_t index = 0; index < choice_count; index++)
+      if (strcmp(value, choices[index]) == 0) return true;
     return false;
   }
   return true;
+}
+
+static bool argument_matches(const cli_argument_metadata *argument,
+                             const char *value) {
+  return value_matches(argument->type, argument->choices,
+                       argument->choice_count, value);
+}
+
+static const cli_option_metadata *find_option(const cli_command *command,
+                                               const char *name,
+                                               size_t *option_index) {
+  for (size_t index = 0; index < command->option_count; index++) {
+    if (strcmp(name, command->options[index].name) == 0) {
+      if (option_index != NULL) *option_index = index;
+      return &command->options[index];
+    }
+  }
+  return NULL;
 }
 
 bool cli_command_arguments_valid(const cli_command *command, int argc,
@@ -191,39 +275,67 @@ bool cli_command_arguments_valid(const cli_command *command, int argc,
       command->action == CLI_COMMAND_HELP)
     return cli_command_query_valid(argc, argv);
 
+  bool *option_seen = command->option_count == 0
+                          ? NULL
+                          : calloc(command->option_count, sizeof(bool));
+  if (command->option_count > 0 && option_seen == NULL) return false;
   size_t positional_count = 0;
   for (int index = 0; index < argc; index++) {
-    bool recognized_option = false;
-    for (size_t option = 0; option < command->option_count; option++) {
-      if (strcmp(argv[index], command->options[option].name) == 0) {
-        for (int previous = 0; previous < index; previous++)
-          if (strcmp(argv[previous], argv[index]) == 0) return false;
-        recognized_option = true;
-        break;
-      }
+    size_t option_index = 0;
+    const cli_option_metadata *option =
+        find_option(command, argv[index], &option_index);
+    if (option == NULL) {
+      positional_count++;
+      continue;
     }
-    if (!recognized_option) positional_count++;
+    if (option_seen[option_index]) {
+      free(option_seen);
+      return false;
+    }
+    option_seen[option_index] = true;
+    if (option->value_name != NULL) {
+      if (index + 1 >= argc ||
+          !value_matches(option->value_type, option->choices,
+                         option->choice_count, argv[index + 1])) {
+        free(option_seen);
+        return false;
+      }
+      index++;
+    }
   }
   size_t required_count = 0;
   for (size_t index = 0; index < command->argument_count; index++)
     if (command->arguments[index].required) required_count++;
   if (positional_count < required_count ||
-      positional_count > command->argument_count)
+      positional_count > command->argument_count) {
+    free(option_seen);
     return false;
+  }
+  for (size_t index = 0; index < command->option_count; index++) {
+    if (command->options[index].required && !option_seen[index]) {
+      free(option_seen);
+      return false;
+    }
+  }
   size_t argument_index = 0;
   for (int index = 0; index < argc; index++) {
-    bool recognized_option = false;
-    for (size_t option = 0; option < command->option_count; option++)
-      if (strcmp(argv[index], command->options[option].name) == 0) {
-        recognized_option = true;
-        break;
-      }
-    if (!recognized_option &&
-        !argument_matches(&command->arguments[argument_index++], argv[index]))
+    const cli_option_metadata *option = find_option(command, argv[index], NULL);
+    if (option != NULL) {
+      if (option->value_name != NULL) index++;
+      continue;
+    }
+    if (!argument_matches(&command->arguments[argument_index++], argv[index])) {
+      free(option_seen);
       return false;
+    }
   }
-  for (; argument_index < command->argument_count; argument_index++)
-    if (command->arguments[argument_index].required) return false;
+  for (; argument_index < command->argument_count; argument_index++) {
+    if (command->arguments[argument_index].required) {
+      free(option_seen);
+      return false;
+    }
+  }
+  free(option_seen);
   return true;
 }
 
@@ -241,6 +353,12 @@ bool cli_command_needs_service(const cli_command *command, int argc,
     case CLI_COMMAND_WALLPAPER_SET:
     case CLI_COMMAND_WALLPAPER_CLEAR:
       return true;
+    case CLI_COMMAND_APPEARANCE_APPLY:
+#if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
+      return true;
+#else
+      return false;
+#endif
     default:
       return false;
   }
@@ -293,6 +411,15 @@ int cli_execute_command(plainroot_settings_client *client,
       char *wallpaper_argv[] = {operation, argv[0]};
       return cli_run_wallpaper(client, 2, wallpaper_argv, format);
     }
+    case CLI_COMMAND_APPEARANCE_PREVIEW:
+    case CLI_COMMAND_APPEARANCE_APPLY:
+#if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
+      return cli_run_appearance(client, command->action, argc, argv, format);
+#else
+      return cli_print_error(
+          format, CLI_EXIT_OPERATION_FAILED, "capability_unavailable",
+          CLI_TR("Appearance commands are not available in this build."));
+#endif
   }
   return CLI_EXIT_OPERATION_FAILED;
 }

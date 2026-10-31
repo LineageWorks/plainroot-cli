@@ -1,3 +1,5 @@
 src/main.c
 src/commands.c
 src/output.c
+src/appearance.c
+src/appearance_output.c

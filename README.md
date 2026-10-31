@@ -21,6 +21,8 @@ plainroot-ctl [--json] settings set active-theme|color-scheme|default-output VAL
 plainroot-ctl [--json] wallpaper get OUTPUT
 plainroot-ctl [--json] wallpaper set OUTPUT ABS_PATH
 plainroot-ctl [--json] wallpaper clear OUTPUT
+plainroot-ctl [--json] appearance preview --source SOURCE [OPTIONS]
+plainroot-ctl [--json] appearance apply --source SOURCE [OPTIONS]
 ```
 
 `list` prints the command tree. `describe` returns registry metadata, including
@@ -84,14 +86,52 @@ plainroot-ctl wallpaper clear OUTPUT
 `color-scheme` has no unset value; it accepts `prefer-light`, `prefer-dark`, or
 `default`.
 
+The optional Appearance command group calls the same headless operations API as
+the Appearance application. `appearance preview` decodes a wallpaper when
+needed and prints a generated semantic theme snapshot without changing settings
+or opening a window. Its JSON `colors` object contains Material semantic color
+roles as `#RRGGBBAA` strings. `appearance apply` writes the generated theme
+artifacts and commits the selected theme and color scheme through settingsd. It
+does not start wallpaperd or a compositor.
+
+Select `nord`, `solarized`, or `wallpaper` with `--source`. Wallpaper source
+requires `--wallpaper ABS_PATH`. For wallpaper apply, `--output OUTPUT` selects
+the target explicitly; when omitted, the command uses the saved `default-output`
+setting and fails if none is configured. Built-in palettes do not assign a
+wallpaper. Defaults are the dark variant, default style profile, and balanced
+wallpaper extraction strategy. Variants are `light` or `dark`; profiles are
+`default`, `retro`, `modern`, or `compact`; wallpaper strategies are `balanced`,
+`dominant`, and `vivid`.
+
+The Appearance command group is a Meson feature. Workspace builds enable it
+after building `plainroot-appearance` and `plainroot-image`. Independent builds
+can use `-Dappearance_cli=disabled` to build the base CLI without those optional
+libraries. The command names remain discoverable in that build and report a
+`capability_unavailable` error when invoked.
+
+```sh
+plainroot-ctl --json appearance preview --source nord --variant dark
+plainroot-ctl appearance apply --source wallpaper \
+  --wallpaper /absolute/path/to/wallpaper.jpg --output eDP-1 --variant dark
+```
+
+Preview JSON uses the `appearance.preview` operation and includes the selected
+source, profile, variant, palette strategy, wallpaper content ID, and complete
+semantic color-role map. Apply JSON uses `appearance.apply`, reports the theme
+ID, optional output, and per-target statuses (`not_attempted`, `succeeded`,
+`failed`, or `not_requested`). A failure includes the stable error code and
+localized message in the standard error object. Built-in palette applications
+report `output: null`; wallpaper applications report the explicit or saved
+default output.
+
 The `updated` field in successful set/clear JSON responses means the write
 request was accepted. It does not indicate whether the stored value differed
 from its previous value. Human output's `Updated` wording has the same meaning.
 
 `wallpaper set` saves a per-output wallpaper assignment; it does not generate
 or apply a wallpaper-derived theme and does not confirm that wallpaperd has
-displayed the image. Full Appearance operations will be separate commands that
-share the same typed implementation as the Appearance GUI.
+displayed the image. Appearance preview and apply share the typed operations
+API used by the Appearance GUI.
 
 The service must be available on the current user's session D-Bus. The
 installed D-Bus activation service can start `plainroot-settingsd` on demand.

@@ -1,0 +1,6 @@
+option(
+  'appearance_cli',
+  type: 'feature',
+  value: 'auto',
+  description: 'Build plainroot-ctl Appearance preview and apply commands',
+)

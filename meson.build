@@ -14,20 +14,37 @@ project(
 settings_client_dep = dependency('plainroot-settings-client', version: '>= 0.1.0')
 i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
 glib_dep = dependency('glib-2.0', version: '>= 2.66')
+appearance_cli = get_option('appearance_cli')
+appearance_operations_dep = dependency('plainroot-appearance-operations',
+                                       version: '>= 0.1.0',
+                                       required: appearance_cli)
+image_dep = dependency('plainroot-image', version: '>= 0.1.0',
+                       required: appearance_cli)
+appearance_cli_enabled = appearance_operations_dep.found() and image_dep.found()
 
 subdir('po')
 
+cli_sources = [
+  'src/main.c',
+  'src/json_output.c',
+  'src/commands.c',
+  'src/output.c',
+  'src/settings.c',
+  'src/wallpaper.c',
+]
+cli_dependencies = [settings_client_dep, i18n_dep, glib_dep]
+cli_c_args = ['-DPLAINROOT_CLI_VERSION="' + meson.project_version() + '"']
+if appearance_cli_enabled
+  cli_sources += ['src/appearance.c', 'src/appearance_output.c']
+  cli_dependencies += [appearance_operations_dep, image_dep]
+  cli_c_args += ['-DPLAINROOT_CLI_APPEARANCE_ENABLED=1']
+endif
+
 executable(
   'plainroot-ctl',
-  [
-    'src/main.c',
-    'src/commands.c',
-    'src/output.c',
-    'src/settings.c',
-    'src/wallpaper.c',
-  ],
+  cli_sources,
   include_directories: include_directories('src'),
-  dependencies: [settings_client_dep, i18n_dep, glib_dep],
-  c_args: ['-DPLAINROOT_CLI_VERSION="' + meson.project_version() + '"'],
+  dependencies: cli_dependencies,
+  c_args: cli_c_args,
   install: true,
 )

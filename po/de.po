@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 07:06+0200\n"
+"POT-Creation-Date: 2026-10-31 08:12+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -35,7 +35,7 @@ msgstr ""
 "Unbekannter oder unvollständiger Befehl. Mit --help wird die Verwendung "
 "angezeigt."
 
-#: src/main.c:72
+#: src/main.c:72 src/appearance.c:85
 #, c-format
 msgid "Invalid arguments. Use --help for command usage."
 msgstr "Ungültige Argumente. Mit --help wird die Befehlssyntax angezeigt."
@@ -52,241 +52,462 @@ msgstr ""
 "Unbekannter Befehlspfad. Mit describe werden die Befehlsmetadaten "
 "aufgelistet."
 
-#: src/commands.c:10
+#: src/commands.c:11
 msgid "Command path to describe."
 msgstr "Befehlspfad, dessen Metadaten angezeigt werden sollen."
 
-#: src/commands.c:14 src/commands.c:18
+#: src/commands.c:15 src/commands.c:19
 msgid "Setting key."
 msgstr "Einstellungsschlüssel."
 
-#: src/commands.c:20
+#: src/commands.c:21
 msgid "Value to store. An empty value clears supported selections."
 msgstr "Zu speichernder Wert. Ein leerer Wert hebt unterstützte Auswahlen auf."
 
-#: src/commands.c:24 src/commands.c:27
+#: src/commands.c:25 src/commands.c:28
 msgid "Stable Wayland output name."
 msgstr "Stabiler Wayland-Ausgabename."
 
-#: src/commands.c:28
+#: src/commands.c:29
 msgid "Wallpaper image path."
 msgstr "Pfad zum Hintergrundbild."
 
-#: src/commands.c:32
+#: src/commands.c:33
 msgid "Read the current values of the supported settings."
 msgstr "Aktuelle Werte der unterstützten Einstellungen lesen."
 
-#: src/commands.c:36
+#: src/commands.c:47 src/commands.c:67
+msgid "Palette source: nord, solarized, or wallpaper."
+msgstr "Palettenquelle: nord, solarized oder wallpaper."
+
+#: src/commands.c:51 src/commands.c:71
+msgid "Absolute wallpaper image path; required for wallpaper source."
+msgstr ""
+"Absoluter Pfad zum Hintergrundbild; für die Quelle wallpaper erforderlich."
+
+#: src/commands.c:53 src/commands.c:73
+msgid "Generated color variant."
+msgstr "Erzeugte Farbvariante."
+
+#: src/commands.c:57 src/commands.c:77
+msgid "Generated visual style profile."
+msgstr "Erzeugtes Stilprofil."
+
+#: src/commands.c:61 src/commands.c:81
+msgid "Wallpaper color extraction strategy."
+msgstr "Methode zur Farbermittlung aus dem Hintergrundbild."
+
+#: src/commands.c:85
+msgid ""
+"Stable output name; uses the saved default for wallpaper source when omitted."
+msgstr ""
+"Stabiler Ausgabename; bei wallpaper wird andernfalls die gespeicherte "
+"Standardausgabe verwendet."
+
+#: src/commands.c:90
 msgid "List available commands."
 msgstr "Verfügbare Befehle auflisten."
 
-#: src/commands.c:37
+#: src/commands.c:91
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "Befehle und Kurzbeschreibungen ohne Verbindung zu settingsd auflisten."
 
-#: src/commands.c:40
+#: src/commands.c:94
 msgid "Show command metadata."
 msgstr "Befehlsmetadaten anzeigen."
 
-#: src/commands.c:41
+#: src/commands.c:95
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 "Befehlspfade, Argumenttypen, Auswahlmöglichkeiten, Optionen und "
 "Beschreibungen anzeigen."
 
-#: src/commands.c:44
+#: src/commands.c:98
 msgid "Show command help."
 msgstr "Befehlshilfe anzeigen."
 
-#: src/commands.c:45
+#: src/commands.c:99
 msgid "Show general help or help for a command or command group."
 msgstr ""
 "Allgemeine Hilfe oder Hilfe zu einem Befehl beziehungsweise einer "
 "Befehlsgruppe anzeigen."
 
-#: src/commands.c:48
+#: src/commands.c:102
 msgid "Show the client version."
 msgstr "Clientversion anzeigen."
 
-#: src/commands.c:48
+#: src/commands.c:102
 msgid "Print the plainroot-ctl version."
 msgstr "Die Version von plainroot-ctl ausgeben."
 
-#: src/commands.c:51
+#: src/commands.c:105
 msgid "List supported settings."
 msgstr "Unterstützte Einstellungen auflisten."
 
-#: src/commands.c:52
+#: src/commands.c:106
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 "Unterstützte Einstellungsschlüssel auflisten oder ihre aktuellen Werte lesen."
 
-#: src/commands.c:57
+#: src/commands.c:111
 msgid "Read a setting."
 msgstr "Einstellung lesen."
 
-#: src/commands.c:57
+#: src/commands.c:111
 msgid "Read one supported setting value."
 msgstr "Den Wert einer unterstützten Einstellung lesen."
 
-#: src/commands.c:62
+#: src/commands.c:116
 msgid "Update a setting."
 msgstr "Einstellung ändern."
 
-#: src/commands.c:62
+#: src/commands.c:116
 msgid "Store one supported setting value."
 msgstr "Den Wert einer unterstützten Einstellung speichern."
 
-#: src/commands.c:67
+#: src/commands.c:121
 msgid "Read an output wallpaper."
 msgstr "Hintergrundbild eines Ausgabegeräts lesen."
 
-#: src/commands.c:68
+#: src/commands.c:122
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "Die gespeicherte Hintergrundbildzuweisung eines Ausgabegeräts lesen."
 
-#: src/commands.c:73
+#: src/commands.c:127
 msgid "Set an output wallpaper."
 msgstr "Hintergrundbild eines Ausgabegeräts festlegen."
 
-#: src/commands.c:74
+#: src/commands.c:128
 msgid "Save an absolute wallpaper path for one output."
 msgstr "Einen absoluten Hintergrundbildpfad für ein Ausgabegerät speichern."
 
-#: src/commands.c:79
+#: src/commands.c:133
 msgid "Clear an output wallpaper."
 msgstr "Hintergrundbildzuweisung eines Ausgabegeräts entfernen."
 
-#: src/commands.c:80
+#: src/commands.c:134
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "Die gespeicherte Hintergrundbildzuweisung eines Ausgabegeräts löschen."
 
-#: src/output.c:91
+#: src/commands.c:140
+msgid "Preview a generated appearance."
+msgstr "Ein erzeugtes Erscheinungsbild anzeigen."
+
+#: src/commands.c:141
+msgid "Generate a theme snapshot without applying it or contacting settingsd."
+msgstr ""
+"Ein Theme-Abbild erstellen, ohne es anzuwenden oder settingsd zu "
+"kontaktieren."
+
+#: src/commands.c:147
+msgid "Apply a generated appearance."
+msgstr "Ein erzeugtes Erscheinungsbild anwenden."
+
+#: src/commands.c:148
+msgid "Generate theme files and update settingsd without opening a window."
+msgstr ""
+"Theme-Dateien erstellen und settingsd aktualisieren, ohne ein Fenster zu "
+"öffnen."
+
+#: src/commands.c:421
+#, c-format
+msgid "Appearance commands are not available in this build."
+msgstr "Appearance-Befehle sind in diesem Build nicht verfügbar."
+
+#: src/output.c:86 src/output.c:114
 #, c-format
 msgid "required"
 msgstr "erforderlich"
 
-#: src/output.c:91
+#: src/output.c:86 src/output.c:114
 #, c-format
 msgid "optional"
 msgstr "optional"
 
-#: src/output.c:94
+#: src/output.c:89 src/output.c:117
 #, c-format
 msgid "Choices"
 msgstr "Auswahl"
 
-#: src/output.c:102
+#: src/output.c:97
 #, c-format
 msgid "Command"
 msgstr "Befehl"
 
-#: src/output.c:103 src/output.c:230
+#: src/output.c:98 src/output.c:245
 #, c-format
 msgid "Usage"
 msgstr "Aufruf"
 
-#: src/output.c:104
+#: src/output.c:99
 #, c-format
 msgid "Summary"
 msgstr "Kurzbeschreibung"
 
-#: src/output.c:105
+#: src/output.c:100
 #, c-format
 msgid "Description"
 msgstr "Beschreibung"
 
-#: src/output.c:108
+#: src/output.c:103
 #, c-format
 msgid "Arguments"
 msgstr "Argumente"
 
-#: src/output.c:113
+#: src/output.c:108
 #, c-format
 msgid "Options"
 msgstr "Optionen"
 
-#: src/output.c:163
+#: src/output.c:178
 #, c-format
 msgid "Available commands:"
 msgstr "Verfügbare Befehle:"
 
-#: src/output.c:180
+#: src/output.c:195
 #, c-format
 msgid "Command metadata:"
 msgstr "Befehlsmetadaten:"
 
-#: src/output.c:236
+#: src/output.c:251
 #, c-format
 msgid "Use --help after a command for details."
 msgstr "Mit --help nach einem Befehl werden weitere Details angezeigt."
 
-#: src/output.c:238
+#: src/output.c:253
 #, c-format
 msgid "Commands:"
 msgstr "Befehle:"
 
-#: src/output.c:269
+#: src/output.c:284
 #, c-format
 msgid "Supported settings:"
 msgstr "Unterstützte Einstellungen:"
 
-#: src/output.c:292 src/output.c:311
+#: src/output.c:307 src/output.c:326
 #, c-format
 msgid "%s: %s\n"
 msgstr "%s: %s\n"
 
-#: src/output.c:293 src/output.c:307 src/output.c:325
+#: src/output.c:308 src/output.c:322 src/output.c:340
 #, c-format
 msgid "<unset>"
 msgstr "<nicht festgelegt>"
 
-#: src/output.c:309
+#: src/output.c:324
 #, c-format
 msgid "Updated %s: %s\n"
 msgstr "%s aktualisiert: %s\n"
 
-#: src/output.c:327
+#: src/output.c:342
 #, c-format
 msgid "Updated wallpaper for %s: %s\n"
 msgstr "Hintergrundbild für %s aktualisiert: %s\n"
 
-#: src/output.c:330
+#: src/output.c:345
 #, c-format
 msgid "Wallpaper for %s: %s\n"
 msgstr "Hintergrundbild für %s: %s\n"
 
-#: src/output.c:352
+#: src/output.c:367
 #, c-format
 msgid "Invalid setting or command argument."
 msgstr "Ungültige Einstellung oder ungültiges Befehlsargument."
 
-#: src/output.c:355
+#: src/output.c:370
 #, c-format
 msgid "Value exceeds the supported size."
 msgstr "Der Wert überschreitet die zulässige Größe."
 
-#: src/output.c:359
+#: src/output.c:374
 #, c-format
 msgid "Settings service is unavailable."
 msgstr "Der Einstellungsdienst ist nicht verfügbar."
 
-#: src/output.c:362
+#: src/output.c:377
 #, c-format
 msgid "The request timed out."
 msgstr "Zeitüberschreitung bei der Anfrage."
 
-#: src/output.c:365
+#: src/output.c:380
 #, c-format
 msgid "Permission denied."
 msgstr "Zugriff verweigert."
 
-#: src/output.c:368
+#: src/output.c:383
 #, c-format
 msgid "Settings storage failed."
 msgstr "Fehler beim Speichern der Einstellungen."
 
-#: src/output.c:370
+#: src/output.c:386
+#, c-format
+msgid "The settings changed during the operation; try again."
+msgstr ""
+"Die Einstellungen wurden während des Vorgangs geändert. Versuchen Sie es "
+"erneut."
+
+#: src/output.c:388
 #, c-format
 msgid "Settings operation failed."
 msgstr "Einstellungsvorgang fehlgeschlagen."
+
+#: src/appearance.c:141
+#, c-format
+msgid ""
+"Appearance changed during the operation; review the current selection and "
+"try again."
+msgstr ""
+"Das Erscheinungsbild wurde während des Vorgangs geändert. Prüfen Sie die "
+"aktuelle Auswahl und versuchen Sie es erneut."
+
+#: src/appearance.c:143
+#, c-format
+msgid "Could not save appearance settings."
+msgstr ""
+"Die Einstellungen zum Erscheinungsbild konnten nicht gespeichert werden."
+
+#: src/appearance.c:145
+#, c-format
+msgid "Appearance files could not be written."
+msgstr "Die Dateien des Erscheinungsbilds konnten nicht geschrieben werden."
+
+#: src/appearance.c:146
+#, c-format
+msgid "Could not apply the appearance."
+msgstr "Das Erscheinungsbild konnte nicht angewendet werden."
+
+#: src/appearance.c:203 src/appearance.c:209
+#, c-format
+msgid "Could not load the wallpaper image."
+msgstr "Das Hintergrundbild konnte nicht geladen werden."
+
+#: src/appearance.c:226 src/appearance.c:231
+#, c-format
+msgid "Could not generate the appearance theme."
+msgstr "Das Erscheinungsbild-Theme konnte nicht erstellt werden."
+
+#: src/appearance.c:242
+#, c-format
+msgid "Could not identify the generated theme."
+msgstr "Das erstellte Theme konnte nicht identifiziert werden."
+
+#: src/appearance.c:273
+#, c-format
+msgid "No output was supplied and no default output is configured."
+msgstr ""
+"Es wurde keine Ausgabe angegeben und es ist keine Standardausgabe "
+"konfiguriert."
+
+#: src/appearance_output.c:50
+#, c-format
+msgid "Theme bundle"
+msgstr "Theme-Paket"
+
+#: src/appearance_output.c:52
+#, c-format
+msgid "GTK theme"
+msgstr "GTK-Theme"
+
+#: src/appearance_output.c:54
+#, c-format
+msgid "Terminal themes"
+msgstr "Terminal-Themes"
+
+#: src/appearance_output.c:56
+#, c-format
+msgid "Terminal theme"
+msgstr "Terminal-Theme"
+
+#: src/appearance_output.c:58
+#, c-format
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/appearance_output.c:60
+#, c-format
+msgid "Wallpaper"
+msgstr "Hintergrundbild"
+
+#: src/appearance_output.c:61
+#, c-format
+msgid "Unknown target"
+msgstr "Unbekanntes Ziel"
+
+#: src/appearance_output.c:68
+#, c-format
+msgid "Not attempted"
+msgstr "Nicht ausgeführt"
+
+#: src/appearance_output.c:70
+#, c-format
+msgid "Succeeded"
+msgstr "Erfolgreich"
+
+#: src/appearance_output.c:72
+#, c-format
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: src/appearance_output.c:74
+#, c-format
+msgid "Not requested"
+msgstr "Nicht angefordert"
+
+#: src/appearance_output.c:75
+#, c-format
+msgid "Unknown status"
+msgstr "Unbekannter Status"
+
+#: src/appearance_output.c:158
+#, c-format
+msgid "Appearance theme preview"
+msgstr "Vorschau des Erscheinungsbilds"
+
+#: src/appearance_output.c:159
+#, c-format
+msgid "Theme ID"
+msgstr "Theme-ID"
+
+#: src/appearance_output.c:160
+#, c-format
+msgid "Source"
+msgstr "Quelle"
+
+#: src/appearance_output.c:162
+#, c-format
+msgid "Profile"
+msgstr "Profil"
+
+#: src/appearance_output.c:164
+#, c-format
+msgid "Variant"
+msgstr "Variante"
+
+#: src/appearance_output.c:169
+#, c-format
+msgid "Primary color"
+msgstr "Primärfarbe"
+
+#: src/appearance_output.c:170
+#, c-format
+msgid "Semantic colors"
+msgstr "Semantische Farben"
+
+#: src/appearance_output.c:218
+#, c-format
+msgid "Applied appearance"
+msgstr "Erscheinungsbild angewendet"
+
+#: src/appearance_output.c:219
+#, c-format
+msgid "Appearance apply failed"
+msgstr "Erscheinungsbild konnte nicht angewendet werden"
+
+#: src/appearance_output.c:222
+#, c-format
+msgid "Output"
+msgstr "Ausgabe"
+
+#, c-format
+#~ msgid "Details"
+#~ msgstr "Details"

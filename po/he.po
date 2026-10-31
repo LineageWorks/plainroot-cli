@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 07:06+0200\n"
+"POT-Creation-Date: 2026-10-31 08:12+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,7 +32,7 @@ msgstr "לא ניתן לטעון את התרגומים."
 msgid "Unknown or incomplete command. Use --help for usage."
 msgstr "הפקודה לא מוכרת או אינה שלמה. השתמשו ב־--help להצגת התחביר."
 
-#: src/main.c:72
+#: src/main.c:72 src/appearance.c:85
 #, c-format
 msgid "Invalid arguments. Use --help for command usage."
 msgstr "הארגומנטים אינם תקינים. השתמשו ב־--help להצגת תחביר הפקודה."
@@ -47,236 +47,444 @@ msgstr "ארגומנטים של פקודה חייבים להיות בקידוד 
 msgid "Unknown command path. Use describe to list command metadata."
 msgstr "נתיב הפקודה אינו מוכר. השתמשו ב־describe להצגת פרטי הפקודות."
 
-#: src/commands.c:10
+#: src/commands.c:11
 msgid "Command path to describe."
 msgstr "נתיב הפקודה שאת פרטיה יש להציג."
 
-#: src/commands.c:14 src/commands.c:18
+#: src/commands.c:15 src/commands.c:19
 msgid "Setting key."
 msgstr "מפתח הגדרה."
 
-#: src/commands.c:20
+#: src/commands.c:21
 msgid "Value to store. An empty value clears supported selections."
 msgstr "הערך לשמירה. ערך ריק מנקה בחירות נתמכות."
 
-#: src/commands.c:24 src/commands.c:27
+#: src/commands.c:25 src/commands.c:28
 msgid "Stable Wayland output name."
 msgstr "שם יציב של פלט Wayland."
 
-#: src/commands.c:28
+#: src/commands.c:29
 msgid "Wallpaper image path."
 msgstr "נתיב לתמונת הרקע."
 
-#: src/commands.c:32
+#: src/commands.c:33
 msgid "Read the current values of the supported settings."
 msgstr "קריאת הערכים הנוכחיים של ההגדרות הנתמכות."
 
-#: src/commands.c:36
+#: src/commands.c:47 src/commands.c:67
+msgid "Palette source: nord, solarized, or wallpaper."
+msgstr "מקור לוח הצבעים: nord, solarized או wallpaper."
+
+#: src/commands.c:51 src/commands.c:71
+msgid "Absolute wallpaper image path; required for wallpaper source."
+msgstr "נתיב מוחלט לתמונת הרקע; נדרש עבור המקור wallpaper."
+
+#: src/commands.c:53 src/commands.c:73
+msgid "Generated color variant."
+msgstr "גרסת הצבעים שנוצרה."
+
+#: src/commands.c:57 src/commands.c:77
+msgid "Generated visual style profile."
+msgstr "פרופיל הסגנון שנוצר."
+
+#: src/commands.c:61 src/commands.c:81
+msgid "Wallpaper color extraction strategy."
+msgstr "שיטת חילוץ הצבעים מתמונת הרקע."
+
+#: src/commands.c:85
+msgid ""
+"Stable output name; uses the saved default for wallpaper source when omitted."
+msgstr ""
+"שם מסך יציב; עבור wallpaper נעשה שימוש במסך ברירת המחדל השמור אם לא צוין מסך."
+
+#: src/commands.c:90
 msgid "List available commands."
 msgstr "הצגת הפקודות הזמינות."
 
-#: src/commands.c:37
+#: src/commands.c:91
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "הצגת פקודות והתקצירים שלהן ללא התחברות אל settingsd."
 
-#: src/commands.c:40
+#: src/commands.c:94
 msgid "Show command metadata."
 msgstr "הצגת פרטי הפקודות."
 
-#: src/commands.c:41
+#: src/commands.c:95
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr "הצגת נתיבי פקודות, סוגי ארגומנטים, בחירות, אפשרויות ותיאורים."
 
-#: src/commands.c:44
+#: src/commands.c:98
 msgid "Show command help."
 msgstr "הצגת עזרה לפקודות."
 
-#: src/commands.c:45
+#: src/commands.c:99
 msgid "Show general help or help for a command or command group."
 msgstr "הצגת עזרה כללית או עזרה לפקודה או לקבוצת פקודות."
 
-#: src/commands.c:48
+#: src/commands.c:102
 msgid "Show the client version."
 msgstr "הצגת גרסת הלקוח."
 
-#: src/commands.c:48
+#: src/commands.c:102
 msgid "Print the plainroot-ctl version."
 msgstr "הדפסת הגרסה של plainroot-ctl."
 
-#: src/commands.c:51
+#: src/commands.c:105
 msgid "List supported settings."
 msgstr "הצגת ההגדרות הנתמכות."
 
-#: src/commands.c:52
+#: src/commands.c:106
 msgid "List the supported setting keys, or read their current values."
 msgstr "הצגת מפתחות ההגדרות הנתמכות או קריאת הערכים הנוכחיים שלהן."
 
-#: src/commands.c:57
+#: src/commands.c:111
 msgid "Read a setting."
 msgstr "קריאת הגדרה."
 
-#: src/commands.c:57
+#: src/commands.c:111
 msgid "Read one supported setting value."
 msgstr "קריאת הערך של הגדרה נתמכת אחת."
 
-#: src/commands.c:62
+#: src/commands.c:116
 msgid "Update a setting."
 msgstr "עדכון הגדרה."
 
-#: src/commands.c:62
+#: src/commands.c:116
 msgid "Store one supported setting value."
 msgstr "שמירת ערך של הגדרה נתמכת."
 
-#: src/commands.c:67
+#: src/commands.c:121
 msgid "Read an output wallpaper."
 msgstr "קריאת תמונת הרקע של פלט."
 
-#: src/commands.c:68
+#: src/commands.c:122
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "קריאת שיוך תמונת הרקע השמור עבור פלט אחד."
 
-#: src/commands.c:73
+#: src/commands.c:127
 msgid "Set an output wallpaper."
 msgstr "הגדרת תמונת רקע לפלט."
 
-#: src/commands.c:74
+#: src/commands.c:128
 msgid "Save an absolute wallpaper path for one output."
 msgstr "שמירת נתיב מוחלט לתמונת רקע עבור פלט אחד."
 
-#: src/commands.c:79
+#: src/commands.c:133
 msgid "Clear an output wallpaper."
 msgstr "ניקוי תמונת הרקע של פלט."
 
-#: src/commands.c:80
+#: src/commands.c:134
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "הסרת שיוך תמונת הרקע השמור עבור פלט אחד."
 
-#: src/output.c:91
+#: src/commands.c:140
+msgid "Preview a generated appearance."
+msgstr "תצוגה מקדימה של מראה שנוצר."
+
+#: src/commands.c:141
+msgid "Generate a theme snapshot without applying it or contacting settingsd."
+msgstr "יצירת תמונת מצב של ערכת הנושא בלי להחיל אותה או להתחבר אל settingsd."
+
+#: src/commands.c:147
+msgid "Apply a generated appearance."
+msgstr "החלת מראה שנוצר."
+
+#: src/commands.c:148
+msgid "Generate theme files and update settingsd without opening a window."
+msgstr "יצירת קובצי ערכת הנושא ועדכון settingsd בלי לפתוח חלון."
+
+#: src/commands.c:421
+#, c-format
+msgid "Appearance commands are not available in this build."
+msgstr "פקודות המראה אינן זמינות בבנייה זו."
+
+#: src/output.c:86 src/output.c:114
 #, c-format
 msgid "required"
 msgstr "נדרש"
 
-#: src/output.c:91
+#: src/output.c:86 src/output.c:114
 #, c-format
 msgid "optional"
 msgstr "רשות"
 
-#: src/output.c:94
+#: src/output.c:89 src/output.c:117
 #, c-format
 msgid "Choices"
 msgstr "בחירות"
 
-#: src/output.c:102
+#: src/output.c:97
 #, c-format
 msgid "Command"
 msgstr "פקודה"
 
-#: src/output.c:103 src/output.c:230
+#: src/output.c:98 src/output.c:245
 #, c-format
 msgid "Usage"
 msgstr "שימוש"
 
-#: src/output.c:104
+#: src/output.c:99
 #, c-format
 msgid "Summary"
 msgstr "תקציר"
 
-#: src/output.c:105
+#: src/output.c:100
 #, c-format
 msgid "Description"
 msgstr "תיאור"
 
-#: src/output.c:108
+#: src/output.c:103
 #, c-format
 msgid "Arguments"
 msgstr "ארגומנטים"
 
-#: src/output.c:113
+#: src/output.c:108
 #, c-format
 msgid "Options"
 msgstr "אפשרויות"
 
-#: src/output.c:163
+#: src/output.c:178
 #, c-format
 msgid "Available commands:"
 msgstr "פקודות זמינות:"
 
-#: src/output.c:180
+#: src/output.c:195
 #, c-format
 msgid "Command metadata:"
 msgstr "פרטי הפקודות:"
 
-#: src/output.c:236
+#: src/output.c:251
 #, c-format
 msgid "Use --help after a command for details."
 msgstr "הוסיפו --help אחרי פקודה כדי לראות פרטים נוספים."
 
-#: src/output.c:238
+#: src/output.c:253
 #, c-format
 msgid "Commands:"
 msgstr "פקודות:"
 
-#: src/output.c:269
+#: src/output.c:284
 #, c-format
 msgid "Supported settings:"
 msgstr "הגדרות נתמכות:"
 
-#: src/output.c:292 src/output.c:311
+#: src/output.c:307 src/output.c:326
 #, c-format
 msgid "%s: %s\n"
 msgstr "%s: %s\n"
 
-#: src/output.c:293 src/output.c:307 src/output.c:325
+#: src/output.c:308 src/output.c:322 src/output.c:340
 #, c-format
 msgid "<unset>"
 msgstr "<לא הוגדר>"
 
-#: src/output.c:309
+#: src/output.c:324
 #, c-format
 msgid "Updated %s: %s\n"
 msgstr "%s עודכן: %s\n"
 
-#: src/output.c:327
+#: src/output.c:342
 #, c-format
 msgid "Updated wallpaper for %s: %s\n"
 msgstr "תמונת הרקע עבור %s עודכנה: %s\n"
 
-#: src/output.c:330
+#: src/output.c:345
 #, c-format
 msgid "Wallpaper for %s: %s\n"
 msgstr "תמונת הרקע עבור %s: %s\n"
 
-#: src/output.c:352
+#: src/output.c:367
 #, c-format
 msgid "Invalid setting or command argument."
 msgstr "ההגדרה או ארגומנט הפקודה אינם תקינים."
 
-#: src/output.c:355
+#: src/output.c:370
 #, c-format
 msgid "Value exceeds the supported size."
 msgstr "הערך חורג מהגודל הנתמך."
 
-#: src/output.c:359
+#: src/output.c:374
 #, c-format
 msgid "Settings service is unavailable."
 msgstr "שירות ההגדרות אינו זמין."
 
-#: src/output.c:362
+#: src/output.c:377
 #, c-format
 msgid "The request timed out."
 msgstr "תם הזמן שהוקצב לבקשה."
 
-#: src/output.c:365
+#: src/output.c:380
 #, c-format
 msgid "Permission denied."
 msgstr "ההרשאה נדחתה."
 
-#: src/output.c:368
+#: src/output.c:383
 #, c-format
 msgid "Settings storage failed."
 msgstr "שמירת ההגדרות נכשלה."
 
-#: src/output.c:370
+#: src/output.c:386
+#, c-format
+msgid "The settings changed during the operation; try again."
+msgstr "ההגדרות השתנו במהלך הפעולה. יש לנסות שוב."
+
+#: src/output.c:388
 #, c-format
 msgid "Settings operation failed."
 msgstr "פעולת ההגדרות נכשלה."
+
+#: src/appearance.c:141
+#, c-format
+msgid ""
+"Appearance changed during the operation; review the current selection and "
+"try again."
+msgstr "המראה השתנה במהלך הפעולה. יש לבדוק את הבחירה הנוכחית ולנסות שוב."
+
+#: src/appearance.c:143
+#, c-format
+msgid "Could not save appearance settings."
+msgstr "לא ניתן לשמור את הגדרות המראה."
+
+#: src/appearance.c:145
+#, c-format
+msgid "Appearance files could not be written."
+msgstr "לא ניתן לכתוב את קובצי המראה."
+
+#: src/appearance.c:146
+#, c-format
+msgid "Could not apply the appearance."
+msgstr "לא ניתן להחיל את המראה."
+
+#: src/appearance.c:203 src/appearance.c:209
+#, c-format
+msgid "Could not load the wallpaper image."
+msgstr "לא ניתן לטעון את תמונת הרקע."
+
+#: src/appearance.c:226 src/appearance.c:231
+#, c-format
+msgid "Could not generate the appearance theme."
+msgstr "לא ניתן ליצור את ערכת הנושא של המראה."
+
+#: src/appearance.c:242
+#, c-format
+msgid "Could not identify the generated theme."
+msgstr "לא ניתן לזהות את ערכת הנושא שנוצרה."
+
+#: src/appearance.c:273
+#, c-format
+msgid "No output was supplied and no default output is configured."
+msgstr "לא נבחר מסך ולא הוגדר מסך ברירת מחדל."
+
+#: src/appearance_output.c:50
+#, c-format
+msgid "Theme bundle"
+msgstr "חבילת ערכת נושא"
+
+#: src/appearance_output.c:52
+#, c-format
+msgid "GTK theme"
+msgstr "ערכת נושא של GTK"
+
+#: src/appearance_output.c:54
+#, c-format
+msgid "Terminal themes"
+msgstr "ערכות נושא למסוף"
+
+#: src/appearance_output.c:56
+#, c-format
+msgid "Terminal theme"
+msgstr "ערכת נושא למסוף"
+
+#: src/appearance_output.c:58
+#, c-format
+msgid "Settings"
+msgstr "הגדרות"
+
+#: src/appearance_output.c:60
+#, c-format
+msgid "Wallpaper"
+msgstr "טפט"
+
+#: src/appearance_output.c:61
+#, c-format
+msgid "Unknown target"
+msgstr "יעד לא מוכר"
+
+#: src/appearance_output.c:68
+#, c-format
+msgid "Not attempted"
+msgstr "לא נוסה"
+
+#: src/appearance_output.c:70
+#, c-format
+msgid "Succeeded"
+msgstr "הצליח"
+
+#: src/appearance_output.c:72
+#, c-format
+msgid "Failed"
+msgstr "נכשל"
+
+#: src/appearance_output.c:74
+#, c-format
+msgid "Not requested"
+msgstr "לא התבקש"
+
+#: src/appearance_output.c:75
+#, c-format
+msgid "Unknown status"
+msgstr "מצב לא מוכר"
+
+#: src/appearance_output.c:158
+#, c-format
+msgid "Appearance theme preview"
+msgstr "תצוגה מקדימה של ערכת הנושא"
+
+#: src/appearance_output.c:159
+#, c-format
+msgid "Theme ID"
+msgstr "מזהה ערכת נושא"
+
+#: src/appearance_output.c:160
+#, c-format
+msgid "Source"
+msgstr "מקור"
+
+#: src/appearance_output.c:162
+#, c-format
+msgid "Profile"
+msgstr "פרופיל"
+
+#: src/appearance_output.c:164
+#, c-format
+msgid "Variant"
+msgstr "גרסה"
+
+#: src/appearance_output.c:169
+#, c-format
+msgid "Primary color"
+msgstr "צבע ראשי"
+
+#: src/appearance_output.c:170
+#, c-format
+msgid "Semantic colors"
+msgstr "צבעים סמנטיים"
+
+#: src/appearance_output.c:218
+#, c-format
+msgid "Applied appearance"
+msgstr "המראה הוחל"
+
+#: src/appearance_output.c:219
+#, c-format
+msgid "Appearance apply failed"
+msgstr "החלת המראה נכשלה"
+
+#: src/appearance_output.c:222
+#, c-format
+msgid "Output"
+msgstr "מסך"
+
+#, c-format
+#~ msgid "Details"
+#~ msgstr "פרטים"

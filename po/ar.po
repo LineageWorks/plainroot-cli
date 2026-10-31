@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 07:06+0200\n"
+"POT-Creation-Date: 2026-10-31 08:12+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,7 +31,7 @@ msgstr "تعذر تحميل الترجمات."
 msgid "Unknown or incomplete command. Use --help for usage."
 msgstr "أمر غير معروف أو غير مكتمل. استخدم --help لعرض طريقة الاستخدام."
 
-#: src/main.c:72
+#: src/main.c:72 src/appearance.c:85
 #, c-format
 msgid "Invalid arguments. Use --help for command usage."
 msgstr "وسائط غير صالحة. استخدم --help لعرض صيغة الأمر."
@@ -46,236 +46,445 @@ msgstr "يجب أن تكون وسائط الأمر بترميز UTF-8 صالح."
 msgid "Unknown command path. Use describe to list command metadata."
 msgstr "مسار الأمر غير معروف. استخدم describe لعرض بيانات الأوامر."
 
-#: src/commands.c:10
+#: src/commands.c:11
 msgid "Command path to describe."
 msgstr "مسار الأمر الذي تريد عرض بياناته."
 
-#: src/commands.c:14 src/commands.c:18
+#: src/commands.c:15 src/commands.c:19
 msgid "Setting key."
 msgstr "مفتاح الإعداد."
 
-#: src/commands.c:20
+#: src/commands.c:21
 msgid "Value to store. An empty value clears supported selections."
 msgstr "القيمة المراد حفظها. تؤدي القيمة الفارغة إلى مسح الاختيارات المدعومة."
 
-#: src/commands.c:24 src/commands.c:27
+#: src/commands.c:25 src/commands.c:28
 msgid "Stable Wayland output name."
 msgstr "اسم ثابت لمخرج Wayland."
 
-#: src/commands.c:28
+#: src/commands.c:29
 msgid "Wallpaper image path."
 msgstr "مسار صورة الخلفية."
 
-#: src/commands.c:32
+#: src/commands.c:33
 msgid "Read the current values of the supported settings."
 msgstr "قراءة القيم الحالية للإعدادات المدعومة."
 
-#: src/commands.c:36
+#: src/commands.c:47 src/commands.c:67
+msgid "Palette source: nord, solarized, or wallpaper."
+msgstr "مصدر لوحة الألوان: nord أو solarized أو wallpaper."
+
+#: src/commands.c:51 src/commands.c:71
+msgid "Absolute wallpaper image path; required for wallpaper source."
+msgstr "المسار المطلق لصورة الخلفية؛ مطلوب عند اختيار wallpaper."
+
+#: src/commands.c:53 src/commands.c:73
+msgid "Generated color variant."
+msgstr "نسق الألوان المُنشأ."
+
+#: src/commands.c:57 src/commands.c:77
+msgid "Generated visual style profile."
+msgstr "ملف نمط العرض المُنشأ."
+
+#: src/commands.c:61 src/commands.c:81
+msgid "Wallpaper color extraction strategy."
+msgstr "طريقة استخراج الألوان من الخلفية."
+
+#: src/commands.c:85
+msgid ""
+"Stable output name; uses the saved default for wallpaper source when omitted."
+msgstr ""
+"اسم ثابت للشاشة؛ يستخدم الشاشة الافتراضية المحفوظة عند اختيار wallpaper إذا "
+"لم يُحدد."
+
+#: src/commands.c:90
 msgid "List available commands."
 msgstr "عرض الأوامر المتاحة."
 
-#: src/commands.c:37
+#: src/commands.c:91
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "عرض الأوامر وملخصاتها دون الاتصال بـ settingsd."
 
-#: src/commands.c:40
+#: src/commands.c:94
 msgid "Show command metadata."
 msgstr "عرض بيانات الأوامر."
 
-#: src/commands.c:41
+#: src/commands.c:95
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr "عرض مسارات الأوامر وأنواع الوسائط والاختيارات والخيارات والأوصاف."
 
-#: src/commands.c:44
+#: src/commands.c:98
 msgid "Show command help."
 msgstr "عرض مساعدة الأوامر."
 
-#: src/commands.c:45
+#: src/commands.c:99
 msgid "Show general help or help for a command or command group."
 msgstr "عرض المساعدة العامة أو مساعدة أمر أو مجموعة أوامر."
 
-#: src/commands.c:48
+#: src/commands.c:102
 msgid "Show the client version."
 msgstr "عرض إصدار العميل."
 
-#: src/commands.c:48
+#: src/commands.c:102
 msgid "Print the plainroot-ctl version."
 msgstr "إظهار إصدار plainroot-ctl."
 
-#: src/commands.c:51
+#: src/commands.c:105
 msgid "List supported settings."
 msgstr "عرض الإعدادات المدعومة."
 
-#: src/commands.c:52
+#: src/commands.c:106
 msgid "List the supported setting keys, or read their current values."
 msgstr "عرض مفاتيح الإعدادات المدعومة أو قراءة قيمها الحالية."
 
-#: src/commands.c:57
+#: src/commands.c:111
 msgid "Read a setting."
 msgstr "قراءة إعداد."
 
-#: src/commands.c:57
+#: src/commands.c:111
 msgid "Read one supported setting value."
 msgstr "قراءة قيمة إعداد مدعوم واحد."
 
-#: src/commands.c:62
+#: src/commands.c:116
 msgid "Update a setting."
 msgstr "تحديث إعداد."
 
-#: src/commands.c:62
+#: src/commands.c:116
 msgid "Store one supported setting value."
 msgstr "حفظ قيمة إعداد مدعوم."
 
-#: src/commands.c:67
+#: src/commands.c:121
 msgid "Read an output wallpaper."
 msgstr "قراءة خلفية مخرج."
 
-#: src/commands.c:68
+#: src/commands.c:122
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "قراءة تعيين الخلفية المحفوظ لمخرج واحد."
 
-#: src/commands.c:73
+#: src/commands.c:127
 msgid "Set an output wallpaper."
 msgstr "تعيين خلفية لمخرج."
 
-#: src/commands.c:74
+#: src/commands.c:128
 msgid "Save an absolute wallpaper path for one output."
 msgstr "حفظ مسار مطلق للخلفية على مخرج واحد."
 
-#: src/commands.c:79
+#: src/commands.c:133
 msgid "Clear an output wallpaper."
 msgstr "مسح خلفية مخرج."
 
-#: src/commands.c:80
+#: src/commands.c:134
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "إزالة تعيين الخلفية المحفوظ لمخرج واحد."
 
-#: src/output.c:91
+#: src/commands.c:140
+msgid "Preview a generated appearance."
+msgstr "معاينة مظهر مُنشأ."
+
+#: src/commands.c:141
+msgid "Generate a theme snapshot without applying it or contacting settingsd."
+msgstr "إنشاء لقطة للسمة دون تطبيقها أو الاتصال بـ settingsd."
+
+#: src/commands.c:147
+msgid "Apply a generated appearance."
+msgstr "تطبيق مظهر مُنشأ."
+
+#: src/commands.c:148
+msgid "Generate theme files and update settingsd without opening a window."
+msgstr "إنشاء ملفات السمة وتحديث settingsd دون فتح نافذة."
+
+#: src/commands.c:421
+#, c-format
+msgid "Appearance commands are not available in this build."
+msgstr "أوامر المظهر غير متاحة في هذا الإصدار."
+
+#: src/output.c:86 src/output.c:114
 #, c-format
 msgid "required"
 msgstr "مطلوب"
 
-#: src/output.c:91
+#: src/output.c:86 src/output.c:114
 #, c-format
 msgid "optional"
 msgstr "اختياري"
 
-#: src/output.c:94
+#: src/output.c:89 src/output.c:117
 #, c-format
 msgid "Choices"
 msgstr "الاختيارات"
 
-#: src/output.c:102
+#: src/output.c:97
 #, c-format
 msgid "Command"
 msgstr "الأمر"
 
-#: src/output.c:103 src/output.c:230
+#: src/output.c:98 src/output.c:245
 #, c-format
 msgid "Usage"
 msgstr "الاستخدام"
 
-#: src/output.c:104
+#: src/output.c:99
 #, c-format
 msgid "Summary"
 msgstr "الملخص"
 
-#: src/output.c:105
+#: src/output.c:100
 #, c-format
 msgid "Description"
 msgstr "الوصف"
 
-#: src/output.c:108
+#: src/output.c:103
 #, c-format
 msgid "Arguments"
 msgstr "الوسائط"
 
-#: src/output.c:113
+#: src/output.c:108
 #, c-format
 msgid "Options"
 msgstr "الخيارات"
 
-#: src/output.c:163
+#: src/output.c:178
 #, c-format
 msgid "Available commands:"
 msgstr "الأوامر المتاحة:"
 
-#: src/output.c:180
+#: src/output.c:195
 #, c-format
 msgid "Command metadata:"
 msgstr "بيانات الأوامر:"
 
-#: src/output.c:236
+#: src/output.c:251
 #, c-format
 msgid "Use --help after a command for details."
 msgstr "أضف --help بعد الأمر لعرض التفاصيل."
 
-#: src/output.c:238
+#: src/output.c:253
 #, c-format
 msgid "Commands:"
 msgstr "الأوامر:"
 
-#: src/output.c:269
+#: src/output.c:284
 #, c-format
 msgid "Supported settings:"
 msgstr "الإعدادات المدعومة:"
 
-#: src/output.c:292 src/output.c:311
+#: src/output.c:307 src/output.c:326
 #, c-format
 msgid "%s: %s\n"
 msgstr "%s: %s\n"
 
-#: src/output.c:293 src/output.c:307 src/output.c:325
+#: src/output.c:308 src/output.c:322 src/output.c:340
 #, c-format
 msgid "<unset>"
 msgstr "<غير مضبوط>"
 
-#: src/output.c:309
+#: src/output.c:324
 #, c-format
 msgid "Updated %s: %s\n"
 msgstr "تم تحديث %s: %s\n"
 
-#: src/output.c:327
+#: src/output.c:342
 #, c-format
 msgid "Updated wallpaper for %s: %s\n"
 msgstr "تم تحديث خلفية %s: %s\n"
 
-#: src/output.c:330
+#: src/output.c:345
 #, c-format
 msgid "Wallpaper for %s: %s\n"
 msgstr "خلفية %s: %s\n"
 
-#: src/output.c:352
+#: src/output.c:367
 #, c-format
 msgid "Invalid setting or command argument."
 msgstr "إعداد أو وسيط أمر غير صالح."
 
-#: src/output.c:355
+#: src/output.c:370
 #, c-format
 msgid "Value exceeds the supported size."
 msgstr "تتجاوز القيمة الحجم المدعوم."
 
-#: src/output.c:359
+#: src/output.c:374
 #, c-format
 msgid "Settings service is unavailable."
 msgstr "خدمة الإعدادات غير متاحة."
 
-#: src/output.c:362
+#: src/output.c:377
 #, c-format
 msgid "The request timed out."
 msgstr "انتهت مهلة الطلب."
 
-#: src/output.c:365
+#: src/output.c:380
 #, c-format
 msgid "Permission denied."
 msgstr "تم رفض الإذن."
 
-#: src/output.c:368
+#: src/output.c:383
 #, c-format
 msgid "Settings storage failed."
 msgstr "تعذر حفظ الإعدادات."
 
-#: src/output.c:370
+#: src/output.c:386
+#, c-format
+msgid "The settings changed during the operation; try again."
+msgstr "تغيّرت الإعدادات أثناء العملية. حاول مجددًا."
+
+#: src/output.c:388
 #, c-format
 msgid "Settings operation failed."
 msgstr "فشلت عملية الإعدادات."
+
+#: src/appearance.c:141
+#, c-format
+msgid ""
+"Appearance changed during the operation; review the current selection and "
+"try again."
+msgstr "تغيّر المظهر أثناء العملية. راجع الاختيار الحالي ثم حاول مجددًا."
+
+#: src/appearance.c:143
+#, c-format
+msgid "Could not save appearance settings."
+msgstr "تعذر حفظ إعدادات المظهر."
+
+#: src/appearance.c:145
+#, c-format
+msgid "Appearance files could not be written."
+msgstr "تعذرت كتابة ملفات المظهر."
+
+#: src/appearance.c:146
+#, c-format
+msgid "Could not apply the appearance."
+msgstr "تعذر تطبيق المظهر."
+
+#: src/appearance.c:203 src/appearance.c:209
+#, c-format
+msgid "Could not load the wallpaper image."
+msgstr "تعذر تحميل صورة الخلفية."
+
+#: src/appearance.c:226 src/appearance.c:231
+#, c-format
+msgid "Could not generate the appearance theme."
+msgstr "تعذر إنشاء سمة المظهر."
+
+#: src/appearance.c:242
+#, c-format
+msgid "Could not identify the generated theme."
+msgstr "تعذر تحديد السمة التي أُنشئت."
+
+#: src/appearance.c:273
+#, c-format
+msgid "No output was supplied and no default output is configured."
+msgstr "لم يتم تحديد شاشة ولم تُضبط شاشة افتراضية."
+
+#: src/appearance_output.c:50
+#, c-format
+msgid "Theme bundle"
+msgstr "حزمة السمة"
+
+#: src/appearance_output.c:52
+#, c-format
+msgid "GTK theme"
+msgstr "سمة GTK"
+
+#: src/appearance_output.c:54
+#, c-format
+msgid "Terminal themes"
+msgstr "سمات الطرفية"
+
+#: src/appearance_output.c:56
+#, c-format
+msgid "Terminal theme"
+msgstr "سمة الطرفية"
+
+#: src/appearance_output.c:58
+#, c-format
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: src/appearance_output.c:60
+#, c-format
+msgid "Wallpaper"
+msgstr "خلفية الشاشة"
+
+#: src/appearance_output.c:61
+#, c-format
+msgid "Unknown target"
+msgstr "وجهة غير معروفة"
+
+#: src/appearance_output.c:68
+#, c-format
+msgid "Not attempted"
+msgstr "لم تبدأ"
+
+#: src/appearance_output.c:70
+#, c-format
+msgid "Succeeded"
+msgstr "نجحت"
+
+#: src/appearance_output.c:72
+#, c-format
+msgid "Failed"
+msgstr "فشلت"
+
+#: src/appearance_output.c:74
+#, c-format
+msgid "Not requested"
+msgstr "غير مطلوبة"
+
+#: src/appearance_output.c:75
+#, c-format
+msgid "Unknown status"
+msgstr "حالة غير معروفة"
+
+#: src/appearance_output.c:158
+#, c-format
+msgid "Appearance theme preview"
+msgstr "معاينة سمة المظهر"
+
+#: src/appearance_output.c:159
+#, c-format
+msgid "Theme ID"
+msgstr "معرّف السمة"
+
+#: src/appearance_output.c:160
+#, c-format
+msgid "Source"
+msgstr "المصدر"
+
+#: src/appearance_output.c:162
+#, c-format
+msgid "Profile"
+msgstr "الملف"
+
+#: src/appearance_output.c:164
+#, c-format
+msgid "Variant"
+msgstr "النسق"
+
+#: src/appearance_output.c:169
+#, c-format
+msgid "Primary color"
+msgstr "اللون الأساسي"
+
+#: src/appearance_output.c:170
+#, c-format
+msgid "Semantic colors"
+msgstr "الألوان الدلالية"
+
+#: src/appearance_output.c:218
+#, c-format
+msgid "Applied appearance"
+msgstr "تم تطبيق المظهر"
+
+#: src/appearance_output.c:219
+#, c-format
+msgid "Appearance apply failed"
+msgstr "تعذر تطبيق المظهر"
+
+#: src/appearance_output.c:222
+#, c-format
+msgid "Output"
+msgstr "الشاشة"
+
+#, c-format
+#~ msgid "Details"
+#~ msgstr "التفاصيل"

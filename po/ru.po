@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 07:06+0200\n"
+"POT-Creation-Date: 2026-10-31 08:12+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -36,7 +36,7 @@ msgstr ""
 "Неизвестная или неполная команда. Используйте --help, чтобы посмотреть "
 "справку."
 
-#: src/main.c:72
+#: src/main.c:72 src/appearance.c:85
 #, c-format
 msgid "Invalid arguments. Use --help for command usage."
 msgstr ""
@@ -55,238 +55,450 @@ msgstr ""
 "Неизвестный путь команды. Используйте describe, чтобы просмотреть метаданные "
 "команд."
 
-#: src/commands.c:10
+#: src/commands.c:11
 msgid "Command path to describe."
 msgstr "Путь команды, метаданные которой нужно показать."
 
-#: src/commands.c:14 src/commands.c:18
+#: src/commands.c:15 src/commands.c:19
 msgid "Setting key."
 msgstr "Ключ настройки."
 
-#: src/commands.c:20
+#: src/commands.c:21
 msgid "Value to store. An empty value clears supported selections."
 msgstr "Сохраняемое значение. Пустое значение сбрасывает поддерживаемый выбор."
 
-#: src/commands.c:24 src/commands.c:27
+#: src/commands.c:25 src/commands.c:28
 msgid "Stable Wayland output name."
 msgstr "Стабильное имя выхода Wayland."
 
-#: src/commands.c:28
+#: src/commands.c:29
 msgid "Wallpaper image path."
 msgstr "Путь к изображению обоев."
 
-#: src/commands.c:32
+#: src/commands.c:33
 msgid "Read the current values of the supported settings."
 msgstr "Показать текущие значения поддерживаемых настроек."
 
-#: src/commands.c:36
+#: src/commands.c:47 src/commands.c:67
+msgid "Palette source: nord, solarized, or wallpaper."
+msgstr "Источник палитры: nord, solarized или wallpaper."
+
+#: src/commands.c:51 src/commands.c:71
+msgid "Absolute wallpaper image path; required for wallpaper source."
+msgstr ""
+"Абсолютный путь к изображению обоев; обязателен для источника wallpaper."
+
+#: src/commands.c:53 src/commands.c:73
+msgid "Generated color variant."
+msgstr "Вариант цветовой схемы."
+
+#: src/commands.c:57 src/commands.c:77
+msgid "Generated visual style profile."
+msgstr "Профиль визуального стиля."
+
+#: src/commands.c:61 src/commands.c:81
+msgid "Wallpaper color extraction strategy."
+msgstr "Способ извлечения цветов из обоев."
+
+#: src/commands.c:85
+msgid ""
+"Stable output name; uses the saved default for wallpaper source when omitted."
+msgstr ""
+"Стабильное имя выхода; для wallpaper при отсутствии используется сохранённый "
+"выход по умолчанию."
+
+#: src/commands.c:90
 msgid "List available commands."
 msgstr "Показать список доступных команд."
 
-#: src/commands.c:37
+#: src/commands.c:91
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "Показать команды и их описания без подключения к settingsd."
 
-#: src/commands.c:40
+#: src/commands.c:94
 msgid "Show command metadata."
 msgstr "Показать метаданные команд."
 
-#: src/commands.c:41
+#: src/commands.c:95
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 "Показать пути команд, типы аргументов, варианты выбора, параметры и описания."
 
-#: src/commands.c:44
+#: src/commands.c:98
 msgid "Show command help."
 msgstr "Показать справку по командам."
 
-#: src/commands.c:45
+#: src/commands.c:99
 msgid "Show general help or help for a command or command group."
 msgstr "Показать общую справку или справку по команде либо группе команд."
 
-#: src/commands.c:48
+#: src/commands.c:102
 msgid "Show the client version."
 msgstr "Показать версию клиента."
 
-#: src/commands.c:48
+#: src/commands.c:102
 msgid "Print the plainroot-ctl version."
 msgstr "Вывести версию plainroot-ctl."
 
-#: src/commands.c:51
+#: src/commands.c:105
 msgid "List supported settings."
 msgstr "Показать список поддерживаемых настроек."
 
-#: src/commands.c:52
+#: src/commands.c:106
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 "Показать ключи поддерживаемых настроек или прочитать их текущие значения."
 
-#: src/commands.c:57
+#: src/commands.c:111
 msgid "Read a setting."
 msgstr "Прочитать настройку."
 
-#: src/commands.c:57
+#: src/commands.c:111
 msgid "Read one supported setting value."
 msgstr "Прочитать значение одной поддерживаемой настройки."
 
-#: src/commands.c:62
+#: src/commands.c:116
 msgid "Update a setting."
 msgstr "Изменить настройку."
 
-#: src/commands.c:62
+#: src/commands.c:116
 msgid "Store one supported setting value."
 msgstr "Сохранить значение поддерживаемой настройки."
 
-#: src/commands.c:67
+#: src/commands.c:121
 msgid "Read an output wallpaper."
 msgstr "Прочитать обои для выхода."
 
-#: src/commands.c:68
+#: src/commands.c:122
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "Прочитать сохраненное назначение обоев для одного выхода."
 
-#: src/commands.c:73
+#: src/commands.c:127
 msgid "Set an output wallpaper."
 msgstr "Установить обои для выхода."
 
-#: src/commands.c:74
+#: src/commands.c:128
 msgid "Save an absolute wallpaper path for one output."
 msgstr "Сохранить абсолютный путь к обоям для одного выхода."
 
-#: src/commands.c:79
+#: src/commands.c:133
 msgid "Clear an output wallpaper."
 msgstr "Очистить обои для выхода."
 
-#: src/commands.c:80
+#: src/commands.c:134
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "Удалить сохраненное назначение обоев для одного выхода."
 
-#: src/output.c:91
+#: src/commands.c:140
+msgid "Preview a generated appearance."
+msgstr "Предварительно просмотреть оформление."
+
+#: src/commands.c:141
+msgid "Generate a theme snapshot without applying it or contacting settingsd."
+msgstr "Создать снимок темы без применения и подключения к settingsd."
+
+#: src/commands.c:147
+msgid "Apply a generated appearance."
+msgstr "Применить оформление."
+
+#: src/commands.c:148
+msgid "Generate theme files and update settingsd without opening a window."
+msgstr "Создать файлы темы и обновить settingsd, не открывая окно."
+
+#: src/commands.c:421
+#, c-format
+msgid "Appearance commands are not available in this build."
+msgstr "Команды оформления недоступны в этой сборке."
+
+#: src/output.c:86 src/output.c:114
 #, c-format
 msgid "required"
 msgstr "обязательный"
 
-#: src/output.c:91
+#: src/output.c:86 src/output.c:114
 #, c-format
 msgid "optional"
 msgstr "необязательный"
 
-#: src/output.c:94
+#: src/output.c:89 src/output.c:117
 #, c-format
 msgid "Choices"
 msgstr "Варианты"
 
-#: src/output.c:102
+#: src/output.c:97
 #, c-format
 msgid "Command"
 msgstr "Команда"
 
-#: src/output.c:103 src/output.c:230
+#: src/output.c:98 src/output.c:245
 #, c-format
 msgid "Usage"
 msgstr "Использование"
 
-#: src/output.c:104
+#: src/output.c:99
 #, c-format
 msgid "Summary"
 msgstr "Кратко"
 
-#: src/output.c:105
+#: src/output.c:100
 #, c-format
 msgid "Description"
 msgstr "Описание"
 
-#: src/output.c:108
+#: src/output.c:103
 #, c-format
 msgid "Arguments"
 msgstr "Аргументы"
 
-#: src/output.c:113
+#: src/output.c:108
 #, c-format
 msgid "Options"
 msgstr "Параметры"
 
-#: src/output.c:163
+#: src/output.c:178
 #, c-format
 msgid "Available commands:"
 msgstr "Доступные команды:"
 
-#: src/output.c:180
+#: src/output.c:195
 #, c-format
 msgid "Command metadata:"
 msgstr "Метаданные команд:"
 
-#: src/output.c:236
+#: src/output.c:251
 #, c-format
 msgid "Use --help after a command for details."
 msgstr "Добавьте --help после команды, чтобы увидеть подробности."
 
-#: src/output.c:238
+#: src/output.c:253
 #, c-format
 msgid "Commands:"
 msgstr "Команды:"
 
-#: src/output.c:269
+#: src/output.c:284
 #, c-format
 msgid "Supported settings:"
 msgstr "Поддерживаемые настройки:"
 
-#: src/output.c:292 src/output.c:311
+#: src/output.c:307 src/output.c:326
 #, c-format
 msgid "%s: %s\n"
 msgstr "%s: %s\n"
 
-#: src/output.c:293 src/output.c:307 src/output.c:325
+#: src/output.c:308 src/output.c:322 src/output.c:340
 #, c-format
 msgid "<unset>"
 msgstr "<не задано>"
 
-#: src/output.c:309
+#: src/output.c:324
 #, c-format
 msgid "Updated %s: %s\n"
 msgstr "Обновлено %s: %s\n"
 
-#: src/output.c:327
+#: src/output.c:342
 #, c-format
 msgid "Updated wallpaper for %s: %s\n"
 msgstr "Обои для %s обновлены: %s\n"
 
-#: src/output.c:330
+#: src/output.c:345
 #, c-format
 msgid "Wallpaper for %s: %s\n"
 msgstr "Обои для %s: %s\n"
 
-#: src/output.c:352
+#: src/output.c:367
 #, c-format
 msgid "Invalid setting or command argument."
 msgstr "Недопустимая настройка или аргумент команды."
 
-#: src/output.c:355
+#: src/output.c:370
 #, c-format
 msgid "Value exceeds the supported size."
 msgstr "Размер значения превышает допустимый."
 
-#: src/output.c:359
+#: src/output.c:374
 #, c-format
 msgid "Settings service is unavailable."
 msgstr "Сервис настроек недоступен."
 
-#: src/output.c:362
+#: src/output.c:377
 #, c-format
 msgid "The request timed out."
 msgstr "Время ожидания запроса истекло."
 
-#: src/output.c:365
+#: src/output.c:380
 #, c-format
 msgid "Permission denied."
 msgstr "Недостаточно прав."
 
-#: src/output.c:368
+#: src/output.c:383
 #, c-format
 msgid "Settings storage failed."
 msgstr "Не удалось сохранить настройки."
 
-#: src/output.c:370
+#: src/output.c:386
+#, c-format
+msgid "The settings changed during the operation; try again."
+msgstr "Настройки изменились во время операции. Повторите попытку."
+
+#: src/output.c:388
 #, c-format
 msgid "Settings operation failed."
 msgstr "Не удалось выполнить операцию с настройками."
+
+#: src/appearance.c:141
+#, c-format
+msgid ""
+"Appearance changed during the operation; review the current selection and "
+"try again."
+msgstr ""
+"Внешний вид изменился во время операции. Проверьте текущий выбор и повторите "
+"попытку."
+
+#: src/appearance.c:143
+#, c-format
+msgid "Could not save appearance settings."
+msgstr "Не удалось сохранить настройки внешнего вида."
+
+#: src/appearance.c:145
+#, c-format
+msgid "Appearance files could not be written."
+msgstr "Не удалось записать файлы оформления."
+
+#: src/appearance.c:146
+#, c-format
+msgid "Could not apply the appearance."
+msgstr "Не удалось применить оформление."
+
+#: src/appearance.c:203 src/appearance.c:209
+#, c-format
+msgid "Could not load the wallpaper image."
+msgstr "Не удалось загрузить изображение обоев."
+
+#: src/appearance.c:226 src/appearance.c:231
+#, c-format
+msgid "Could not generate the appearance theme."
+msgstr "Не удалось создать тему оформления."
+
+#: src/appearance.c:242
+#, c-format
+msgid "Could not identify the generated theme."
+msgstr "Не удалось определить созданную тему."
+
+#: src/appearance.c:273
+#, c-format
+msgid "No output was supplied and no default output is configured."
+msgstr "Выход не указан, а выход по умолчанию не настроен."
+
+#: src/appearance_output.c:50
+#, c-format
+msgid "Theme bundle"
+msgstr "Набор файлов темы"
+
+#: src/appearance_output.c:52
+#, c-format
+msgid "GTK theme"
+msgstr "Тема GTK"
+
+#: src/appearance_output.c:54
+#, c-format
+msgid "Terminal themes"
+msgstr "Темы терминала"
+
+#: src/appearance_output.c:56
+#, c-format
+msgid "Terminal theme"
+msgstr "Тема терминала"
+
+#: src/appearance_output.c:58
+#, c-format
+msgid "Settings"
+msgstr "Настройки"
+
+#: src/appearance_output.c:60
+#, c-format
+msgid "Wallpaper"
+msgstr "Обои"
+
+#: src/appearance_output.c:61
+#, c-format
+msgid "Unknown target"
+msgstr "Неизвестная цель"
+
+#: src/appearance_output.c:68
+#, c-format
+msgid "Not attempted"
+msgstr "Не выполнялось"
+
+#: src/appearance_output.c:70
+#, c-format
+msgid "Succeeded"
+msgstr "Выполнено"
+
+#: src/appearance_output.c:72
+#, c-format
+msgid "Failed"
+msgstr "Ошибка"
+
+#: src/appearance_output.c:74
+#, c-format
+msgid "Not requested"
+msgstr "Не запрошено"
+
+#: src/appearance_output.c:75
+#, c-format
+msgid "Unknown status"
+msgstr "Неизвестный статус"
+
+#: src/appearance_output.c:158
+#, c-format
+msgid "Appearance theme preview"
+msgstr "Предварительный просмотр темы оформления"
+
+#: src/appearance_output.c:159
+#, c-format
+msgid "Theme ID"
+msgstr "Идентификатор темы"
+
+#: src/appearance_output.c:160
+#, c-format
+msgid "Source"
+msgstr "Источник"
+
+#: src/appearance_output.c:162
+#, c-format
+msgid "Profile"
+msgstr "Профиль"
+
+#: src/appearance_output.c:164
+#, c-format
+msgid "Variant"
+msgstr "Вариант"
+
+#: src/appearance_output.c:169
+#, c-format
+msgid "Primary color"
+msgstr "Основной цвет"
+
+#: src/appearance_output.c:170
+#, c-format
+msgid "Semantic colors"
+msgstr "Семантические цвета"
+
+#: src/appearance_output.c:218
+#, c-format
+msgid "Applied appearance"
+msgstr "Оформление применено"
+
+#: src/appearance_output.c:219
+#, c-format
+msgid "Appearance apply failed"
+msgstr "Не удалось применить оформление"
+
+#: src/appearance_output.c:222
+#, c-format
+msgid "Output"
+msgstr "Выход"
+
+#, c-format
+#~ msgid "Details"
+#~ msgstr "Подробности"
