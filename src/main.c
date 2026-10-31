@@ -1,140 +1,175 @@
 #include "cli.h"
+#include "commands.h"
 
 #include <glib.h>
-#include <stdio.h>
+#include <plainroot/i18n/i18n.h>
+
 #include <string.h>
 
-#ifndef PLAINROOT_CLI_VERSION
-#define PLAINROOT_CLI_VERSION "unknown"
-#endif
+typedef struct {
+  int count;
+  char **values;
+} parsed_arguments;
 
-static void print_usage(void) {
-  puts("Usage: plainroot-ctl [--json] COMMAND\n"
-       "\n"
-       "Commands:\n"
-       "  list                              List all commands\n"
-       "  settings list [--values]          List supported settings\n"
-       "  settings get KEY                 Read a supported setting\n"
-       "  settings set KEY VALUE           Update a supported setting\n"
-       "  wallpaper get OUTPUT             Read an output wallpaper\n"
-       "  wallpaper set OUTPUT ABS_PATH   Set an output wallpaper\n"
-       "  wallpaper clear OUTPUT          Clear an output wallpaper\n"
-       "\n"
-       "Setting keys: active-theme, color-scheme, default-output\n"
-       "Use --json for schema_version 1 JSON output.");
-}
-
-static bool command_arguments_are_valid_utf8(int argc, char **argv) {
+static bool command_arguments_are_valid_utf8(int argc, char *const argv[]) {
   for (int index = 0; index < argc; index++)
     if (!g_utf8_validate(argv[index], -1, NULL)) return false;
   return true;
 }
 
-static int print_version(cli_output_format format) {
-  if (format == CLI_OUTPUT_JSON)
-    printf("{\"schema_version\":1,\"version\":\"%s\"}\n",
-           PLAINROOT_CLI_VERSION);
-  else
-    printf("plainroot-ctl %s\n", PLAINROOT_CLI_VERSION);
+static int initialize_localization(cli_output_format format) {
+  plainroot_i18n_options_v1 options = {0};
+  options.struct_size = sizeof(options);
+  char error[512] = {0};
+  plainroot_i18n_result_v1 result =
+      plainroot_i18n_initialize_v1(&options, error, sizeof(error));
+  if (result != PLAINROOT_I18N_RESULT_OK)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
+                           "localization_failure",
+                           CLI_TR("Could not initialize localization."));
+  result = plainroot_i18n_bind_domain_v1("plainroot-cli", NULL, error,
+                                         sizeof(error));
+  if (result != PLAINROOT_I18N_RESULT_OK)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
+                           "localization_failure",
+                           CLI_TR("Could not load translations."));
   return CLI_EXIT_OK;
 }
 
-static int client_creation_exit_code(plainroot_settings_result_v1 result) {
-  if (result == PLAINROOT_SETTINGS_RESULT_SERVICE_UNAVAILABLE)
-    return CLI_EXIT_SERVICE_UNAVAILABLE;
-  if (result == PLAINROOT_SETTINGS_RESULT_INVALID_ARGUMENT)
-    return CLI_EXIT_USAGE;
-  return CLI_EXIT_OPERATION_FAILED;
+static void parse_arguments(int argc, char **argv, parsed_arguments *parsed,
+                            cli_output_format *format, bool *help_requested) {
+  parsed->count = 0;
+  parsed->values = g_new0(char *, (size_t)argc + 1);
+  *format = CLI_OUTPUT_TEXT;
+  *help_requested = false;
+  for (int index = 1; index < argc; index++) {
+    if (strcmp(argv[index], "--json") == 0) {
+      *format = CLI_OUTPUT_JSON;
+    } else if (strcmp(argv[index], "--help") == 0 ||
+               strcmp(argv[index], "-h") == 0) {
+      *help_requested = true;
+    } else {
+      parsed->values[parsed->count++] = argv[index];
+    }
+  }
 }
 
-static const char *client_creation_error_code(
-    plainroot_settings_result_v1 result) {
-  if (result == PLAINROOT_SETTINGS_RESULT_SERVICE_UNAVAILABLE)
-    return "service_unavailable";
-  if (result == PLAINROOT_SETTINGS_RESULT_TIMEOUT) return "timeout";
-  if (result == PLAINROOT_SETTINGS_RESULT_INVALID_ARGUMENT)
-    return "invalid_argument";
-  if (result == PLAINROOT_SETTINGS_RESULT_PERMISSION_DENIED)
-    return "permission_denied";
-  if (result == PLAINROOT_SETTINGS_RESULT_STORAGE_FAILURE)
-    return "storage_failure";
-  return "operation_failed";
+static int print_invalid_command(cli_output_format format) {
+  return cli_print_error(format, CLI_EXIT_USAGE, "usage",
+                         CLI_TR("Unknown or incomplete command. Use --help for usage."));
+}
+
+static int run_command(cli_output_format format, int argc, char **argv) {
+  size_t matched_words = 0;
+  const cli_command *command = cli_command_match(argc, argv, &matched_words);
+  if (command == NULL) return print_invalid_command(format);
+
+  char *const *arguments = argv + matched_words;
+  const int argument_count = argc - (int)matched_words;
+  if (!cli_command_arguments_valid(command, argument_count,
+                                   (char *const *)arguments))
+    return cli_print_error(format, CLI_EXIT_USAGE, "invalid_argument",
+                           CLI_TR("Invalid arguments. Use --help for command usage."));
+
+  if (!cli_command_needs_service(command, argument_count,
+                                 (char *const *)arguments))
+    return cli_execute_command(NULL, command, argument_count,
+                               (char *const *)arguments, format);
+
+  char error[512] = {0};
+  plainroot_settings_result_v1 service_result =
+      PLAINROOT_SETTINGS_RESULT_OK;
+  plainroot_settings_client *client =
+      plainroot_settings_client_create_with_result_v1(
+          error, sizeof(error), &service_result);
+  if (client == NULL)
+    return cli_report_settings_result(format, service_result);
+
+  int result = cli_execute_command(client, command, argument_count,
+                                   (char *const *)arguments, format);
+  plainroot_settings_client_destroy(client);
+  return result;
 }
 
 int main(int argc, char **argv) {
-  int command_index = 1;
-  cli_output_format format = CLI_OUTPUT_TEXT;
-  plainroot_settings_client *client;
-  plainroot_settings_result_v1 settings_result;
-  char error[512] = {0};
-  int result;
+  parsed_arguments parsed;
+  cli_output_format format;
+  bool help_requested;
+  parse_arguments(argc, argv, &parsed, &format, &help_requested);
 
-  if (command_index < argc && strcmp(argv[command_index], "--json") == 0) {
-    format = CLI_OUTPUT_JSON;
-    command_index++;
+  int localization_result = initialize_localization(format);
+  if (localization_result != CLI_EXIT_OK) {
+    g_free(parsed.values);
+    return localization_result;
   }
 
-  if (command_index >= argc || strcmp(argv[command_index], "--help") == 0 ||
-      strcmp(argv[command_index], "help") == 0) {
-    print_usage();
-    return command_index >= argc ? CLI_EXIT_USAGE : CLI_EXIT_OK;
-  }
-  if (strcmp(argv[command_index], "--version") == 0) {
-    if (command_index + 1 != argc)
-      return cli_print_error(format, CLI_EXIT_USAGE, "usage",
-                             "--version does not accept arguments");
-    return print_version(format);
-  }
-
-  if (strcmp(argv[command_index], "list") == 0) {
-    if (command_index + 1 != argc)
-      return cli_print_error(format, CLI_EXIT_USAGE, "usage",
-                             "list does not accept arguments");
-    cli_print_command_list(format);
-    return CLI_EXIT_OK;
-  }
-
-  char **command_args = argv + command_index + 1;
-  int command_argc = argc - command_index - 1;
-  if (!command_arguments_are_valid_utf8(command_argc, command_args))
-    return cli_print_error(format, CLI_EXIT_USAGE, "invalid_utf8",
-                           "command arguments must be valid UTF-8");
-  bool settings = strcmp(argv[command_index], "settings") == 0;
-  bool wallpaper = strcmp(argv[command_index], "wallpaper") == 0;
-  if (!settings && !wallpaper)
-    return cli_print_error(format, CLI_EXIT_USAGE, "usage",
-                           "unknown command; use --help for usage");
-  if (settings && !cli_settings_arguments_valid(command_argc, command_args))
-    return cli_print_error(format, CLI_EXIT_USAGE, "usage",
-                           "invalid settings command; use --help for usage");
-  if (wallpaper && !cli_wallpaper_arguments_valid(command_argc, command_args))
-    return cli_print_error(format, CLI_EXIT_USAGE, "usage",
-                           "invalid wallpaper command; use --help for usage");
-
-  if (settings && command_argc == 1 &&
-      strcmp(command_args[0], "list") == 0) {
-    cli_print_settings_list(format);
-    return CLI_EXIT_OK;
-  }
-
-  client = plainroot_settings_client_create_with_result_v1(
-      error, sizeof(error), &settings_result);
-  if (client == NULL) {
-    result = cli_print_error(
-        format, client_creation_exit_code(settings_result),
-        client_creation_error_code(settings_result),
-        error[0] == '\0' ? "could not connect to the session settings service"
-                         : error);
+  if (!command_arguments_are_valid_utf8(parsed.count, parsed.values)) {
+    int result = cli_print_error(format, CLI_EXIT_USAGE, "invalid_utf8",
+                                 CLI_TR("Command arguments must be valid UTF-8."));
+    g_free(parsed.values);
     return result;
   }
 
-  if (settings && strcmp(command_args[0], "list") == 0)
-    result = cli_run_settings_list(client, format);
-  else if (settings)
-    result = cli_run_settings(client, command_argc, command_args, format);
-  else
-    result = cli_run_wallpaper(client, command_argc, command_args, format);
+  if (help_requested) {
+    int result;
+    if (parsed.count > 0 && strcmp(parsed.values[0], "help") == 0) {
+      char **query = parsed.values + 1;
+      int query_count = parsed.count - 1;
+      if (!cli_command_query_valid(query_count, query))
+        result = print_invalid_command(format);
+      else {
+        cli_print_command_help(format, query_count, query);
+        result = CLI_EXIT_OK;
+      }
+    } else if (parsed.count == 0) {
+      cli_print_command_help(format, 0, NULL);
+      result = CLI_EXIT_OK;
+    } else {
+      size_t matched_words = 0;
+      const cli_command *match =
+          cli_command_match(parsed.count, parsed.values, &matched_words);
+      int query_count = match == NULL ? 1 : (int)matched_words;
+      if (query_count > parsed.count) query_count = parsed.count;
+      if (!cli_command_query_valid(query_count, parsed.values))
+        result = print_invalid_command(format);
+      else {
+        cli_print_command_help(format, query_count, parsed.values);
+        result = CLI_EXIT_OK;
+      }
+    }
+    g_free(parsed.values);
+    return result;
+  }
 
-  plainroot_settings_client_destroy(client);
+  if (parsed.count == 0) {
+    cli_print_command_help(format, 0, NULL);
+    g_free(parsed.values);
+    return CLI_EXIT_USAGE;
+  }
+
+  const cli_command *command = cli_command_match(parsed.count, parsed.values,
+                                                 NULL);
+  if (command == NULL) {
+    int result = print_invalid_command(format);
+    g_free(parsed.values);
+    return result;
+  }
+
+  size_t matched_words = 0;
+  command = cli_command_match(parsed.count, parsed.values, &matched_words);
+  char **arguments = parsed.values + matched_words;
+  int argument_count = parsed.count - (int)matched_words;
+  if ((command->action == CLI_COMMAND_HELP ||
+       command->action == CLI_COMMAND_DESCRIBE) &&
+      !cli_command_query_valid(argument_count, arguments)) {
+    int result = cli_print_error(
+        format, CLI_EXIT_USAGE, "invalid_argument",
+        CLI_TR("Unknown command path. Use describe to list command metadata."));
+    g_free(parsed.values);
+    return result;
+  }
+
+  int result = run_command(format, parsed.count, parsed.values);
+  g_free(parsed.values);
   return result;
 }

@@ -1,0 +1,60 @@
+#ifndef PLAINROOT_CLI_COMMANDS_H
+#define PLAINROOT_CLI_COMMANDS_H
+
+#include "cli.h"
+
+typedef enum {
+  CLI_COMMAND_LIST,
+  CLI_COMMAND_DESCRIBE,
+  CLI_COMMAND_HELP,
+  CLI_COMMAND_VERSION,
+  CLI_COMMAND_SETTINGS_LIST,
+  CLI_COMMAND_SETTINGS_GET,
+  CLI_COMMAND_SETTINGS_SET,
+  CLI_COMMAND_WALLPAPER_GET,
+  CLI_COMMAND_WALLPAPER_SET,
+  CLI_COMMAND_WALLPAPER_CLEAR,
+} cli_command_action;
+
+typedef struct {
+  const char *name;
+  const char *type;
+  const char *description;
+  const char *const *choices;
+  size_t choice_count;
+  bool required;
+} cli_argument_metadata;
+
+typedef struct {
+  const char *name;
+  const char *description;
+} cli_option_metadata;
+
+typedef struct {
+  const char *path;
+  const char *usage;
+  const char *summary;
+  const char *description;
+  const cli_argument_metadata *arguments;
+  size_t argument_count;
+  const cli_option_metadata *options;
+  size_t option_count;
+  cli_command_action action;
+} cli_command;
+
+size_t cli_command_count(void);
+const cli_command *cli_command_at(size_t index);
+const cli_command *cli_command_match(int argc, char *const argv[],
+                                     size_t *matched_words);
+bool cli_command_path_matches_query(const cli_command *command, int argc,
+                                    char *const argv[]);
+bool cli_command_query_valid(int argc, char *const argv[]);
+bool cli_command_arguments_valid(const cli_command *command, int argc,
+                                 char *const argv[]);
+bool cli_command_needs_service(const cli_command *command, int argc,
+                               char *const argv[]);
+int cli_execute_command(plainroot_settings_client *client,
+                        const cli_command *command, int argc,
+                        char *const argv[], cli_output_format format);
+
+#endif

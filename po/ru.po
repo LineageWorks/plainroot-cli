@@ -1,0 +1,292 @@
+# Russian translations for plainroot-cli package
+# Английские переводы для пакета plainroot-cli.
+# Copyright (C) 2026 THE plainroot-cli'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the plainroot-cli package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-cli 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-31 07:06+0200\n"
+"PO-Revision-Date: 2026-10-31 07:02+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/main.c:29
+#, c-format
+msgid "Could not initialize localization."
+msgstr "Не удалось инициализировать локализацию."
+
+#: src/main.c:35
+#, c-format
+msgid "Could not load translations."
+msgstr "Не удалось загрузить переводы."
+
+#: src/main.c:59
+#, c-format
+msgid "Unknown or incomplete command. Use --help for usage."
+msgstr ""
+"Неизвестная или неполная команда. Используйте --help, чтобы посмотреть "
+"справку."
+
+#: src/main.c:72
+#, c-format
+msgid "Invalid arguments. Use --help for command usage."
+msgstr ""
+"Недопустимые аргументы. Используйте --help, чтобы посмотреть синтаксис "
+"команды."
+
+#: src/main.c:108
+#, c-format
+msgid "Command arguments must be valid UTF-8."
+msgstr "Аргументы команды должны быть в корректной кодировке UTF-8."
+
+#: src/main.c:167
+#, c-format
+msgid "Unknown command path. Use describe to list command metadata."
+msgstr ""
+"Неизвестный путь команды. Используйте describe, чтобы просмотреть метаданные "
+"команд."
+
+#: src/commands.c:10
+msgid "Command path to describe."
+msgstr "Путь команды, метаданные которой нужно показать."
+
+#: src/commands.c:14 src/commands.c:18
+msgid "Setting key."
+msgstr "Ключ настройки."
+
+#: src/commands.c:20
+msgid "Value to store. An empty value clears supported selections."
+msgstr "Сохраняемое значение. Пустое значение сбрасывает поддерживаемый выбор."
+
+#: src/commands.c:24 src/commands.c:27
+msgid "Stable Wayland output name."
+msgstr "Стабильное имя выхода Wayland."
+
+#: src/commands.c:28
+msgid "Wallpaper image path."
+msgstr "Путь к изображению обоев."
+
+#: src/commands.c:32
+msgid "Read the current values of the supported settings."
+msgstr "Показать текущие значения поддерживаемых настроек."
+
+#: src/commands.c:36
+msgid "List available commands."
+msgstr "Показать список доступных команд."
+
+#: src/commands.c:37
+msgid "List commands and their summaries without connecting to settingsd."
+msgstr "Показать команды и их описания без подключения к settingsd."
+
+#: src/commands.c:40
+msgid "Show command metadata."
+msgstr "Показать метаданные команд."
+
+#: src/commands.c:41
+msgid "Show command paths, argument types, choices, options, and descriptions."
+msgstr ""
+"Показать пути команд, типы аргументов, варианты выбора, параметры и описания."
+
+#: src/commands.c:44
+msgid "Show command help."
+msgstr "Показать справку по командам."
+
+#: src/commands.c:45
+msgid "Show general help or help for a command or command group."
+msgstr "Показать общую справку или справку по команде либо группе команд."
+
+#: src/commands.c:48
+msgid "Show the client version."
+msgstr "Показать версию клиента."
+
+#: src/commands.c:48
+msgid "Print the plainroot-ctl version."
+msgstr "Вывести версию plainroot-ctl."
+
+#: src/commands.c:51
+msgid "List supported settings."
+msgstr "Показать список поддерживаемых настроек."
+
+#: src/commands.c:52
+msgid "List the supported setting keys, or read their current values."
+msgstr ""
+"Показать ключи поддерживаемых настроек или прочитать их текущие значения."
+
+#: src/commands.c:57
+msgid "Read a setting."
+msgstr "Прочитать настройку."
+
+#: src/commands.c:57
+msgid "Read one supported setting value."
+msgstr "Прочитать значение одной поддерживаемой настройки."
+
+#: src/commands.c:62
+msgid "Update a setting."
+msgstr "Изменить настройку."
+
+#: src/commands.c:62
+msgid "Store one supported setting value."
+msgstr "Сохранить значение поддерживаемой настройки."
+
+#: src/commands.c:67
+msgid "Read an output wallpaper."
+msgstr "Прочитать обои для выхода."
+
+#: src/commands.c:68
+msgid "Read the saved wallpaper assignment for one output."
+msgstr "Прочитать сохраненное назначение обоев для одного выхода."
+
+#: src/commands.c:73
+msgid "Set an output wallpaper."
+msgstr "Установить обои для выхода."
+
+#: src/commands.c:74
+msgid "Save an absolute wallpaper path for one output."
+msgstr "Сохранить абсолютный путь к обоям для одного выхода."
+
+#: src/commands.c:79
+msgid "Clear an output wallpaper."
+msgstr "Очистить обои для выхода."
+
+#: src/commands.c:80
+msgid "Remove the saved wallpaper assignment for one output."
+msgstr "Удалить сохраненное назначение обоев для одного выхода."
+
+#: src/output.c:91
+#, c-format
+msgid "required"
+msgstr "обязательный"
+
+#: src/output.c:91
+#, c-format
+msgid "optional"
+msgstr "необязательный"
+
+#: src/output.c:94
+#, c-format
+msgid "Choices"
+msgstr "Варианты"
+
+#: src/output.c:102
+#, c-format
+msgid "Command"
+msgstr "Команда"
+
+#: src/output.c:103 src/output.c:230
+#, c-format
+msgid "Usage"
+msgstr "Использование"
+
+#: src/output.c:104
+#, c-format
+msgid "Summary"
+msgstr "Кратко"
+
+#: src/output.c:105
+#, c-format
+msgid "Description"
+msgstr "Описание"
+
+#: src/output.c:108
+#, c-format
+msgid "Arguments"
+msgstr "Аргументы"
+
+#: src/output.c:113
+#, c-format
+msgid "Options"
+msgstr "Параметры"
+
+#: src/output.c:163
+#, c-format
+msgid "Available commands:"
+msgstr "Доступные команды:"
+
+#: src/output.c:180
+#, c-format
+msgid "Command metadata:"
+msgstr "Метаданные команд:"
+
+#: src/output.c:236
+#, c-format
+msgid "Use --help after a command for details."
+msgstr "Добавьте --help после команды, чтобы увидеть подробности."
+
+#: src/output.c:238
+#, c-format
+msgid "Commands:"
+msgstr "Команды:"
+
+#: src/output.c:269
+#, c-format
+msgid "Supported settings:"
+msgstr "Поддерживаемые настройки:"
+
+#: src/output.c:292 src/output.c:311
+#, c-format
+msgid "%s: %s\n"
+msgstr "%s: %s\n"
+
+#: src/output.c:293 src/output.c:307 src/output.c:325
+#, c-format
+msgid "<unset>"
+msgstr "<не задано>"
+
+#: src/output.c:309
+#, c-format
+msgid "Updated %s: %s\n"
+msgstr "Обновлено %s: %s\n"
+
+#: src/output.c:327
+#, c-format
+msgid "Updated wallpaper for %s: %s\n"
+msgstr "Обои для %s обновлены: %s\n"
+
+#: src/output.c:330
+#, c-format
+msgid "Wallpaper for %s: %s\n"
+msgstr "Обои для %s: %s\n"
+
+#: src/output.c:352
+#, c-format
+msgid "Invalid setting or command argument."
+msgstr "Недопустимая настройка или аргумент команды."
+
+#: src/output.c:355
+#, c-format
+msgid "Value exceeds the supported size."
+msgstr "Размер значения превышает допустимый."
+
+#: src/output.c:359
+#, c-format
+msgid "Settings service is unavailable."
+msgstr "Сервис настроек недоступен."
+
+#: src/output.c:362
+#, c-format
+msgid "The request timed out."
+msgstr "Время ожидания запроса истекло."
+
+#: src/output.c:365
+#, c-format
+msgid "Permission denied."
+msgstr "Недостаточно прав."
+
+#: src/output.c:368
+#, c-format
+msgid "Settings storage failed."
+msgstr "Не удалось сохранить настройки."
+
+#: src/output.c:370
+#, c-format
+msgid "Settings operation failed."
+msgstr "Не удалось выполнить операцию с настройками."

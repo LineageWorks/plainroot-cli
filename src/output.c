@@ -1,6 +1,11 @@
 #include "cli.h"
+#include "commands.h"
 
 #include <stdio.h>
+
+#ifndef PLAINROOT_CLI_VERSION
+#define PLAINROOT_CLI_VERSION "unknown"
+#endif
 
 static void write_json_string(FILE *stream, const char *value) {
   const unsigned char *cursor = (const unsigned char *)value;
@@ -24,29 +29,229 @@ static void write_json_string(FILE *stream, const char *value) {
   fputc('"', stream);
 }
 
-void cli_print_command_list(cli_output_format format) {
-  static const char *commands[] = {
-      "list", "settings list [--values]", "settings get KEY",
-      "settings set KEY VALUE",
-      "wallpaper get OUTPUT", "wallpaper set OUTPUT ABS_PATH",
-      "wallpaper clear OUTPUT",
-  };
+static void write_command_metadata(FILE *stream, const cli_command *command) {
+  fputs("{\"path\":", stream);
+  write_json_string(stream, command->path);
+  fputs(",\"usage\":", stream);
+  write_json_string(stream, command->usage);
+  fputs(",\"summary\":", stream);
+  write_json_string(stream, CLI_TR(command->summary));
+  fputs(",\"description\":", stream);
+  write_json_string(stream, CLI_TR(command->description));
+  fputs(",\"arguments\":[", stream);
+  for (size_t index = 0; index < command->argument_count; index++) {
+    const cli_argument_metadata *argument = &command->arguments[index];
+    if (index != 0) fputc(',', stream);
+    fputs("{\"name\":", stream);
+    write_json_string(stream, argument->name);
+    fputs(",\"type\":", stream);
+    write_json_string(stream, argument->type);
+    fprintf(stream, ",\"required\":%s,\"description\":",
+            argument->required ? "true" : "false");
+    write_json_string(stream, CLI_TR(argument->description));
+    fputs(",\"choices\":[", stream);
+    for (size_t choice = 0; choice < argument->choice_count; choice++) {
+      if (choice != 0) fputc(',', stream);
+      write_json_string(stream, argument->choices[choice]);
+    }
+    fputs("]}", stream);
+  }
+  fputs("],\"options\":[", stream);
+  for (size_t index = 0; index < command->option_count; index++) {
+    const cli_option_metadata *option = &command->options[index];
+    if (index != 0) fputc(',', stream);
+    fputs("{\"name\":", stream);
+    write_json_string(stream, option->name);
+    fputs(",\"description\":", stream);
+    write_json_string(stream, CLI_TR(option->description));
+    fputc('}', stream);
+  }
+  fputs("]}", stream);
+}
 
+static bool command_is_selected(const cli_command *command, int argc,
+                               char *const argv[]) {
+  return cli_command_path_matches_query(command, argc, argv);
+}
+
+static void write_command_array(FILE *stream, int argc, char *const argv[]) {
+  size_t written = 0;
+  fputc('[', stream);
+  for (size_t index = 0; index < cli_command_count(); index++) {
+    const cli_command *command = cli_command_at(index);
+    if (!command_is_selected(command, argc, argv)) continue;
+    if (written++ != 0) fputc(',', stream);
+    write_command_metadata(stream, command);
+  }
+  fputc(']', stream);
+}
+
+static void print_argument_text(const cli_argument_metadata *argument) {
+  printf("  %s (%s, %s): %s\n", argument->name, argument->type,
+         argument->required ? CLI_TR("required") : CLI_TR("optional"),
+         CLI_TR(argument->description));
+  if (argument->choice_count > 0) {
+    printf("    %s: ", CLI_TR("Choices"));
+    for (size_t index = 0; index < argument->choice_count; index++)
+      printf("%s%s", index == 0 ? "" : ", ", argument->choices[index]);
+    putchar('\n');
+  }
+}
+
+static void print_command_text(const cli_command *command) {
+  printf("%s: %s\n", CLI_TR("Command"), command->path);
+  printf("%s: %s\n", CLI_TR("Usage"), command->usage);
+  printf("%s: %s\n", CLI_TR("Summary"), CLI_TR(command->summary));
+  printf("%s: %s\n", CLI_TR("Description"),
+         CLI_TR(command->description));
+  if (command->argument_count > 0) {
+    printf("%s:\n", CLI_TR("Arguments"));
+    for (size_t index = 0; index < command->argument_count; index++)
+      print_argument_text(&command->arguments[index]);
+  }
+  if (command->option_count > 0) {
+    printf("%s:\n", CLI_TR("Options"));
+    for (size_t index = 0; index < command->option_count; index++)
+      printf("  %s: %s\n", command->options[index].name,
+             CLI_TR(command->options[index].description));
+  }
+}
+
+static void append_usage_text(char *buffer, size_t capacity, size_t *length,
+                              const char *text) {
+  if (*length >= capacity) return;
+  int written = snprintf(buffer + *length, capacity - *length, "%s", text);
+  if (written < 0) return;
+  if ((size_t)written >= capacity - *length)
+    *length = capacity - 1;
+  else
+    *length += (size_t)written;
+}
+
+static void format_command_list_entry(char *buffer, size_t capacity,
+                                      const cli_command *command) {
+  size_t length = 0;
+  buffer[0] = '\0';
+  append_usage_text(buffer, capacity, &length, command->path);
+  for (size_t index = 0; index < command->argument_count; index++) {
+    const cli_argument_metadata *argument = &command->arguments[index];
+    append_usage_text(buffer, capacity, &length, " ");
+    if (!argument->required) append_usage_text(buffer, capacity, &length, "[");
+    append_usage_text(buffer, capacity, &length, argument->name);
+    if (!argument->required) append_usage_text(buffer, capacity, &length, "]");
+  }
+  for (size_t index = 0; index < command->option_count; index++) {
+    append_usage_text(buffer, capacity, &length, " [");
+    append_usage_text(buffer, capacity, &length, command->options[index].name);
+    append_usage_text(buffer, capacity, &length, "]");
+  }
+}
+
+void cli_print_command_list(cli_output_format format) {
   if (format == CLI_OUTPUT_JSON) {
     fputs("{\"schema_version\":1,\"commands\":[", stdout);
-    for (size_t index = 0; index < sizeof(commands) / sizeof(commands[0]);
-         index++) {
-      if (index != 0) putchar(',');
-      write_json_string(stdout, commands[index]);
+    for (size_t index = 0; index < cli_command_count(); index++) {
+      if (index != 0) fputc(',', stdout);
+      char entry[512];
+      format_command_list_entry(entry, sizeof(entry), cli_command_at(index));
+      write_json_string(stdout, entry);
     }
     fputs("]}\n", stdout);
     return;
   }
 
-  puts("Available commands:");
-  for (size_t index = 0; index < sizeof(commands) / sizeof(commands[0]);
-       index++)
-    printf("  %s\n", commands[index]);
+  printf("%s\n", CLI_TR("Available commands:"));
+  for (size_t index = 0; index < cli_command_count(); index++) {
+    const cli_command *command = cli_command_at(index);
+    printf("  %-58s %s\n", command->usage, CLI_TR(command->summary));
+  }
+}
+
+void cli_print_command_description(cli_output_format format, int argc,
+                                   char *const argv[]) {
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"commands\":", stdout);
+    write_command_array(stdout, argc, argv);
+    fputs("}\n", stdout);
+    return;
+  }
+
+  if (argc == 0) {
+    printf("%s\n", CLI_TR("Command metadata:"));
+    for (size_t index = 0; index < cli_command_count(); index++) {
+      print_command_text(cli_command_at(index));
+      if (index + 1 < cli_command_count()) putchar('\n');
+    }
+    return;
+  }
+  for (size_t index = 0; index < cli_command_count(); index++) {
+    const cli_command *command = cli_command_at(index);
+    if (command_is_selected(command, argc, argv)) print_command_text(command);
+  }
+}
+
+void cli_print_command_help(cli_output_format format, int argc,
+                            char *const argv[]) {
+  size_t matched_words = 0;
+  const cli_command *matched = cli_command_match(argc, argv, &matched_words);
+  const bool single_command = matched != NULL;
+  const char *usage = "Usage: plainroot-ctl [--json] COMMAND";
+  char group_usage[512];
+  if (single_command) {
+    usage = matched->usage;
+  } else if (argc > 0) {
+    int length = snprintf(group_usage, sizeof(group_usage),
+                          "plainroot-ctl [--json]");
+    for (int index = 0; index < argc && length > 0 &&
+                        (size_t)length < sizeof(group_usage); index++)
+      length += snprintf(group_usage + length, sizeof(group_usage) - (size_t)length,
+                         " %s", argv[index]);
+    if (length > 0 && (size_t)length < sizeof(group_usage))
+      (void)snprintf(group_usage + length,
+                     sizeof(group_usage) - (size_t)length, " COMMAND");
+    usage = group_usage;
+  }
+
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"help\":{\"usage\":", stdout);
+    write_json_string(stdout, usage);
+    fputs(",\"commands\":", stdout);
+    if (single_command) {
+      fputc('[', stdout);
+      write_command_metadata(stdout, matched);
+      fputc(']', stdout);
+    } else {
+      write_command_array(stdout, argc, argv);
+    }
+    fputs("}}\n", stdout);
+    return;
+  }
+
+  printf("%s: %s\n", CLI_TR("Usage"), usage);
+  if (single_command) {
+    print_command_text(matched);
+    return;
+  }
+  if (argc == 0)
+    printf("%s\n", CLI_TR("Use --help after a command for details."));
+  else
+    printf("%s\n", CLI_TR("Commands:"));
+  for (size_t index = 0; index < cli_command_count(); index++) {
+    const cli_command *command = cli_command_at(index);
+    if (!command_is_selected(command, argc, argv)) continue;
+    printf("  %-58s %s\n", command->usage, CLI_TR(command->summary));
+  }
+  (void)matched_words;
+}
+
+void cli_print_version(cli_output_format format) {
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"version\":", stdout);
+    write_json_string(stdout, PLAINROOT_CLI_VERSION);
+    fputs("}\n", stdout);
+  } else {
+    printf("plainroot-ctl %s\n", PLAINROOT_CLI_VERSION);
+  }
 }
 
 void cli_print_setting_keys(cli_output_format format, const char *const *keys,
@@ -61,7 +266,7 @@ void cli_print_setting_keys(cli_output_format format, const char *const *keys,
     return;
   }
 
-  puts("Supported settings:");
+  printf("%s\n", CLI_TR("Supported settings:"));
   for (size_t index = 0; index < count; index++)
     printf("  %s\n", keys[index]);
 }
@@ -84,14 +289,14 @@ void cli_print_settings_values(cli_output_format format,
   }
 
   for (size_t index = 0; index < count; index++)
-    printf("%s: %s\n", keys[index],
-           values[index][0] == '\0' ? "<unset>" : values[index]);
+    printf(CLI_TR("%s: %s\n"), keys[index],
+           values[index][0] == '\0' ? CLI_TR("<unset>") : values[index]);
 }
 
 void cli_print_setting(cli_output_format format, const char *key,
                        const char *value, bool updated) {
   if (format == CLI_OUTPUT_JSON) {
-    printf("{\"schema_version\":1,\"setting\":");
+    fputs("{\"schema_version\":1,\"setting\":", stdout);
     write_json_string(stdout, key);
     fputs(",\"value\":", stdout);
     write_json_string(stdout, value);
@@ -99,10 +304,11 @@ void cli_print_setting(cli_output_format format, const char *key,
     return;
   }
 
+  const char *display_value = value[0] == '\0' ? CLI_TR("<unset>") : value;
   if (updated)
-    printf("Updated %s: %s\n", key, value[0] == '\0' ? "<unset>" : value);
+    printf(CLI_TR("Updated %s: %s\n"), key, display_value);
   else
-    printf("%s: %s\n", key, value[0] == '\0' ? "<unset>" : value);
+    printf(CLI_TR("%s: %s\n"), key, display_value);
 }
 
 void cli_print_wallpaper(cli_output_format format, const char *output_name,
@@ -116,8 +322,12 @@ void cli_print_wallpaper(cli_output_format format, const char *output_name,
     return;
   }
 
-  printf("%s wallpaper for %s: %s\n", updated ? "Updated" : "Wallpaper",
-         output_name, path[0] == '\0' ? "<unset>" : path);
+  const char *display_path = path[0] == '\0' ? CLI_TR("<unset>") : path;
+  if (updated)
+    printf(CLI_TR("Updated wallpaper for %s: %s\n"), output_name,
+           display_path);
+  else
+    printf(CLI_TR("Wallpaper for %s: %s\n"), output_name, display_path);
 }
 
 int cli_print_error(cli_output_format format, int exit_code, const char *code,
@@ -132,4 +342,30 @@ int cli_print_error(cli_output_format format, int exit_code, const char *code,
     fprintf(stderr, "plainroot-ctl: %s\n", message);
   }
   return exit_code;
+}
+
+int cli_report_settings_result(cli_output_format format,
+                               plainroot_settings_result_v1 result) {
+  if (result == PLAINROOT_SETTINGS_RESULT_OK) return CLI_EXIT_OK;
+  if (result == PLAINROOT_SETTINGS_RESULT_INVALID_ARGUMENT)
+    return cli_print_error(format, CLI_EXIT_USAGE, "invalid_argument",
+                           CLI_TR("Invalid setting or command argument."));
+  if (result == PLAINROOT_SETTINGS_RESULT_BUFFER_TOO_SMALL)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "value_too_large",
+                           CLI_TR("Value exceeds the supported size."));
+  if (result == PLAINROOT_SETTINGS_RESULT_SERVICE_UNAVAILABLE)
+    return cli_print_error(format, CLI_EXIT_SERVICE_UNAVAILABLE,
+                           "service_unavailable",
+                           CLI_TR("Settings service is unavailable."));
+  if (result == PLAINROOT_SETTINGS_RESULT_TIMEOUT)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "timeout",
+                           CLI_TR("The request timed out."));
+  if (result == PLAINROOT_SETTINGS_RESULT_PERMISSION_DENIED)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED,
+                           "permission_denied", CLI_TR("Permission denied."));
+  if (result == PLAINROOT_SETTINGS_RESULT_STORAGE_FAILURE)
+    return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "storage_failure",
+                           CLI_TR("Settings storage failed."));
+  return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "operation_failed",
+                         CLI_TR("Settings operation failed."));
 }

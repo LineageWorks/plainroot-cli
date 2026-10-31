@@ -1,0 +1,282 @@
+# Hebrew translations for plainroot-cli package.
+# Copyright (C) 2026 THE plainroot-cli'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the plainroot-cli package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-cli 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-31 07:06+0200\n"
+"PO-Revision-Date: 2026-10-31 07:02+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/main.c:29
+#, c-format
+msgid "Could not initialize localization."
+msgstr "לא ניתן לאתחל את התרגום."
+
+#: src/main.c:35
+#, c-format
+msgid "Could not load translations."
+msgstr "לא ניתן לטעון את התרגומים."
+
+#: src/main.c:59
+#, c-format
+msgid "Unknown or incomplete command. Use --help for usage."
+msgstr "הפקודה לא מוכרת או אינה שלמה. השתמשו ב־--help להצגת התחביר."
+
+#: src/main.c:72
+#, c-format
+msgid "Invalid arguments. Use --help for command usage."
+msgstr "הארגומנטים אינם תקינים. השתמשו ב־--help להצגת תחביר הפקודה."
+
+#: src/main.c:108
+#, c-format
+msgid "Command arguments must be valid UTF-8."
+msgstr "ארגומנטים של פקודה חייבים להיות בקידוד UTF-8 תקין."
+
+#: src/main.c:167
+#, c-format
+msgid "Unknown command path. Use describe to list command metadata."
+msgstr "נתיב הפקודה אינו מוכר. השתמשו ב־describe להצגת פרטי הפקודות."
+
+#: src/commands.c:10
+msgid "Command path to describe."
+msgstr "נתיב הפקודה שאת פרטיה יש להציג."
+
+#: src/commands.c:14 src/commands.c:18
+msgid "Setting key."
+msgstr "מפתח הגדרה."
+
+#: src/commands.c:20
+msgid "Value to store. An empty value clears supported selections."
+msgstr "הערך לשמירה. ערך ריק מנקה בחירות נתמכות."
+
+#: src/commands.c:24 src/commands.c:27
+msgid "Stable Wayland output name."
+msgstr "שם יציב של פלט Wayland."
+
+#: src/commands.c:28
+msgid "Wallpaper image path."
+msgstr "נתיב לתמונת הרקע."
+
+#: src/commands.c:32
+msgid "Read the current values of the supported settings."
+msgstr "קריאת הערכים הנוכחיים של ההגדרות הנתמכות."
+
+#: src/commands.c:36
+msgid "List available commands."
+msgstr "הצגת הפקודות הזמינות."
+
+#: src/commands.c:37
+msgid "List commands and their summaries without connecting to settingsd."
+msgstr "הצגת פקודות והתקצירים שלהן ללא התחברות אל settingsd."
+
+#: src/commands.c:40
+msgid "Show command metadata."
+msgstr "הצגת פרטי הפקודות."
+
+#: src/commands.c:41
+msgid "Show command paths, argument types, choices, options, and descriptions."
+msgstr "הצגת נתיבי פקודות, סוגי ארגומנטים, בחירות, אפשרויות ותיאורים."
+
+#: src/commands.c:44
+msgid "Show command help."
+msgstr "הצגת עזרה לפקודות."
+
+#: src/commands.c:45
+msgid "Show general help or help for a command or command group."
+msgstr "הצגת עזרה כללית או עזרה לפקודה או לקבוצת פקודות."
+
+#: src/commands.c:48
+msgid "Show the client version."
+msgstr "הצגת גרסת הלקוח."
+
+#: src/commands.c:48
+msgid "Print the plainroot-ctl version."
+msgstr "הדפסת הגרסה של plainroot-ctl."
+
+#: src/commands.c:51
+msgid "List supported settings."
+msgstr "הצגת ההגדרות הנתמכות."
+
+#: src/commands.c:52
+msgid "List the supported setting keys, or read their current values."
+msgstr "הצגת מפתחות ההגדרות הנתמכות או קריאת הערכים הנוכחיים שלהן."
+
+#: src/commands.c:57
+msgid "Read a setting."
+msgstr "קריאת הגדרה."
+
+#: src/commands.c:57
+msgid "Read one supported setting value."
+msgstr "קריאת הערך של הגדרה נתמכת אחת."
+
+#: src/commands.c:62
+msgid "Update a setting."
+msgstr "עדכון הגדרה."
+
+#: src/commands.c:62
+msgid "Store one supported setting value."
+msgstr "שמירת ערך של הגדרה נתמכת."
+
+#: src/commands.c:67
+msgid "Read an output wallpaper."
+msgstr "קריאת תמונת הרקע של פלט."
+
+#: src/commands.c:68
+msgid "Read the saved wallpaper assignment for one output."
+msgstr "קריאת שיוך תמונת הרקע השמור עבור פלט אחד."
+
+#: src/commands.c:73
+msgid "Set an output wallpaper."
+msgstr "הגדרת תמונת רקע לפלט."
+
+#: src/commands.c:74
+msgid "Save an absolute wallpaper path for one output."
+msgstr "שמירת נתיב מוחלט לתמונת רקע עבור פלט אחד."
+
+#: src/commands.c:79
+msgid "Clear an output wallpaper."
+msgstr "ניקוי תמונת הרקע של פלט."
+
+#: src/commands.c:80
+msgid "Remove the saved wallpaper assignment for one output."
+msgstr "הסרת שיוך תמונת הרקע השמור עבור פלט אחד."
+
+#: src/output.c:91
+#, c-format
+msgid "required"
+msgstr "נדרש"
+
+#: src/output.c:91
+#, c-format
+msgid "optional"
+msgstr "רשות"
+
+#: src/output.c:94
+#, c-format
+msgid "Choices"
+msgstr "בחירות"
+
+#: src/output.c:102
+#, c-format
+msgid "Command"
+msgstr "פקודה"
+
+#: src/output.c:103 src/output.c:230
+#, c-format
+msgid "Usage"
+msgstr "שימוש"
+
+#: src/output.c:104
+#, c-format
+msgid "Summary"
+msgstr "תקציר"
+
+#: src/output.c:105
+#, c-format
+msgid "Description"
+msgstr "תיאור"
+
+#: src/output.c:108
+#, c-format
+msgid "Arguments"
+msgstr "ארגומנטים"
+
+#: src/output.c:113
+#, c-format
+msgid "Options"
+msgstr "אפשרויות"
+
+#: src/output.c:163
+#, c-format
+msgid "Available commands:"
+msgstr "פקודות זמינות:"
+
+#: src/output.c:180
+#, c-format
+msgid "Command metadata:"
+msgstr "פרטי הפקודות:"
+
+#: src/output.c:236
+#, c-format
+msgid "Use --help after a command for details."
+msgstr "הוסיפו --help אחרי פקודה כדי לראות פרטים נוספים."
+
+#: src/output.c:238
+#, c-format
+msgid "Commands:"
+msgstr "פקודות:"
+
+#: src/output.c:269
+#, c-format
+msgid "Supported settings:"
+msgstr "הגדרות נתמכות:"
+
+#: src/output.c:292 src/output.c:311
+#, c-format
+msgid "%s: %s\n"
+msgstr "%s: %s\n"
+
+#: src/output.c:293 src/output.c:307 src/output.c:325
+#, c-format
+msgid "<unset>"
+msgstr "<לא הוגדר>"
+
+#: src/output.c:309
+#, c-format
+msgid "Updated %s: %s\n"
+msgstr "%s עודכן: %s\n"
+
+#: src/output.c:327
+#, c-format
+msgid "Updated wallpaper for %s: %s\n"
+msgstr "תמונת הרקע עבור %s עודכנה: %s\n"
+
+#: src/output.c:330
+#, c-format
+msgid "Wallpaper for %s: %s\n"
+msgstr "תמונת הרקע עבור %s: %s\n"
+
+#: src/output.c:352
+#, c-format
+msgid "Invalid setting or command argument."
+msgstr "ההגדרה או ארגומנט הפקודה אינם תקינים."
+
+#: src/output.c:355
+#, c-format
+msgid "Value exceeds the supported size."
+msgstr "הערך חורג מהגודל הנתמך."
+
+#: src/output.c:359
+#, c-format
+msgid "Settings service is unavailable."
+msgstr "שירות ההגדרות אינו זמין."
+
+#: src/output.c:362
+#, c-format
+msgid "The request timed out."
+msgstr "תם הזמן שהוקצב לבקשה."
+
+#: src/output.c:365
+#, c-format
+msgid "Permission denied."
+msgstr "ההרשאה נדחתה."
+
+#: src/output.c:368
+#, c-format
+msgid "Settings storage failed."
+msgstr "שמירת ההגדרות נכשלה."
+
+#: src/output.c:370
+#, c-format
+msgid "Settings operation failed."
+msgstr "פעולת ההגדרות נכשלה."

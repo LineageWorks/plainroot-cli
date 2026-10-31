@@ -12,18 +12,22 @@ project(
 )
 
 settings_client_dep = dependency('plainroot-settings-client', version: '>= 0.1.0')
+i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
 glib_dep = dependency('glib-2.0', version: '>= 2.66')
+
+subdir('po')
 
 executable(
   'plainroot-ctl',
   [
     'src/main.c',
+    'src/commands.c',
     'src/output.c',
     'src/settings.c',
     'src/wallpaper.c',
   ],
   include_directories: include_directories('src'),
-  dependencies: [settings_client_dep, glib_dep],
+  dependencies: [settings_client_dep, i18n_dep, glib_dep],
   c_args: ['-DPLAINROOT_CLI_VERSION="' + meson.project_version() + '"'],
   install: true,
 )

@@ -1,0 +1,282 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the plainroot-cli package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-cli 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-31 07:06+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/main.c:29
+#, c-format
+msgid "Could not initialize localization."
+msgstr ""
+
+#: src/main.c:35
+#, c-format
+msgid "Could not load translations."
+msgstr ""
+
+#: src/main.c:59
+#, c-format
+msgid "Unknown or incomplete command. Use --help for usage."
+msgstr ""
+
+#: src/main.c:72
+#, c-format
+msgid "Invalid arguments. Use --help for command usage."
+msgstr ""
+
+#: src/main.c:108
+#, c-format
+msgid "Command arguments must be valid UTF-8."
+msgstr ""
+
+#: src/main.c:167
+#, c-format
+msgid "Unknown command path. Use describe to list command metadata."
+msgstr ""
+
+#: src/commands.c:10
+msgid "Command path to describe."
+msgstr ""
+
+#: src/commands.c:14 src/commands.c:18
+msgid "Setting key."
+msgstr ""
+
+#: src/commands.c:20
+msgid "Value to store. An empty value clears supported selections."
+msgstr ""
+
+#: src/commands.c:24 src/commands.c:27
+msgid "Stable Wayland output name."
+msgstr ""
+
+#: src/commands.c:28
+msgid "Wallpaper image path."
+msgstr ""
+
+#: src/commands.c:32
+msgid "Read the current values of the supported settings."
+msgstr ""
+
+#: src/commands.c:36
+msgid "List available commands."
+msgstr ""
+
+#: src/commands.c:37
+msgid "List commands and their summaries without connecting to settingsd."
+msgstr ""
+
+#: src/commands.c:40
+msgid "Show command metadata."
+msgstr ""
+
+#: src/commands.c:41
+msgid "Show command paths, argument types, choices, options, and descriptions."
+msgstr ""
+
+#: src/commands.c:44
+msgid "Show command help."
+msgstr ""
+
+#: src/commands.c:45
+msgid "Show general help or help for a command or command group."
+msgstr ""
+
+#: src/commands.c:48
+msgid "Show the client version."
+msgstr ""
+
+#: src/commands.c:48
+msgid "Print the plainroot-ctl version."
+msgstr ""
+
+#: src/commands.c:51
+msgid "List supported settings."
+msgstr ""
+
+#: src/commands.c:52
+msgid "List the supported setting keys, or read their current values."
+msgstr ""
+
+#: src/commands.c:57
+msgid "Read a setting."
+msgstr ""
+
+#: src/commands.c:57
+msgid "Read one supported setting value."
+msgstr ""
+
+#: src/commands.c:62
+msgid "Update a setting."
+msgstr ""
+
+#: src/commands.c:62
+msgid "Store one supported setting value."
+msgstr ""
+
+#: src/commands.c:67
+msgid "Read an output wallpaper."
+msgstr ""
+
+#: src/commands.c:68
+msgid "Read the saved wallpaper assignment for one output."
+msgstr ""
+
+#: src/commands.c:73
+msgid "Set an output wallpaper."
+msgstr ""
+
+#: src/commands.c:74
+msgid "Save an absolute wallpaper path for one output."
+msgstr ""
+
+#: src/commands.c:79
+msgid "Clear an output wallpaper."
+msgstr ""
+
+#: src/commands.c:80
+msgid "Remove the saved wallpaper assignment for one output."
+msgstr ""
+
+#: src/output.c:91
+#, c-format
+msgid "required"
+msgstr ""
+
+#: src/output.c:91
+#, c-format
+msgid "optional"
+msgstr ""
+
+#: src/output.c:94
+#, c-format
+msgid "Choices"
+msgstr ""
+
+#: src/output.c:102
+#, c-format
+msgid "Command"
+msgstr ""
+
+#: src/output.c:103 src/output.c:230
+#, c-format
+msgid "Usage"
+msgstr ""
+
+#: src/output.c:104
+#, c-format
+msgid "Summary"
+msgstr ""
+
+#: src/output.c:105
+#, c-format
+msgid "Description"
+msgstr ""
+
+#: src/output.c:108
+#, c-format
+msgid "Arguments"
+msgstr ""
+
+#: src/output.c:113
+#, c-format
+msgid "Options"
+msgstr ""
+
+#: src/output.c:163
+#, c-format
+msgid "Available commands:"
+msgstr ""
+
+#: src/output.c:180
+#, c-format
+msgid "Command metadata:"
+msgstr ""
+
+#: src/output.c:236
+#, c-format
+msgid "Use --help after a command for details."
+msgstr ""
+
+#: src/output.c:238
+#, c-format
+msgid "Commands:"
+msgstr ""
+
+#: src/output.c:269
+#, c-format
+msgid "Supported settings:"
+msgstr ""
+
+#: src/output.c:292 src/output.c:311
+#, c-format
+msgid "%s: %s\n"
+msgstr ""
+
+#: src/output.c:293 src/output.c:307 src/output.c:325
+#, c-format
+msgid "<unset>"
+msgstr ""
+
+#: src/output.c:309
+#, c-format
+msgid "Updated %s: %s\n"
+msgstr ""
+
+#: src/output.c:327
+#, c-format
+msgid "Updated wallpaper for %s: %s\n"
+msgstr ""
+
+#: src/output.c:330
+#, c-format
+msgid "Wallpaper for %s: %s\n"
+msgstr ""
+
+#: src/output.c:352
+#, c-format
+msgid "Invalid setting or command argument."
+msgstr ""
+
+#: src/output.c:355
+#, c-format
+msgid "Value exceeds the supported size."
+msgstr ""
+
+#: src/output.c:359
+#, c-format
+msgid "Settings service is unavailable."
+msgstr ""
+
+#: src/output.c:362
+#, c-format
+msgid "The request timed out."
+msgstr ""
+
+#: src/output.c:365
+#, c-format
+msgid "Permission denied."
+msgstr ""
+
+#: src/output.c:368
+#, c-format
+msgid "Settings storage failed."
+msgstr ""
+
+#: src/output.c:370
+#, c-format
+msgid "Settings operation failed."
+msgstr ""

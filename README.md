@@ -11,26 +11,35 @@ must not depend on `plainroot-ctl`.
 
 ```text
 plainroot-ctl [--json] list
+plainroot-ctl [--json] describe [COMMAND...]
+plainroot-ctl [--json] help [COMMAND...]
+plainroot-ctl [--json] --version
 plainroot-ctl [--json] settings list
 plainroot-ctl [--json] settings list --values
 plainroot-ctl [--json] settings get active-theme|color-scheme|default-output
 plainroot-ctl [--json] settings set active-theme|color-scheme|default-output VALUE
 plainroot-ctl [--json] wallpaper get OUTPUT
-plainroot-ctl [--json] wallpaper set OUTPUT ABSOLUTE_PATH
+plainroot-ctl [--json] wallpaper set OUTPUT ABS_PATH
 plainroot-ctl [--json] wallpaper clear OUTPUT
 ```
 
-`list` prints the supported command tree. `settings list` prints the setting
-keys supported by the current typed settings-client API. Add `--values` to
+`list` prints the command tree. `describe` returns registry metadata, including
+argument types, choices, options, and descriptions. `help` shows general or
+command-scoped help. Both work without settingsd. The `--help`/`-h` and `--json`
+options may appear before or after the command. `settings list` prints the
+setting keys supported by the current typed settings-client API. Add `--values` to
 read and print the current values of exactly `active-theme`, `color-scheme`,
 and `default-output`; this requires the settings service. The service returns
 these three values as one snapshot. Per-output wallpaper assignments use the
 separate `wallpaper` commands; there is no command to enumerate every assigned
 output yet.
 
-Currently, data commands accept `--json` before the command name for JSON
-output. The command position and error-path behavior are being standardized;
-see the [CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md).
+Localized text is provided in English, German, Russian, Arabic, and Hebrew.
+`just run-ctl` uses the workspace `locale` selection and staged build libraries.
+JSON success payloads retain schema version 1. Help and metadata have stable
+schema-versioned JSON forms, while errors keep machine-readable codes separate
+from localized messages. See the
+[CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md).
 
 `wallpaper clear` removes the saved assignment for that output, allowing
 wallpaperd to use its configured fallback. Output names are stable Wayland
@@ -46,7 +55,21 @@ success, `2` for invalid command arguments, `3` when a session D-Bus client
 cannot reach the settings service, and `4` for timeout, permission, storage,
 or other operation failures. JSON errors carry stable codes such as
 `service_unavailable`, `timeout`, `permission_denied`, and `storage_failure`;
-human-readable D-Bus details may vary by environment.
+their `message` is localized and intentionally describes the failure category
+without exposing environment-specific D-Bus text. The JSON error shape is
+shown here:
+
+```json
+{"schema_version":1,"error":{"code":"...","message":"..."}}
+```
+
+JSON command discovery retains the `{"schema_version":1,"commands":[...]}`
+envelope. `list` keeps its array of command syntax strings; `describe` returns
+command objects with `path`, `usage`, `summary`, `description`, `arguments`,
+and `options`. `help` returns a versioned object with `usage` and `commands`.
+Argument metadata includes a stable name and type, required status, localized
+description, and any fixed choices. Existing settings and wallpaper success
+payloads keep their version 1 shapes.
 
 Empty string values represent unset selections: human output shows
 `<unset>`, while JSON keeps the value as `""`. Use these commands to clear
@@ -82,11 +105,12 @@ just build
 just run-ctl --help
 ```
 
-The executable currently links against `plainroot-settings-client`. Its
-settings command surface is limited to operations exposed by that typed API;
-add service functionality there before adding corresponding CLI behavior. See
-the [PlainrootDE CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md)
-for the planned command registry, JSON contract, and Appearance integration.
+The executable links against `plainroot-settings-client` and `plainroot-i18n`.
+Its settings command surface is limited to operations exposed by the typed
+settings API; add service functionality there before adding corresponding CLI
+behavior. See the
+[PlainrootDE CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md)
+for the JSON contract and Appearance integration.
 
 ## License
 
