@@ -33,6 +33,18 @@ static const cli_option_metadata settings_list_options[] = {
     {"--values", CLI_N("Read the current values of the supported settings."),
      NULL, NULL, NULL, 0, false},
 };
+static const cli_argument_metadata storage_volume_id_argument[] = {
+    {"VOLUME_ID", "hex-id", CLI_N("Opaque volume ID printed by storage list."), NULL, 0, true},
+};
+static const cli_argument_metadata storage_mount_id_argument[] = {
+    {"MOUNT_ID", "hex-id", CLI_N("Opaque mount ID printed by storage list."), NULL, 0, true},
+};
+static const cli_option_metadata storage_mount_options[] = {
+    {"--read-only", CLI_N("Mount the volume read-only."), NULL, NULL, NULL, 0, false},
+};
+static const cli_option_metadata storage_unmount_options[] = {
+    {"--yes", CLI_N("Confirm the unmount operation."), NULL, NULL, NULL, 0, true},
+};
 static const char *const appearance_source_choices[] = {
     "nord", "solarized", "wallpaper",
 };
@@ -145,6 +157,22 @@ static const cli_command commands[] = {
      output_argument,
      sizeof(output_argument) / sizeof(output_argument[0]),
      NULL, 0, CLI_COMMAND_WALLPAPER_CLEAR},
+    {"storage list", "plainroot-ctl [--json] storage list",
+     CLI_N("List storage volumes and mounts."),
+     CLI_N("Show the current storage snapshot, including copyable opaque IDs."),
+     NULL, 0, NULL, 0, CLI_COMMAND_STORAGE_LIST},
+    {"storage mount", "plainroot-ctl [--json] storage mount VOLUME_ID [--read-only]",
+     CLI_N("Mount a local storage volume."),
+     CLI_N("Request an authorized mount through the storage service and wait for its result."),
+     storage_volume_id_argument, 1, storage_mount_options,
+     sizeof(storage_mount_options) / sizeof(storage_mount_options[0]),
+     CLI_COMMAND_STORAGE_MOUNT},
+    {"storage unmount", "plainroot-ctl [--json] storage unmount MOUNT_ID --yes",
+     CLI_N("Unmount a storage mount."),
+     CLI_N("Request a normal authorized unmount; confirmation is required."),
+     storage_mount_id_argument, 1, storage_unmount_options,
+     sizeof(storage_unmount_options) / sizeof(storage_unmount_options[0]),
+     CLI_COMMAND_STORAGE_UNMOUNT},
     {"appearance preview",
      "plainroot-ctl [--json] appearance preview --source SOURCE [OPTIONS]",
      CLI_N("Preview a generated appearance."),
@@ -189,8 +217,7 @@ static bool path_matches_words(const char *path, int word_count,
       return false;
     cursor += length;
   }
-  while (*cursor == ' ') cursor++;
-  return *cursor == '\0';
+  return true;
 }
 
 static size_t path_word_count(const char *path) {
@@ -249,6 +276,17 @@ static bool value_matches(const char *type, const char *const *choices,
                           size_t choice_count, const char *value) {
   if (type != NULL && strcmp(type, "absolute-path") == 0)
     return value[0] == '/';
+  if (type != NULL && strcmp(type, "hex-id") == 0) {
+    const size_t length = strlen(value);
+    if (length == 0 || length > 512 || (length % 2) != 0) return false;
+    for (const unsigned char *cursor = (const unsigned char *)value;
+         *cursor != '\0'; cursor++)
+      if (!((*cursor >= '0' && *cursor <= '9') ||
+            (*cursor >= 'a' && *cursor <= 'f') ||
+            (*cursor >= 'A' && *cursor <= 'F')))
+        return false;
+    return true;
+  }
   if (type != NULL && strcmp(type, "output-name") == 0) {
     const size_t length = strlen(value);
     if (length == 0 || length > 255) return false;
@@ -429,6 +467,10 @@ int cli_execute_command(plainroot_settings_client *client,
       char *wallpaper_argv[] = {operation, argv[0]};
       return cli_run_wallpaper(client, 2, wallpaper_argv, format);
     }
+    case CLI_COMMAND_STORAGE_LIST:
+    case CLI_COMMAND_STORAGE_MOUNT:
+    case CLI_COMMAND_STORAGE_UNMOUNT:
+      return cli_run_storage(command->action, argc, argv, format);
     case CLI_COMMAND_APPEARANCE_PREVIEW:
     case CLI_COMMAND_APPEARANCE_APPLY:
     case CLI_COMMAND_APPEARANCE_WALLPAPERS:

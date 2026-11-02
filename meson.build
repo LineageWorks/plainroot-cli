@@ -12,6 +12,7 @@ project(
 )
 
 settings_client_dep = dependency('plainroot-settings-client', version: '>= 0.1.0')
+storage_client_dep = dependency('plainroot-storage-client', version: '>= 0.1.0')
 i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
 glib_dep = dependency('glib-2.0', version: '>= 2.66')
 appearance_cli = get_option('appearance_cli')
@@ -31,8 +32,9 @@ cli_sources = [
   'src/output.c',
   'src/settings.c',
   'src/wallpaper.c',
+  'src/storage.c',
 ]
-cli_dependencies = [settings_client_dep, i18n_dep, glib_dep]
+cli_dependencies = [settings_client_dep, storage_client_dep, i18n_dep, glib_dep]
 cli_c_args = ['-DPLAINROOT_CLI_VERSION="' + meson.project_version() + '"']
 if appearance_cli_enabled
   cli_sources += [

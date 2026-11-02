@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 08:27+0200\n"
+"POT-Creation-Date: 2026-11-02 22:27+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -71,141 +71,183 @@ msgstr "נתיב לתמונת הרקע."
 msgid "Read the current values of the supported settings."
 msgstr "קריאת הערכים הנוכחיים של ההגדרות הנתמכות."
 
-#: src/commands.c:50
+#: src/commands.c:37
+msgid "Opaque volume ID printed by storage list."
+msgstr "מזהה אטום של אמצעי אחסון שמופיע בפלט של storage list."
+
+#: src/commands.c:40
+msgid "Opaque mount ID printed by storage list."
+msgstr "מזהה אטום של נקודת עיגון שמופיע בפלט של storage list."
+
+#: src/commands.c:43
+msgid "Mount the volume read-only."
+msgstr "עיגון אמצעי האחסון לקריאה בלבד."
+
+#: src/commands.c:46
+msgid "Confirm the unmount operation."
+msgstr "אישור ביטול העיגון."
+
+#: src/commands.c:62
 msgid "Filter wallpapers by location."
 msgstr "סינון תמונות רקע לפי מיקום."
 
-#: src/commands.c:57 src/commands.c:77
+#: src/commands.c:69 src/commands.c:89
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "מקור לוח הצבעים: nord, solarized או wallpaper."
 
-#: src/commands.c:61 src/commands.c:81
+#: src/commands.c:73 src/commands.c:93
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr "נתיב מוחלט לתמונת הרקע; נדרש עבור המקור wallpaper."
 
-#: src/commands.c:63 src/commands.c:83
+#: src/commands.c:75 src/commands.c:95
 msgid "Generated color variant."
 msgstr "גרסת הצבעים שנוצרה."
 
-#: src/commands.c:67 src/commands.c:87
+#: src/commands.c:79 src/commands.c:99
 msgid "Generated visual style profile."
 msgstr "פרופיל הסגנון שנוצר."
 
-#: src/commands.c:71 src/commands.c:91
+#: src/commands.c:83 src/commands.c:103
 msgid "Wallpaper color extraction strategy."
 msgstr "שיטת חילוץ הצבעים מתמונת הרקע."
 
-#: src/commands.c:95
+#: src/commands.c:107
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "שם מסך יציב; עבור wallpaper נעשה שימוש במסך ברירת המחדל השמור אם לא צוין מסך."
 
-#: src/commands.c:100
+#: src/commands.c:112
 msgid "List available commands."
 msgstr "הצגת הפקודות הזמינות."
 
-#: src/commands.c:101
+#: src/commands.c:113
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "הצגת פקודות והתקצירים שלהן ללא התחברות אל settingsd."
 
-#: src/commands.c:104
+#: src/commands.c:116
 msgid "Show command metadata."
 msgstr "הצגת פרטי הפקודות."
 
-#: src/commands.c:105
+#: src/commands.c:117
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr "הצגת נתיבי פקודות, סוגי ארגומנטים, בחירות, אפשרויות ותיאורים."
 
-#: src/commands.c:108
+#: src/commands.c:120
 msgid "Show command help."
 msgstr "הצגת עזרה לפקודות."
 
-#: src/commands.c:109
+#: src/commands.c:121
 msgid "Show general help or help for a command or command group."
 msgstr "הצגת עזרה כללית או עזרה לפקודה או לקבוצת פקודות."
 
-#: src/commands.c:112
+#: src/commands.c:124
 msgid "Show the client version."
 msgstr "הצגת גרסת הלקוח."
 
-#: src/commands.c:112
+#: src/commands.c:124
 msgid "Print the plainroot-ctl version."
 msgstr "הדפסת הגרסה של plainroot-ctl."
 
-#: src/commands.c:115
+#: src/commands.c:127
 msgid "List supported settings."
 msgstr "הצגת ההגדרות הנתמכות."
 
-#: src/commands.c:116
+#: src/commands.c:128
 msgid "List the supported setting keys, or read their current values."
 msgstr "הצגת מפתחות ההגדרות הנתמכות או קריאת הערכים הנוכחיים שלהן."
 
-#: src/commands.c:121
+#: src/commands.c:133
 msgid "Read a setting."
 msgstr "קריאת הגדרה."
 
-#: src/commands.c:121
+#: src/commands.c:133
 msgid "Read one supported setting value."
 msgstr "קריאת הערך של הגדרה נתמכת אחת."
 
-#: src/commands.c:126
+#: src/commands.c:138
 msgid "Update a setting."
 msgstr "עדכון הגדרה."
 
-#: src/commands.c:126
+#: src/commands.c:138
 msgid "Store one supported setting value."
 msgstr "שמירת ערך של הגדרה נתמכת."
 
-#: src/commands.c:131
+#: src/commands.c:143
 msgid "Read an output wallpaper."
 msgstr "קריאת תמונת הרקע של פלט."
 
-#: src/commands.c:132
+#: src/commands.c:144
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "קריאת שיוך תמונת הרקע השמור עבור פלט אחד."
 
-#: src/commands.c:137
+#: src/commands.c:149
 msgid "Set an output wallpaper."
 msgstr "הגדרת תמונת רקע לפלט."
 
-#: src/commands.c:138
+#: src/commands.c:150
 msgid "Save an absolute wallpaper path for one output."
 msgstr "שמירת נתיב מוחלט לתמונת רקע עבור פלט אחד."
 
-#: src/commands.c:143
+#: src/commands.c:155
 msgid "Clear an output wallpaper."
 msgstr "ניקוי תמונת הרקע של פלט."
 
-#: src/commands.c:144
+#: src/commands.c:156
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "הסרת שיוך תמונת הרקע השמור עבור פלט אחד."
 
-#: src/commands.c:150
+#: src/commands.c:161
+msgid "List storage volumes and mounts."
+msgstr "הצגת אמצעי האחסון ונקודות העיגון."
+
+#: src/commands.c:162
+msgid "Show the current storage snapshot, including copyable opaque IDs."
+msgstr "הצגת תמונת מצב האחסון הנוכחית, כולל מזהים אטומים שניתן להעתיק."
+
+#: src/commands.c:165
+msgid "Mount a local storage volume."
+msgstr "עיגון אמצעי אחסון מקומי."
+
+#: src/commands.c:166
+msgid ""
+"Request an authorized mount through the storage service and wait for its "
+"result."
+msgstr "בקשת עיגון מורשה דרך שירות האחסון והמתנה לתוצאה."
+
+#: src/commands.c:171
+msgid "Unmount a storage mount."
+msgstr "ביטול עיגון של אמצעי אחסון."
+
+#: src/commands.c:172
+msgid "Request a normal authorized unmount; confirmation is required."
+msgstr "בקשת ביטול עיגון מורשה רגיל; נדרש אישור."
+
+#: src/commands.c:178
 msgid "Preview a generated appearance."
 msgstr "תצוגה מקדימה של מראה שנוצר."
 
-#: src/commands.c:151
+#: src/commands.c:179
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr "יצירת תמונת מצב של ערכת הנושא בלי להחיל אותה או להתחבר אל settingsd."
 
-#: src/commands.c:157
+#: src/commands.c:185
 msgid "Apply a generated appearance."
 msgstr "החלת מראה שנוצר."
 
-#: src/commands.c:158
+#: src/commands.c:186
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr "יצירת קובצי ערכת הנושא ועדכון settingsd בלי לפתוח חלון."
 
-#: src/commands.c:164
+#: src/commands.c:192
 msgid "List available wallpapers."
 msgstr "הצגת תמונות הרקע הזמינות."
 
-#: src/commands.c:165
+#: src/commands.c:193
 msgid "List wallpapers discovered in home or system locations."
 msgstr "הצגת תמונות רקע שנמצאו במיקומי המשתמש או המערכת."
 
-#: src/commands.c:442
+#: src/commands.c:484
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "פקודות המראה אינן זמינות בבנייה זו."
@@ -531,6 +573,170 @@ msgstr "לא ניתן להציג את תמונות הרקע הזמינות."
 #, c-format
 msgid "Not enough memory to list wallpapers."
 msgstr "אין מספיק זיכרון להצגת תמונות הרקע."
+
+#: src/storage.c:84
+#, c-format
+msgid "Invalid storage command argument."
+msgstr "ארגומנט פקודת אחסון לא תקין."
+
+#: src/storage.c:87
+#, c-format
+msgid "Storage information is not ready yet."
+msgstr "מידע האחסון עדיין אינו מוכן."
+
+#: src/storage.c:91 src/storage.c:462
+#, c-format
+msgid "Storage data is incomplete; no operation was started."
+msgstr "נתוני האחסון אינם מלאים; הפעולה לא התחילה."
+
+#: src/storage.c:94 src/storage.c:465
+#, c-format
+msgid "The selected storage item changed; list storage and try again."
+msgstr "פריט האחסון שנבחר השתנה; יש להציג את רשימת האחסון ולנסות שוב."
+
+#: src/storage.c:97 src/storage.c:477
+#, c-format
+msgid "The storage item is busy."
+msgstr "פריט האחסון עסוק."
+
+#: src/storage.c:100
+#, c-format
+msgid "The storage item was not found."
+msgstr "פריט האחסון לא נמצא."
+
+#: src/storage.c:104 src/storage.c:459
+#, c-format
+msgid "Permission was denied."
+msgstr "ההרשאה נדחתה."
+
+#: src/storage.c:108
+#, c-format
+msgid "The storage service is unavailable."
+msgstr "שירות האחסון אינו זמין."
+
+#: src/storage.c:112 src/storage.c:492
+#, c-format
+msgid "The storage operation failed."
+msgstr "פעולת האחסון נכשלה."
+
+#: src/storage.c:118
+#, c-format
+msgid "The storage request timed out."
+msgstr "תם הזמן שהוקצב לבקשת האחסון."
+
+#: src/storage.c:322
+#, c-format
+msgid "Storage revision"
+msgstr "גרסת האחסון"
+
+#: src/storage.c:323
+#, c-format
+msgid "partial"
+msgstr "חלקי"
+
+#: src/storage.c:323
+#, c-format
+msgid "complete"
+msgstr "מלא"
+
+#: src/storage.c:324
+#, c-format
+msgid "Volumes"
+msgstr "אמצעי אחסון"
+
+#: src/storage.c:339
+#, c-format
+msgid "Unnamed volume"
+msgstr "אמצעי אחסון ללא שם"
+
+#: src/storage.c:343
+#, c-format
+msgid "mounted"
+msgstr "מעוגן"
+
+#: src/storage.c:343
+#, c-format
+msgid "not mounted"
+msgstr "לא מעוגן"
+
+#: src/storage.c:347
+#, c-format
+msgid "read-only"
+msgstr "לקריאה בלבד"
+
+#: src/storage.c:354
+#, c-format
+msgid "Mounts"
+msgstr "נקודות עיגון"
+
+#: src/storage.c:370
+#, c-format
+msgid "network"
+msgstr "רשת"
+
+#: src/storage.c:379
+#, c-format
+msgid "Warning: this snapshot is partial; storage operations are disabled."
+msgstr "אזהרה: תמונת מצב זו חלקית; פעולות האחסון מושבתות."
+
+#: src/storage.c:468
+#, c-format
+msgid "This filesystem is not supported for mounting."
+msgstr "מערכת קבצים זו אינה נתמכת לעיגון."
+
+#: src/storage.c:471
+#, c-format
+msgid "The volume is already mounted."
+msgstr "אמצעי האחסון כבר מעוגן."
+
+#: src/storage.c:474
+#, c-format
+msgid "This mount is not managed by Plainroot."
+msgstr "נקודת עיגון זו אינה מנוהלת על ידי Plainroot."
+
+#: src/storage.c:480
+#, c-format
+msgid "The authorization service is unavailable."
+msgstr "שירות ההרשאות אינו זמין."
+
+#: src/storage.c:483
+#, c-format
+msgid "The storage catalog failed."
+msgstr "קטלוג האחסון נכשל."
+
+#: src/storage.c:486
+#, c-format
+msgid "The operation outcome is unknown; refresh storage before retrying."
+msgstr "תוצאת הפעולה אינה ידועה; יש לרענן את האחסון לפני ניסיון נוסף."
+
+#: src/storage.c:489
+#, c-format
+msgid "A mount location could not be created."
+msgstr "לא ניתן ליצור מיקום עיגון."
+
+#: src/storage.c:510
+#, c-format
+msgid "Storage operation completed successfully."
+msgstr "פעולת האחסון הושלמה בהצלחה."
+
+#: src/storage.c:511
+#, c-format
+msgid "Operation ID"
+msgstr "מזהה פעולה"
+
+#: src/storage.c:523
+#, c-format
+msgid "Storage IDs must be hexadecimal values printed by storage list."
+msgstr ""
+"מזהי אחסון חייבים להיות ערכים הקסדצימליים שמופיעים בפלט של storage list."
+
+#, c-format
+#~ msgid "Operation"
+#~ msgstr "פעולה"
+
+#, c-format
+#~ msgid "State"
+#~ msgstr "מצב"
 
 #, c-format
 #~ msgid "Details"

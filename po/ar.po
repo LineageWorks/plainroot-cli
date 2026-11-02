@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 08:27+0200\n"
+"POT-Creation-Date: 2026-11-02 22:27+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -70,142 +70,184 @@ msgstr "مسار صورة الخلفية."
 msgid "Read the current values of the supported settings."
 msgstr "قراءة القيم الحالية للإعدادات المدعومة."
 
-#: src/commands.c:50
+#: src/commands.c:37
+msgid "Opaque volume ID printed by storage list."
+msgstr "مُعرّف وحدة التخزين المعتم من مخرجات storage list."
+
+#: src/commands.c:40
+msgid "Opaque mount ID printed by storage list."
+msgstr "مُعرّف نقطة التحميل المعتم من مخرجات storage list."
+
+#: src/commands.c:43
+msgid "Mount the volume read-only."
+msgstr "تحميل وحدة التخزين للقراءة فقط."
+
+#: src/commands.c:46
+msgid "Confirm the unmount operation."
+msgstr "تأكيد عملية إلغاء التحميل."
+
+#: src/commands.c:62
 msgid "Filter wallpapers by location."
 msgstr "تصفية الخلفيات حسب الموقع."
 
-#: src/commands.c:57 src/commands.c:77
+#: src/commands.c:69 src/commands.c:89
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "مصدر لوحة الألوان: nord أو solarized أو wallpaper."
 
-#: src/commands.c:61 src/commands.c:81
+#: src/commands.c:73 src/commands.c:93
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr "المسار المطلق لصورة الخلفية؛ مطلوب عند اختيار wallpaper."
 
-#: src/commands.c:63 src/commands.c:83
+#: src/commands.c:75 src/commands.c:95
 msgid "Generated color variant."
 msgstr "نسق الألوان المُنشأ."
 
-#: src/commands.c:67 src/commands.c:87
+#: src/commands.c:79 src/commands.c:99
 msgid "Generated visual style profile."
 msgstr "ملف نمط العرض المُنشأ."
 
-#: src/commands.c:71 src/commands.c:91
+#: src/commands.c:83 src/commands.c:103
 msgid "Wallpaper color extraction strategy."
 msgstr "طريقة استخراج الألوان من الخلفية."
 
-#: src/commands.c:95
+#: src/commands.c:107
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "اسم ثابت للشاشة؛ يستخدم الشاشة الافتراضية المحفوظة عند اختيار wallpaper إذا "
 "لم يُحدد."
 
-#: src/commands.c:100
+#: src/commands.c:112
 msgid "List available commands."
 msgstr "عرض الأوامر المتاحة."
 
-#: src/commands.c:101
+#: src/commands.c:113
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "عرض الأوامر وملخصاتها دون الاتصال بـ settingsd."
 
-#: src/commands.c:104
+#: src/commands.c:116
 msgid "Show command metadata."
 msgstr "عرض بيانات الأوامر."
 
-#: src/commands.c:105
+#: src/commands.c:117
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr "عرض مسارات الأوامر وأنواع الوسائط والاختيارات والخيارات والأوصاف."
 
-#: src/commands.c:108
+#: src/commands.c:120
 msgid "Show command help."
 msgstr "عرض مساعدة الأوامر."
 
-#: src/commands.c:109
+#: src/commands.c:121
 msgid "Show general help or help for a command or command group."
 msgstr "عرض المساعدة العامة أو مساعدة أمر أو مجموعة أوامر."
 
-#: src/commands.c:112
+#: src/commands.c:124
 msgid "Show the client version."
 msgstr "عرض إصدار العميل."
 
-#: src/commands.c:112
+#: src/commands.c:124
 msgid "Print the plainroot-ctl version."
 msgstr "إظهار إصدار plainroot-ctl."
 
-#: src/commands.c:115
+#: src/commands.c:127
 msgid "List supported settings."
 msgstr "عرض الإعدادات المدعومة."
 
-#: src/commands.c:116
+#: src/commands.c:128
 msgid "List the supported setting keys, or read their current values."
 msgstr "عرض مفاتيح الإعدادات المدعومة أو قراءة قيمها الحالية."
 
-#: src/commands.c:121
+#: src/commands.c:133
 msgid "Read a setting."
 msgstr "قراءة إعداد."
 
-#: src/commands.c:121
+#: src/commands.c:133
 msgid "Read one supported setting value."
 msgstr "قراءة قيمة إعداد مدعوم واحد."
 
-#: src/commands.c:126
+#: src/commands.c:138
 msgid "Update a setting."
 msgstr "تحديث إعداد."
 
-#: src/commands.c:126
+#: src/commands.c:138
 msgid "Store one supported setting value."
 msgstr "حفظ قيمة إعداد مدعوم."
 
-#: src/commands.c:131
+#: src/commands.c:143
 msgid "Read an output wallpaper."
 msgstr "قراءة خلفية مخرج."
 
-#: src/commands.c:132
+#: src/commands.c:144
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "قراءة تعيين الخلفية المحفوظ لمخرج واحد."
 
-#: src/commands.c:137
+#: src/commands.c:149
 msgid "Set an output wallpaper."
 msgstr "تعيين خلفية لمخرج."
 
-#: src/commands.c:138
+#: src/commands.c:150
 msgid "Save an absolute wallpaper path for one output."
 msgstr "حفظ مسار مطلق للخلفية على مخرج واحد."
 
-#: src/commands.c:143
+#: src/commands.c:155
 msgid "Clear an output wallpaper."
 msgstr "مسح خلفية مخرج."
 
-#: src/commands.c:144
+#: src/commands.c:156
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "إزالة تعيين الخلفية المحفوظ لمخرج واحد."
 
-#: src/commands.c:150
+#: src/commands.c:161
+msgid "List storage volumes and mounts."
+msgstr "عرض وحدات التخزين ونقاط التحميل."
+
+#: src/commands.c:162
+msgid "Show the current storage snapshot, including copyable opaque IDs."
+msgstr "عرض لقطة التخزين الحالية، بما في ذلك المعرّفات المعتمة القابلة للنسخ."
+
+#: src/commands.c:165
+msgid "Mount a local storage volume."
+msgstr "تحميل وحدة تخزين محلية."
+
+#: src/commands.c:166
+msgid ""
+"Request an authorized mount through the storage service and wait for its "
+"result."
+msgstr "طلب تحميل مصرح به عبر خدمة التخزين وانتظار النتيجة."
+
+#: src/commands.c:171
+msgid "Unmount a storage mount."
+msgstr "إلغاء تحميل وحدة تخزين."
+
+#: src/commands.c:172
+msgid "Request a normal authorized unmount; confirmation is required."
+msgstr "طلب إلغاء تحميل عادي ومصرح به؛ يلزم التأكيد."
+
+#: src/commands.c:178
 msgid "Preview a generated appearance."
 msgstr "معاينة مظهر مُنشأ."
 
-#: src/commands.c:151
+#: src/commands.c:179
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr "إنشاء لقطة للسمة دون تطبيقها أو الاتصال بـ settingsd."
 
-#: src/commands.c:157
+#: src/commands.c:185
 msgid "Apply a generated appearance."
 msgstr "تطبيق مظهر مُنشأ."
 
-#: src/commands.c:158
+#: src/commands.c:186
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr "إنشاء ملفات السمة وتحديث settingsd دون فتح نافذة."
 
-#: src/commands.c:164
+#: src/commands.c:192
 msgid "List available wallpapers."
 msgstr "عرض الخلفيات المتاحة."
 
-#: src/commands.c:165
+#: src/commands.c:193
 msgid "List wallpapers discovered in home or system locations."
 msgstr "عرض الخلفيات الموجودة في مواقع المستخدم والنظام."
 
-#: src/commands.c:442
+#: src/commands.c:484
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "أوامر المظهر غير متاحة في هذا الإصدار."
@@ -531,6 +573,169 @@ msgstr "تعذر عرض الخلفيات المتاحة."
 #, c-format
 msgid "Not enough memory to list wallpapers."
 msgstr "لا توجد ذاكرة كافية لعرض الخلفيات."
+
+#: src/storage.c:84
+#, c-format
+msgid "Invalid storage command argument."
+msgstr "وسيط أمر تخزين غير صالح."
+
+#: src/storage.c:87
+#, c-format
+msgid "Storage information is not ready yet."
+msgstr "معلومات التخزين غير جاهزة بعد."
+
+#: src/storage.c:91 src/storage.c:462
+#, c-format
+msgid "Storage data is incomplete; no operation was started."
+msgstr "بيانات التخزين غير مكتملة؛ لم تبدأ أي عملية."
+
+#: src/storage.c:94 src/storage.c:465
+#, c-format
+msgid "The selected storage item changed; list storage and try again."
+msgstr "تغيّر عنصر التخزين المحدد؛ اعرض قائمة التخزين وحاول مجددًا."
+
+#: src/storage.c:97 src/storage.c:477
+#, c-format
+msgid "The storage item is busy."
+msgstr "عنصر التخزين مشغول."
+
+#: src/storage.c:100
+#, c-format
+msgid "The storage item was not found."
+msgstr "لم يتم العثور على عنصر التخزين."
+
+#: src/storage.c:104 src/storage.c:459
+#, c-format
+msgid "Permission was denied."
+msgstr "تم رفض الإذن."
+
+#: src/storage.c:108
+#, c-format
+msgid "The storage service is unavailable."
+msgstr "خدمة التخزين غير متاحة."
+
+#: src/storage.c:112 src/storage.c:492
+#, c-format
+msgid "The storage operation failed."
+msgstr "فشلت عملية التخزين."
+
+#: src/storage.c:118
+#, c-format
+msgid "The storage request timed out."
+msgstr "انتهت مهلة طلب التخزين."
+
+#: src/storage.c:322
+#, c-format
+msgid "Storage revision"
+msgstr "مراجعة التخزين"
+
+#: src/storage.c:323
+#, c-format
+msgid "partial"
+msgstr "جزئي"
+
+#: src/storage.c:323
+#, c-format
+msgid "complete"
+msgstr "مكتمل"
+
+#: src/storage.c:324
+#, c-format
+msgid "Volumes"
+msgstr "وحدات التخزين"
+
+#: src/storage.c:339
+#, c-format
+msgid "Unnamed volume"
+msgstr "وحدة تخزين بلا اسم"
+
+#: src/storage.c:343
+#, c-format
+msgid "mounted"
+msgstr "محمّل"
+
+#: src/storage.c:343
+#, c-format
+msgid "not mounted"
+msgstr "غير محمّل"
+
+#: src/storage.c:347
+#, c-format
+msgid "read-only"
+msgstr "للقراءة فقط"
+
+#: src/storage.c:354
+#, c-format
+msgid "Mounts"
+msgstr "نقاط التحميل"
+
+#: src/storage.c:370
+#, c-format
+msgid "network"
+msgstr "شبكة"
+
+#: src/storage.c:379
+#, c-format
+msgid "Warning: this snapshot is partial; storage operations are disabled."
+msgstr "تحذير: لقطة التخزين جزئية؛ تم تعطيل عمليات التخزين."
+
+#: src/storage.c:468
+#, c-format
+msgid "This filesystem is not supported for mounting."
+msgstr "نظام الملفات هذا غير مدعوم للتحميل."
+
+#: src/storage.c:471
+#, c-format
+msgid "The volume is already mounted."
+msgstr "وحدة التخزين محمّلة بالفعل."
+
+#: src/storage.c:474
+#, c-format
+msgid "This mount is not managed by Plainroot."
+msgstr "نقطة التحميل هذه لا تديرها Plainroot."
+
+#: src/storage.c:480
+#, c-format
+msgid "The authorization service is unavailable."
+msgstr "خدمة التفويض غير متاحة."
+
+#: src/storage.c:483
+#, c-format
+msgid "The storage catalog failed."
+msgstr "تعذر تحميل فهرس التخزين."
+
+#: src/storage.c:486
+#, c-format
+msgid "The operation outcome is unknown; refresh storage before retrying."
+msgstr "نتيجة العملية غير معروفة؛ حدّث قائمة التخزين قبل إعادة المحاولة."
+
+#: src/storage.c:489
+#, c-format
+msgid "A mount location could not be created."
+msgstr "تعذر إنشاء موقع التحميل."
+
+#: src/storage.c:510
+#, c-format
+msgid "Storage operation completed successfully."
+msgstr "اكتملت عملية التخزين بنجاح."
+
+#: src/storage.c:511
+#, c-format
+msgid "Operation ID"
+msgstr "مُعرّف العملية"
+
+#: src/storage.c:523
+#, c-format
+msgid "Storage IDs must be hexadecimal values printed by storage list."
+msgstr "يجب أن تكون معرّفات التخزين قيماً سداسية عشرية معروضة في storage list."
+
+#, c-format
+#~ msgid "Operation"
+#~ msgstr "العملية"
+
+#, c-format
+#~ msgid "State"
+#~ msgstr "الحالة"
 
 #, c-format
 #~ msgid "Details"

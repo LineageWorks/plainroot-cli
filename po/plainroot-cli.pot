@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 08:27+0200\n"
+"POT-Creation-Date: 2026-11-02 22:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,140 +71,182 @@ msgstr ""
 msgid "Read the current values of the supported settings."
 msgstr ""
 
-#: src/commands.c:50
+#: src/commands.c:37
+msgid "Opaque volume ID printed by storage list."
+msgstr ""
+
+#: src/commands.c:40
+msgid "Opaque mount ID printed by storage list."
+msgstr ""
+
+#: src/commands.c:43
+msgid "Mount the volume read-only."
+msgstr ""
+
+#: src/commands.c:46
+msgid "Confirm the unmount operation."
+msgstr ""
+
+#: src/commands.c:62
 msgid "Filter wallpapers by location."
 msgstr ""
 
-#: src/commands.c:57 src/commands.c:77
+#: src/commands.c:69 src/commands.c:89
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr ""
 
-#: src/commands.c:61 src/commands.c:81
+#: src/commands.c:73 src/commands.c:93
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr ""
 
-#: src/commands.c:63 src/commands.c:83
+#: src/commands.c:75 src/commands.c:95
 msgid "Generated color variant."
 msgstr ""
 
-#: src/commands.c:67 src/commands.c:87
+#: src/commands.c:79 src/commands.c:99
 msgid "Generated visual style profile."
 msgstr ""
 
-#: src/commands.c:71 src/commands.c:91
+#: src/commands.c:83 src/commands.c:103
 msgid "Wallpaper color extraction strategy."
 msgstr ""
 
-#: src/commands.c:95
+#: src/commands.c:107
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 
-#: src/commands.c:100
+#: src/commands.c:112
 msgid "List available commands."
 msgstr ""
 
-#: src/commands.c:101
+#: src/commands.c:113
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr ""
 
-#: src/commands.c:104
+#: src/commands.c:116
 msgid "Show command metadata."
 msgstr ""
 
-#: src/commands.c:105
+#: src/commands.c:117
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 
-#: src/commands.c:108
+#: src/commands.c:120
 msgid "Show command help."
 msgstr ""
 
-#: src/commands.c:109
+#: src/commands.c:121
 msgid "Show general help or help for a command or command group."
 msgstr ""
 
-#: src/commands.c:112
+#: src/commands.c:124
 msgid "Show the client version."
 msgstr ""
 
-#: src/commands.c:112
+#: src/commands.c:124
 msgid "Print the plainroot-ctl version."
 msgstr ""
 
-#: src/commands.c:115
+#: src/commands.c:127
 msgid "List supported settings."
 msgstr ""
 
-#: src/commands.c:116
+#: src/commands.c:128
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 
-#: src/commands.c:121
+#: src/commands.c:133
 msgid "Read a setting."
 msgstr ""
 
-#: src/commands.c:121
+#: src/commands.c:133
 msgid "Read one supported setting value."
 msgstr ""
 
-#: src/commands.c:126
+#: src/commands.c:138
 msgid "Update a setting."
 msgstr ""
 
-#: src/commands.c:126
+#: src/commands.c:138
 msgid "Store one supported setting value."
 msgstr ""
 
-#: src/commands.c:131
+#: src/commands.c:143
 msgid "Read an output wallpaper."
 msgstr ""
 
-#: src/commands.c:132
+#: src/commands.c:144
 msgid "Read the saved wallpaper assignment for one output."
 msgstr ""
 
-#: src/commands.c:137
+#: src/commands.c:149
 msgid "Set an output wallpaper."
 msgstr ""
 
-#: src/commands.c:138
+#: src/commands.c:150
 msgid "Save an absolute wallpaper path for one output."
 msgstr ""
 
-#: src/commands.c:143
+#: src/commands.c:155
 msgid "Clear an output wallpaper."
 msgstr ""
 
-#: src/commands.c:144
+#: src/commands.c:156
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr ""
 
-#: src/commands.c:150
-msgid "Preview a generated appearance."
+#: src/commands.c:161
+msgid "List storage volumes and mounts."
 msgstr ""
 
-#: src/commands.c:151
-msgid "Generate a theme snapshot without applying it or contacting settingsd."
-msgstr ""
-
-#: src/commands.c:157
-msgid "Apply a generated appearance."
-msgstr ""
-
-#: src/commands.c:158
-msgid "Generate theme files and update settingsd without opening a window."
-msgstr ""
-
-#: src/commands.c:164
-msgid "List available wallpapers."
+#: src/commands.c:162
+msgid "Show the current storage snapshot, including copyable opaque IDs."
 msgstr ""
 
 #: src/commands.c:165
+msgid "Mount a local storage volume."
+msgstr ""
+
+#: src/commands.c:166
+msgid ""
+"Request an authorized mount through the storage service and wait for its "
+"result."
+msgstr ""
+
+#: src/commands.c:171
+msgid "Unmount a storage mount."
+msgstr ""
+
+#: src/commands.c:172
+msgid "Request a normal authorized unmount; confirmation is required."
+msgstr ""
+
+#: src/commands.c:178
+msgid "Preview a generated appearance."
+msgstr ""
+
+#: src/commands.c:179
+msgid "Generate a theme snapshot without applying it or contacting settingsd."
+msgstr ""
+
+#: src/commands.c:185
+msgid "Apply a generated appearance."
+msgstr ""
+
+#: src/commands.c:186
+msgid "Generate theme files and update settingsd without opening a window."
+msgstr ""
+
+#: src/commands.c:192
+msgid "List available wallpapers."
+msgstr ""
+
+#: src/commands.c:193
 msgid "List wallpapers discovered in home or system locations."
 msgstr ""
 
-#: src/commands.c:442
+#: src/commands.c:484
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr ""
@@ -529,4 +571,159 @@ msgstr ""
 #: src/appearance_wallpapers.c:39
 #, c-format
 msgid "Not enough memory to list wallpapers."
+msgstr ""
+
+#: src/storage.c:84
+#, c-format
+msgid "Invalid storage command argument."
+msgstr ""
+
+#: src/storage.c:87
+#, c-format
+msgid "Storage information is not ready yet."
+msgstr ""
+
+#: src/storage.c:91 src/storage.c:462
+#, c-format
+msgid "Storage data is incomplete; no operation was started."
+msgstr ""
+
+#: src/storage.c:94 src/storage.c:465
+#, c-format
+msgid "The selected storage item changed; list storage and try again."
+msgstr ""
+
+#: src/storage.c:97 src/storage.c:477
+#, c-format
+msgid "The storage item is busy."
+msgstr ""
+
+#: src/storage.c:100
+#, c-format
+msgid "The storage item was not found."
+msgstr ""
+
+#: src/storage.c:104 src/storage.c:459
+#, c-format
+msgid "Permission was denied."
+msgstr ""
+
+#: src/storage.c:108
+#, c-format
+msgid "The storage service is unavailable."
+msgstr ""
+
+#: src/storage.c:112 src/storage.c:492
+#, c-format
+msgid "The storage operation failed."
+msgstr ""
+
+#: src/storage.c:118
+#, c-format
+msgid "The storage request timed out."
+msgstr ""
+
+#: src/storage.c:322
+#, c-format
+msgid "Storage revision"
+msgstr ""
+
+#: src/storage.c:323
+#, c-format
+msgid "partial"
+msgstr ""
+
+#: src/storage.c:323
+#, c-format
+msgid "complete"
+msgstr ""
+
+#: src/storage.c:324
+#, c-format
+msgid "Volumes"
+msgstr ""
+
+#: src/storage.c:339
+#, c-format
+msgid "Unnamed volume"
+msgstr ""
+
+#: src/storage.c:343
+#, c-format
+msgid "mounted"
+msgstr ""
+
+#: src/storage.c:343
+#, c-format
+msgid "not mounted"
+msgstr ""
+
+#: src/storage.c:347
+#, c-format
+msgid "read-only"
+msgstr ""
+
+#: src/storage.c:354
+#, c-format
+msgid "Mounts"
+msgstr ""
+
+#: src/storage.c:370
+#, c-format
+msgid "network"
+msgstr ""
+
+#: src/storage.c:379
+#, c-format
+msgid "Warning: this snapshot is partial; storage operations are disabled."
+msgstr ""
+
+#: src/storage.c:468
+#, c-format
+msgid "This filesystem is not supported for mounting."
+msgstr ""
+
+#: src/storage.c:471
+#, c-format
+msgid "The volume is already mounted."
+msgstr ""
+
+#: src/storage.c:474
+#, c-format
+msgid "This mount is not managed by Plainroot."
+msgstr ""
+
+#: src/storage.c:480
+#, c-format
+msgid "The authorization service is unavailable."
+msgstr ""
+
+#: src/storage.c:483
+#, c-format
+msgid "The storage catalog failed."
+msgstr ""
+
+#: src/storage.c:486
+#, c-format
+msgid "The operation outcome is unknown; refresh storage before retrying."
+msgstr ""
+
+#: src/storage.c:489
+#, c-format
+msgid "A mount location could not be created."
+msgstr ""
+
+#: src/storage.c:510
+#, c-format
+msgid "Storage operation completed successfully."
+msgstr ""
+
+#: src/storage.c:511
+#, c-format
+msgid "Operation ID"
+msgstr ""
+
+#: src/storage.c:523
+#, c-format
+msgid "Storage IDs must be hexadecimal values printed by storage list."
 msgstr ""

@@ -4,3 +4,4 @@ src/output.c
 src/appearance.c
 src/appearance_output.c
 src/appearance_wallpapers.c
+src/storage.c

@@ -21,6 +21,9 @@ plainroot-ctl [--json] settings set active-theme|color-scheme|default-output VAL
 plainroot-ctl [--json] wallpaper get OUTPUT
 plainroot-ctl [--json] wallpaper set OUTPUT ABS_PATH
 plainroot-ctl [--json] wallpaper clear OUTPUT
+plainroot-ctl [--json] storage list
+plainroot-ctl [--json] storage mount VOLUME_ID [--read-only]
+plainroot-ctl [--json] storage unmount MOUNT_ID --yes
 plainroot-ctl [--json] appearance preview --source SOURCE [OPTIONS]
 plainroot-ctl [--json] appearance apply --source SOURCE [OPTIONS]
 plainroot-ctl [--json] appearance wallpapers [--location all|system|home]
@@ -55,7 +58,7 @@ output names follow the service's ASCII identifier rules and are limited to
 Text output is the default. `--json` emits UTF-8 JSON objects with
 `schema_version: 1`; errors go to standard error. Exit codes are `0` for
 success, `2` for invalid command arguments, `3` when a session D-Bus client
-cannot reach the settings service, and `4` for timeout, permission, storage,
+cannot reach a required service, and `4` for timeout, permission, storage,
 or other operation failures. JSON errors carry stable codes such as
 `service_unavailable`, `timeout`, `permission_denied`, and `storage_failure`;
 their `message` is localized and intentionally describes the failure category
@@ -86,6 +89,26 @@ plainroot-ctl wallpaper clear OUTPUT
 
 `color-scheme` has no unset value; it accepts `prefer-light`, `prefer-dark`, or
 `default`.
+
+The `storage` commands use `plainroot-storage-client`, not D-Bus calls from the
+CLI. `storage list` prints the current volume and mount snapshot. Opaque volume
+and mount IDs are encoded as hexadecimal bytes so they can be passed to
+`storage mount` or `storage unmount`; fetch a fresh list instead of treating an
+ID as permanent. Mount requests go through Storaged authorization and support
+the service's local-filesystem policy. `--read-only` requests a read-only
+mount. Unmount always requests a normal unmount; `--yes` is required, and the
+CLI never requests forced or lazy unmounting. Storage operations require the
+installed system-bus Storaged service and may prompt for authorization.
+
+`storage list --json` returns schema version 1 with `revision`, `partial`,
+`volumes`, and `mounts`. Volume records contain hex `id` and `block_device_id`,
+`label`, `filesystem`, `device_node`, `mounted`, and `read_only`. Mount records
+contain hex `id`, `target`, `filesystem`, `read_only`, and `network`. A partial
+snapshot is displayed but cannot be used to start a mount operation. Successful
+mount and unmount JSON responses contain `operation`, `operation_id`, and the
+terminal `state`. Timeout or lost-reply errors use `outcome_unknown` so callers
+refresh storage before retrying. When the service returned an operation ID,
+the error also includes that `operation_id` for follow-up.
 
 The optional Appearance command group calls the same headless operations API as
 the Appearance application. `appearance preview` decodes a wallpaper when
@@ -160,10 +183,10 @@ just build
 just run-ctl --help
 ```
 
-The executable links against `plainroot-settings-client` and `plainroot-i18n`.
-Its settings command surface is limited to operations exposed by the typed
-settings API; add service functionality there before adding corresponding CLI
-behavior. See the
+The executable links against `plainroot-settings-client`,
+`plainroot-storage-client`, and `plainroot-i18n`. Settings and storage command
+surfaces are limited to operations exposed by their typed client APIs; add
+service functionality there before adding corresponding CLI behavior. See the
 [PlainrootDE CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md)
 for the JSON contract and Appearance integration.
 

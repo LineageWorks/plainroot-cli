@@ -14,6 +14,9 @@ typedef enum {
   CLI_COMMAND_WALLPAPER_GET,
   CLI_COMMAND_WALLPAPER_SET,
   CLI_COMMAND_WALLPAPER_CLEAR,
+  CLI_COMMAND_STORAGE_LIST,
+  CLI_COMMAND_STORAGE_MOUNT,
+  CLI_COMMAND_STORAGE_UNMOUNT,
   CLI_COMMAND_APPEARANCE_PREVIEW,
   CLI_COMMAND_APPEARANCE_APPLY,
   CLI_COMMAND_APPEARANCE_WALLPAPERS,
@@ -64,6 +67,8 @@ bool cli_command_needs_service(const cli_command *command, int argc,
 int cli_execute_command(plainroot_settings_client *client,
                         const cli_command *command, int argc,
                         char *const argv[], cli_output_format format);
+int cli_run_storage(cli_command_action action, int argc, char *const argv[],
+                    cli_output_format format);
 #if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
 int cli_run_appearance(plainroot_settings_client *client,
                        cli_command_action action, int argc,
