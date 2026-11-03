@@ -46,11 +46,25 @@ if appearance_cli_enabled
   cli_c_args += ['-DPLAINROOT_CLI_APPEARANCE_ENABLED=1']
 endif
 
-executable(
+plainroot_ctl = executable(
   'plainroot-ctl',
   cli_sources,
   include_directories: include_directories('src'),
   dependencies: cli_dependencies,
   c_args: cli_c_args,
   install: true,
+)
+
+systemd_dep = dependency('libsystemd', method: 'pkg-config')
+storage_cli_tests = executable(
+  'plainroot-cli-storage-tests',
+  'tests/storage_cli_test.c',
+  dependencies: [systemd_dep, storage_client_dep],
+)
+test(
+  'Storage CLI dispatches mount and unmount requests',
+  find_program('bash'),
+  args: [files('tests/run_storage_cli_test.sh'),
+         storage_cli_tests.full_path(), plainroot_ctl.full_path()],
+  timeout: 15,
 )
