@@ -13,6 +13,8 @@ project(
 
 settings_client_dep = dependency('plainroot-settings-client', version: '>= 0.1.0')
 storage_client_dep = dependency('plainroot-storage-client', version: '>= 0.1.0')
+storage_network_client_dep = dependency('plainroot-storage-network-client',
+                                        version: '>= 0.1.0')
 i18n_dep = dependency('plainroot-i18n', version: '>= 0.1.0')
 glib_dep = dependency('glib-2.0', version: '>= 2.66')
 appearance_cli = get_option('appearance_cli')
@@ -33,8 +35,10 @@ cli_sources = [
   'src/settings.c',
   'src/wallpaper.c',
   'src/storage.c',
+  'src/network.c',
 ]
-cli_dependencies = [settings_client_dep, storage_client_dep, i18n_dep, glib_dep]
+cli_dependencies = [settings_client_dep, storage_client_dep,
+                     storage_network_client_dep, i18n_dep, glib_dep]
 cli_c_args = ['-DPLAINROOT_CLI_VERSION="' + meson.project_version() + '"']
 if appearance_cli_enabled
   cli_sources += [
@@ -66,5 +70,18 @@ test(
   find_program('bash'),
   args: [files('tests/run_storage_cli_test.sh'),
          storage_cli_tests.full_path(), plainroot_ctl.full_path()],
+  timeout: 15,
+)
+
+network_cli_tests = executable(
+  'plainroot-cli-network-tests',
+  'tests/network_cli_test.c',
+  dependencies: [systemd_dep, storage_network_client_dep],
+)
+test(
+  'Network CLI lists, connects, and disconnects through typed Networkd client',
+  find_program('bash'),
+  args: [files('tests/run_network_cli_test.sh'),
+         network_cli_tests.full_path(), plainroot_ctl.full_path()],
   timeout: 15,
 )

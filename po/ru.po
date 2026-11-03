@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 22:27+0200\n"
+"POT-Creation-Date: 2026-11-03 21:16+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -95,134 +95,159 @@ msgstr "Подключить том только для чтения."
 msgid "Confirm the unmount operation."
 msgstr "Подтвердить отключение."
 
-#: src/commands.c:62
+#: src/commands.c:49
+msgid "SFTP server host name or address."
+msgstr ""
+
+#: src/commands.c:52
+#, fuzzy
+msgid "Opaque network mount ID printed by network list."
+msgstr "Непрозрачный идентификатор точки монтирования из вывода storage list."
+
+#: src/commands.c:55
+msgid "Remote account name; defaults to the local account."
+msgstr ""
+
+#: src/commands.c:56
+msgid "SFTP server port (1-65535)."
+msgstr ""
+
+#: src/commands.c:57
+msgid "Absolute path to mount on the server."
+msgstr ""
+
+#: src/commands.c:60
+msgid "Confirm disconnecting the network mount."
+msgstr ""
+
+#: src/commands.c:76
 msgid "Filter wallpapers by location."
 msgstr "Фильтровать обои по расположению."
 
-#: src/commands.c:69 src/commands.c:89
+#: src/commands.c:83 src/commands.c:103
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "Источник палитры: nord, solarized или wallpaper."
 
-#: src/commands.c:73 src/commands.c:93
+#: src/commands.c:87 src/commands.c:107
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr ""
 "Абсолютный путь к изображению обоев; обязателен для источника wallpaper."
 
-#: src/commands.c:75 src/commands.c:95
+#: src/commands.c:89 src/commands.c:109
 msgid "Generated color variant."
 msgstr "Вариант цветовой схемы."
 
-#: src/commands.c:79 src/commands.c:99
+#: src/commands.c:93 src/commands.c:113
 msgid "Generated visual style profile."
 msgstr "Профиль визуального стиля."
 
-#: src/commands.c:83 src/commands.c:103
+#: src/commands.c:97 src/commands.c:117
 msgid "Wallpaper color extraction strategy."
 msgstr "Способ извлечения цветов из обоев."
 
-#: src/commands.c:107
+#: src/commands.c:121
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "Стабильное имя выхода; для wallpaper при отсутствии используется сохранённый "
 "выход по умолчанию."
 
-#: src/commands.c:112
+#: src/commands.c:126
 msgid "List available commands."
 msgstr "Показать список доступных команд."
 
-#: src/commands.c:113
+#: src/commands.c:127
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "Показать команды и их описания без подключения к settingsd."
 
-#: src/commands.c:116
+#: src/commands.c:130
 msgid "Show command metadata."
 msgstr "Показать метаданные команд."
 
-#: src/commands.c:117
+#: src/commands.c:131
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 "Показать пути команд, типы аргументов, варианты выбора, параметры и описания."
 
-#: src/commands.c:120
+#: src/commands.c:134
 msgid "Show command help."
 msgstr "Показать справку по командам."
 
-#: src/commands.c:121
+#: src/commands.c:135
 msgid "Show general help or help for a command or command group."
 msgstr "Показать общую справку или справку по команде либо группе команд."
 
-#: src/commands.c:124
+#: src/commands.c:138
 msgid "Show the client version."
 msgstr "Показать версию клиента."
 
-#: src/commands.c:124
+#: src/commands.c:138
 msgid "Print the plainroot-ctl version."
 msgstr "Вывести версию plainroot-ctl."
 
-#: src/commands.c:127
+#: src/commands.c:141
 msgid "List supported settings."
 msgstr "Показать список поддерживаемых настроек."
 
-#: src/commands.c:128
+#: src/commands.c:142
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 "Показать ключи поддерживаемых настроек или прочитать их текущие значения."
 
-#: src/commands.c:133
+#: src/commands.c:147
 msgid "Read a setting."
 msgstr "Прочитать настройку."
 
-#: src/commands.c:133
+#: src/commands.c:147
 msgid "Read one supported setting value."
 msgstr "Прочитать значение одной поддерживаемой настройки."
 
-#: src/commands.c:138
+#: src/commands.c:152
 msgid "Update a setting."
 msgstr "Изменить настройку."
 
-#: src/commands.c:138
+#: src/commands.c:152
 msgid "Store one supported setting value."
 msgstr "Сохранить значение поддерживаемой настройки."
 
-#: src/commands.c:143
+#: src/commands.c:157
 msgid "Read an output wallpaper."
 msgstr "Прочитать обои для выхода."
 
-#: src/commands.c:144
+#: src/commands.c:158
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "Прочитать сохраненное назначение обоев для одного выхода."
 
-#: src/commands.c:149
+#: src/commands.c:163
 msgid "Set an output wallpaper."
 msgstr "Установить обои для выхода."
 
-#: src/commands.c:150
+#: src/commands.c:164
 msgid "Save an absolute wallpaper path for one output."
 msgstr "Сохранить абсолютный путь к обоям для одного выхода."
 
-#: src/commands.c:155
+#: src/commands.c:169
 msgid "Clear an output wallpaper."
 msgstr "Очистить обои для выхода."
 
-#: src/commands.c:156
+#: src/commands.c:170
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "Удалить сохраненное назначение обоев для одного выхода."
 
-#: src/commands.c:161
+#: src/commands.c:175
 msgid "List storage volumes and mounts."
 msgstr "Показать тома и точки монтирования."
 
-#: src/commands.c:162
+#: src/commands.c:176
 msgid "Show the current storage snapshot, including copyable opaque IDs."
 msgstr ""
 "Показать текущий снимок хранилища и копируемые непрозрачные идентификаторы."
 
-#: src/commands.c:165
+#: src/commands.c:179
 msgid "Mount a local storage volume."
 msgstr "Подключить локальный том."
 
-#: src/commands.c:166
+#: src/commands.c:180
 msgid ""
 "Request an authorized mount through the storage service and wait for its "
 "result."
@@ -230,39 +255,66 @@ msgstr ""
 "Запросить разрешённое подключение через службу хранилища и дождаться "
 "результата."
 
-#: src/commands.c:171
+#: src/commands.c:185
 msgid "Unmount a storage mount."
 msgstr "Отключить точку монтирования."
 
-#: src/commands.c:172
+#: src/commands.c:186
 msgid "Request a normal authorized unmount; confirmation is required."
 msgstr "Запросить обычное разрешённое отключение; требуется подтверждение."
 
-#: src/commands.c:178
+#: src/commands.c:191
+#, fuzzy
+msgid "List managed network mounts."
+msgstr "Показать тома и точки монтирования."
+
+#: src/commands.c:192
+msgid "Show SFTP mounts managed by the current user's Networkd service."
+msgstr ""
+
+#: src/commands.c:195
+msgid "Connect an SFTP location."
+msgstr ""
+
+#: src/commands.c:196
+msgid "Create a managed SSHFS mount using the current user's Networkd service."
+msgstr ""
+
+#: src/commands.c:201
+msgid "Disconnect a managed network mount."
+msgstr ""
+
+#: src/commands.c:202
+msgid ""
+"Normally unmount a network location managed by Networkd; confirmation is "
+"required."
+msgstr ""
+
+#: src/commands.c:208
 msgid "Preview a generated appearance."
 msgstr "Предварительно просмотреть оформление."
 
-#: src/commands.c:179
+#: src/commands.c:209
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr "Создать снимок темы без применения и подключения к settingsd."
 
-#: src/commands.c:185
+#: src/commands.c:215
 msgid "Apply a generated appearance."
 msgstr "Применить оформление."
 
-#: src/commands.c:186
+#: src/commands.c:216
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr "Создать файлы темы и обновить settingsd, не открывая окно."
 
-#: src/commands.c:192
+#: src/commands.c:222
 msgid "List available wallpapers."
 msgstr "Показать доступные обои."
 
-#: src/commands.c:193
+#: src/commands.c:223
 msgid "List wallpapers discovered in home or system locations."
 msgstr "Показать обои из пользовательских и системных каталогов."
 
-#: src/commands.c:484
+#: src/commands.c:524
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "Команды оформления недоступны в этой сборке."
@@ -591,168 +643,234 @@ msgstr "Не удалось вывести список доступных об�
 msgid "Not enough memory to list wallpapers."
 msgstr "Недостаточно памяти для вывода списка обоев."
 
-#: src/storage.c:84
+#: src/storage.c:79
 #, c-format
 msgid "Invalid storage command argument."
 msgstr "Недопустимый аргумент команды хранилища."
 
-#: src/storage.c:87
+#: src/storage.c:82
 #, c-format
 msgid "Storage information is not ready yet."
 msgstr "Данные хранилища ещё не готовы."
 
-#: src/storage.c:91 src/storage.c:462
+#: src/storage.c:86 src/storage.c:456
 #, c-format
 msgid "Storage data is incomplete; no operation was started."
 msgstr "Данные хранилища неполные; операция не запущена."
 
-#: src/storage.c:94 src/storage.c:465
+#: src/storage.c:89 src/storage.c:459
 #, c-format
 msgid "The selected storage item changed; list storage and try again."
 msgstr ""
 "Выбранный объект хранилища изменился; обновите список и повторите попытку."
 
-#: src/storage.c:97 src/storage.c:477
+#: src/storage.c:92 src/storage.c:471
 #, c-format
 msgid "The storage item is busy."
 msgstr "Объект хранилища занят."
 
-#: src/storage.c:100
+#: src/storage.c:95
 #, c-format
 msgid "The storage item was not found."
 msgstr "Объект хранилища не найден."
 
-#: src/storage.c:104 src/storage.c:459
+#: src/storage.c:99 src/storage.c:453 src/network.c:165
 #, c-format
 msgid "Permission was denied."
 msgstr "Доступ запрещён."
 
-#: src/storage.c:108
+#: src/storage.c:103
 #, c-format
 msgid "The storage service is unavailable."
 msgstr "Служба хранилища недоступна."
 
-#: src/storage.c:112 src/storage.c:492
+#: src/storage.c:107 src/storage.c:486
 #, c-format
 msgid "The storage operation failed."
 msgstr "Не удалось выполнить операцию с хранилищем."
 
-#: src/storage.c:118
-#, c-format
-msgid "The storage request timed out."
-msgstr "Истекло время ожидания запроса к хранилищу."
-
-#: src/storage.c:322
-#, c-format
-msgid "Storage revision"
-msgstr "Версия снимка хранилища"
-
-#: src/storage.c:323
-#, c-format
-msgid "partial"
-msgstr "неполный"
-
-#: src/storage.c:323
-#, c-format
-msgid "complete"
-msgstr "полный"
-
-#: src/storage.c:324
-#, c-format
-msgid "Volumes"
-msgstr "Тома"
-
-#: src/storage.c:339
-#, c-format
-msgid "Unnamed volume"
-msgstr "Том без имени"
-
-#: src/storage.c:343
-#, c-format
-msgid "mounted"
-msgstr "подключён"
-
-#: src/storage.c:343
-#, c-format
-msgid "not mounted"
-msgstr "не подключён"
-
-#: src/storage.c:347
-#, c-format
-msgid "read-only"
-msgstr "только для чтения"
-
-#: src/storage.c:354
-#, c-format
-msgid "Mounts"
-msgstr "Точки монтирования"
-
-#: src/storage.c:370
-#, c-format
-msgid "network"
-msgstr "сеть"
-
-#: src/storage.c:379
-#, c-format
-msgid "Warning: this snapshot is partial; storage operations are disabled."
-msgstr "Предупреждение: снимок неполный; операции с хранилищем отключены."
-
-#: src/storage.c:468
-#, c-format
-msgid "This filesystem is not supported for mounting."
-msgstr "Подключение этой файловой системы не поддерживается."
-
-#: src/storage.c:471
-#, c-format
-msgid "The volume is already mounted."
-msgstr "Том уже подключён."
-
-#: src/storage.c:474
-#, c-format
-msgid "This mount is not managed by Plainroot."
-msgstr "Эта точка монтирования не управляется Plainroot."
-
-#: src/storage.c:480
-#, c-format
-msgid "The authorization service is unavailable."
-msgstr "Служба авторизации недоступна."
-
-#: src/storage.c:483
-#, c-format
-msgid "The storage catalog failed."
-msgstr "Не удалось получить каталог хранилища."
-
-#: src/storage.c:486
+#: src/storage.c:114 src/storage.c:480
 #, c-format
 msgid "The operation outcome is unknown; refresh storage before retrying."
 msgstr ""
 "Результат операции неизвестен; обновите список хранилища перед повтором."
 
-#: src/storage.c:489
-#, c-format
-msgid "A mount location could not be created."
-msgstr "Не удалось создать точку монтирования."
-
-#: src/storage.c:510
-#, c-format
-msgid "Storage operation completed successfully."
-msgstr "Операция с хранилищем успешно завершена."
-
-#: src/storage.c:511
+#: src/storage.c:128 src/storage.c:505 src/network.c:354
 #, c-format
 msgid "Operation ID"
 msgstr "Идентификатор операции"
 
-#: src/storage.c:523
+#: src/storage.c:316
+#, c-format
+msgid "Storage revision"
+msgstr "Версия снимка хранилища"
+
+#: src/storage.c:317
+#, c-format
+msgid "partial"
+msgstr "неполный"
+
+#: src/storage.c:317
+#, c-format
+msgid "complete"
+msgstr "полный"
+
+#: src/storage.c:318
+#, c-format
+msgid "Volumes"
+msgstr "Тома"
+
+#: src/storage.c:333
+#, c-format
+msgid "Unnamed volume"
+msgstr "Том без имени"
+
+#: src/storage.c:337
+#, c-format
+msgid "mounted"
+msgstr "подключён"
+
+#: src/storage.c:337
+#, c-format
+msgid "not mounted"
+msgstr "не подключён"
+
+#: src/storage.c:341
+#, c-format
+msgid "read-only"
+msgstr "только для чтения"
+
+#: src/storage.c:348
+#, c-format
+msgid "Mounts"
+msgstr "Точки монтирования"
+
+#: src/storage.c:364
+#, c-format
+msgid "network"
+msgstr "сеть"
+
+#: src/storage.c:373
+#, c-format
+msgid "Warning: this snapshot is partial; storage operations are disabled."
+msgstr "Предупреждение: снимок неполный; операции с хранилищем отключены."
+
+#: src/storage.c:462
+#, c-format
+msgid "This filesystem is not supported for mounting."
+msgstr "Подключение этой файловой системы не поддерживается."
+
+#: src/storage.c:465
+#, c-format
+msgid "The volume is already mounted."
+msgstr "Том уже подключён."
+
+#: src/storage.c:468
+#, c-format
+msgid "This mount is not managed by Plainroot."
+msgstr "Эта точка монтирования не управляется Plainroot."
+
+#: src/storage.c:474
+#, c-format
+msgid "The authorization service is unavailable."
+msgstr "Служба авторизации недоступна."
+
+#: src/storage.c:477
+#, c-format
+msgid "The storage catalog failed."
+msgstr "Не удалось получить каталог хранилища."
+
+#: src/storage.c:483
+#, c-format
+msgid "A mount location could not be created."
+msgstr "Не удалось создать точку монтирования."
+
+#: src/storage.c:504
+#, c-format
+msgid "Storage operation completed successfully."
+msgstr "Операция с хранилищем успешно завершена."
+
+#: src/storage.c:517
 #, c-format
 msgid "Storage IDs must be hexadecimal values printed by storage list."
 msgstr ""
 "Идентификаторы хранилища должны быть шестнадцатеричными значениями из вывода "
 "storage list."
 
+#: src/network.c:157
+#, fuzzy, c-format
+msgid "Invalid network command argument."
+msgstr "Недопустимый аргумент команды хранилища."
+
+#: src/network.c:161
 #, c-format
-#~ msgid "Operation"
-#~ msgstr "Операция"
+msgid "SFTP mounting requires sshfs and fusermount3."
+msgstr ""
+
+#: src/network.c:170
+#, fuzzy, c-format
+msgid "The network service is unavailable."
+msgstr "Служба хранилища недоступна."
+
+#: src/network.c:173
+#, fuzzy, c-format
+msgid "The network mount or operation was not found."
+msgstr "Объект хранилища не найден."
+
+#: src/network.c:177
+#, fuzzy, c-format
+msgid "The network request could not be allocated."
+msgstr "Не удалось создать точку монтирования."
+
+#: src/network.c:181
+#, fuzzy, c-format
+msgid "The network operation failed."
+msgstr "Не удалось выполнить операцию с хранилищем."
+
+#: src/network.c:233
+#, fuzzy, c-format
+msgid "Network mounts revision"
+msgstr "Версия снимка хранилища"
+
+#: src/network.c:234
+#, c-format
+msgid "No managed network mounts."
+msgstr ""
+
+#: src/network.c:340
+#, fuzzy, c-format
+msgid "The operation outcome is unknown; list network mounts before retrying."
+msgstr ""
+"Результат операции неизвестен; обновите список хранилища перед повтором."
+
+#: src/network.c:496
+#, fuzzy, c-format
+msgid "Network operation"
+msgstr "Операция"
+
+#: src/network.c:498
+#, c-format
+msgid "SFTP connected."
+msgstr ""
+
+#: src/network.c:500
+#, fuzzy, c-format
+msgid "Mount path"
+msgstr "Точки монтирования"
+
+#: src/network.c:503
+#, fuzzy, c-format
+msgid "Network operation failed"
+msgstr "Не удалось выполнить операцию с хранилищем."
+
+#: src/network.c:565
+#, c-format
+msgid "Invalid network mount ID."
+msgstr ""
+
+#, c-format
+#~ msgid "The storage request timed out."
+#~ msgstr "Истекло время ожидания запроса к хранилищу."
 
 #, c-format
 #~ msgid "State"

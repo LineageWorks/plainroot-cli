@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 22:27+0200\n"
+"POT-Creation-Date: 2026-11-03 21:16+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -92,136 +92,161 @@ msgstr "Volume schreibgeschützt einhängen."
 msgid "Confirm the unmount operation."
 msgstr "Aushängen bestätigen."
 
-#: src/commands.c:62
+#: src/commands.c:49
+msgid "SFTP server host name or address."
+msgstr ""
+
+#: src/commands.c:52
+#, fuzzy
+msgid "Opaque network mount ID printed by network list."
+msgstr "Opake Einhänge-ID aus der Ausgabe von „storage list“."
+
+#: src/commands.c:55
+msgid "Remote account name; defaults to the local account."
+msgstr ""
+
+#: src/commands.c:56
+msgid "SFTP server port (1-65535)."
+msgstr ""
+
+#: src/commands.c:57
+msgid "Absolute path to mount on the server."
+msgstr ""
+
+#: src/commands.c:60
+msgid "Confirm disconnecting the network mount."
+msgstr ""
+
+#: src/commands.c:76
 msgid "Filter wallpapers by location."
 msgstr "Hintergrundbilder nach Speicherort filtern."
 
-#: src/commands.c:69 src/commands.c:89
+#: src/commands.c:83 src/commands.c:103
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "Palettenquelle: nord, solarized oder wallpaper."
 
-#: src/commands.c:73 src/commands.c:93
+#: src/commands.c:87 src/commands.c:107
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr ""
 "Absoluter Pfad zum Hintergrundbild; für die Quelle wallpaper erforderlich."
 
-#: src/commands.c:75 src/commands.c:95
+#: src/commands.c:89 src/commands.c:109
 msgid "Generated color variant."
 msgstr "Erzeugte Farbvariante."
 
-#: src/commands.c:79 src/commands.c:99
+#: src/commands.c:93 src/commands.c:113
 msgid "Generated visual style profile."
 msgstr "Erzeugtes Stilprofil."
 
-#: src/commands.c:83 src/commands.c:103
+#: src/commands.c:97 src/commands.c:117
 msgid "Wallpaper color extraction strategy."
 msgstr "Methode zur Farbermittlung aus dem Hintergrundbild."
 
-#: src/commands.c:107
+#: src/commands.c:121
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "Stabiler Ausgabename; bei wallpaper wird andernfalls die gespeicherte "
 "Standardausgabe verwendet."
 
-#: src/commands.c:112
+#: src/commands.c:126
 msgid "List available commands."
 msgstr "Verfügbare Befehle auflisten."
 
-#: src/commands.c:113
+#: src/commands.c:127
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "Befehle und Kurzbeschreibungen ohne Verbindung zu settingsd auflisten."
 
-#: src/commands.c:116
+#: src/commands.c:130
 msgid "Show command metadata."
 msgstr "Befehlsmetadaten anzeigen."
 
-#: src/commands.c:117
+#: src/commands.c:131
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 "Befehlspfade, Argumenttypen, Auswahlmöglichkeiten, Optionen und "
 "Beschreibungen anzeigen."
 
-#: src/commands.c:120
+#: src/commands.c:134
 msgid "Show command help."
 msgstr "Befehlshilfe anzeigen."
 
-#: src/commands.c:121
+#: src/commands.c:135
 msgid "Show general help or help for a command or command group."
 msgstr ""
 "Allgemeine Hilfe oder Hilfe zu einem Befehl beziehungsweise einer "
 "Befehlsgruppe anzeigen."
 
-#: src/commands.c:124
+#: src/commands.c:138
 msgid "Show the client version."
 msgstr "Clientversion anzeigen."
 
-#: src/commands.c:124
+#: src/commands.c:138
 msgid "Print the plainroot-ctl version."
 msgstr "Die Version von plainroot-ctl ausgeben."
 
-#: src/commands.c:127
+#: src/commands.c:141
 msgid "List supported settings."
 msgstr "Unterstützte Einstellungen auflisten."
 
-#: src/commands.c:128
+#: src/commands.c:142
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 "Unterstützte Einstellungsschlüssel auflisten oder ihre aktuellen Werte lesen."
 
-#: src/commands.c:133
+#: src/commands.c:147
 msgid "Read a setting."
 msgstr "Einstellung lesen."
 
-#: src/commands.c:133
+#: src/commands.c:147
 msgid "Read one supported setting value."
 msgstr "Den Wert einer unterstützten Einstellung lesen."
 
-#: src/commands.c:138
+#: src/commands.c:152
 msgid "Update a setting."
 msgstr "Einstellung ändern."
 
-#: src/commands.c:138
+#: src/commands.c:152
 msgid "Store one supported setting value."
 msgstr "Den Wert einer unterstützten Einstellung speichern."
 
-#: src/commands.c:143
+#: src/commands.c:157
 msgid "Read an output wallpaper."
 msgstr "Hintergrundbild eines Ausgabegeräts lesen."
 
-#: src/commands.c:144
+#: src/commands.c:158
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "Die gespeicherte Hintergrundbildzuweisung eines Ausgabegeräts lesen."
 
-#: src/commands.c:149
+#: src/commands.c:163
 msgid "Set an output wallpaper."
 msgstr "Hintergrundbild eines Ausgabegeräts festlegen."
 
-#: src/commands.c:150
+#: src/commands.c:164
 msgid "Save an absolute wallpaper path for one output."
 msgstr "Einen absoluten Hintergrundbildpfad für ein Ausgabegerät speichern."
 
-#: src/commands.c:155
+#: src/commands.c:169
 msgid "Clear an output wallpaper."
 msgstr "Hintergrundbildzuweisung eines Ausgabegeräts entfernen."
 
-#: src/commands.c:156
+#: src/commands.c:170
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "Die gespeicherte Hintergrundbildzuweisung eines Ausgabegeräts löschen."
 
-#: src/commands.c:161
+#: src/commands.c:175
 msgid "List storage volumes and mounts."
 msgstr "Speichervolumes und Einhängungen auflisten."
 
-#: src/commands.c:162
+#: src/commands.c:176
 msgid "Show the current storage snapshot, including copyable opaque IDs."
 msgstr "Aktuellen Speicherstatus mit kopierbaren opaken IDs anzeigen."
 
-#: src/commands.c:165
+#: src/commands.c:179
 msgid "Mount a local storage volume."
 msgstr "Ein lokales Speichervolume einhängen."
 
-#: src/commands.c:166
+#: src/commands.c:180
 msgid ""
 "Request an authorized mount through the storage service and wait for its "
 "result."
@@ -229,43 +254,70 @@ msgstr ""
 "Über den Speicherdienst ein autorisiertes Einhängen anfordern und auf das "
 "Ergebnis warten."
 
-#: src/commands.c:171
+#: src/commands.c:185
 msgid "Unmount a storage mount."
 msgstr "Eine Speicher-Einhängung aushängen."
 
-#: src/commands.c:172
+#: src/commands.c:186
 msgid "Request a normal authorized unmount; confirmation is required."
 msgstr "Normales autorisiertes Aushängen anfordern; Bestätigung erforderlich."
 
-#: src/commands.c:178
+#: src/commands.c:191
+#, fuzzy
+msgid "List managed network mounts."
+msgstr "Speichervolumes und Einhängungen auflisten."
+
+#: src/commands.c:192
+msgid "Show SFTP mounts managed by the current user's Networkd service."
+msgstr ""
+
+#: src/commands.c:195
+msgid "Connect an SFTP location."
+msgstr ""
+
+#: src/commands.c:196
+msgid "Create a managed SSHFS mount using the current user's Networkd service."
+msgstr ""
+
+#: src/commands.c:201
+msgid "Disconnect a managed network mount."
+msgstr ""
+
+#: src/commands.c:202
+msgid ""
+"Normally unmount a network location managed by Networkd; confirmation is "
+"required."
+msgstr ""
+
+#: src/commands.c:208
 msgid "Preview a generated appearance."
 msgstr "Ein erzeugtes Erscheinungsbild anzeigen."
 
-#: src/commands.c:179
+#: src/commands.c:209
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr ""
 "Ein Theme-Abbild erstellen, ohne es anzuwenden oder settingsd zu "
 "kontaktieren."
 
-#: src/commands.c:185
+#: src/commands.c:215
 msgid "Apply a generated appearance."
 msgstr "Ein erzeugtes Erscheinungsbild anwenden."
 
-#: src/commands.c:186
+#: src/commands.c:216
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr ""
 "Theme-Dateien erstellen und settingsd aktualisieren, ohne ein Fenster zu "
 "öffnen."
 
-#: src/commands.c:192
+#: src/commands.c:222
 msgid "List available wallpapers."
 msgstr "Verfügbare Hintergrundbilder auflisten."
 
-#: src/commands.c:193
+#: src/commands.c:223
 msgid "List wallpapers discovered in home or system locations."
 msgstr "Hintergrundbilder aus Benutzer- und Systemverzeichnissen auflisten."
 
-#: src/commands.c:484
+#: src/commands.c:524
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "Appearance-Befehle sind in diesem Build nicht verfügbar."
@@ -599,22 +651,22 @@ msgstr "Verfügbare Hintergrundbilder konnten nicht aufgelistet werden."
 msgid "Not enough memory to list wallpapers."
 msgstr "Nicht genügend Speicher zum Auflisten der Hintergrundbilder."
 
-#: src/storage.c:84
+#: src/storage.c:79
 #, c-format
 msgid "Invalid storage command argument."
 msgstr "Ungültiges Speicherargument."
 
-#: src/storage.c:87
+#: src/storage.c:82
 #, c-format
 msgid "Storage information is not ready yet."
 msgstr "Speicherinformationen sind noch nicht bereit."
 
-#: src/storage.c:91 src/storage.c:462
+#: src/storage.c:86 src/storage.c:456
 #, c-format
 msgid "Storage data is incomplete; no operation was started."
 msgstr "Speicherdaten sind unvollständig; es wurde kein Vorgang gestartet."
 
-#: src/storage.c:94 src/storage.c:465
+#: src/storage.c:89 src/storage.c:459
 #, c-format
 msgid "The selected storage item changed; list storage and try again."
 msgstr ""
@@ -622,149 +674,216 @@ msgstr ""
 "erneut versuchen.Die Einstellungen wurden während des Vorgangs geändert. "
 "Versuchen Sie es erneut."
 
-#: src/storage.c:97 src/storage.c:477
+#: src/storage.c:92 src/storage.c:471
 #, c-format
 msgid "The storage item is busy."
 msgstr "Das Speicherelement ist belegt."
 
-#: src/storage.c:100
+#: src/storage.c:95
 #, c-format
 msgid "The storage item was not found."
 msgstr "Speicherelement nicht gefunden."
 
-#: src/storage.c:104 src/storage.c:459
+#: src/storage.c:99 src/storage.c:453 src/network.c:165
 #, c-format
 msgid "Permission was denied."
 msgstr "Zugriff verweigert."
 
-#: src/storage.c:108
+#: src/storage.c:103
 #, c-format
 msgid "The storage service is unavailable."
 msgstr "Der Speicherdienst ist nicht verfügbar."
 
-#: src/storage.c:112 src/storage.c:492
+#: src/storage.c:107 src/storage.c:486
 #, c-format
 msgid "The storage operation failed."
 msgstr "Der Speichervorgang ist fehlgeschlagen."
 
-#: src/storage.c:118
-#, c-format
-msgid "The storage request timed out."
-msgstr "Zeitüberschreitung bei der Speicheranfrage."
-
-#: src/storage.c:322
-#, c-format
-msgid "Storage revision"
-msgstr "Speicherrevision"
-
-#: src/storage.c:323
-#, c-format
-msgid "partial"
-msgstr "teilweise"
-
-#: src/storage.c:323
-#, c-format
-msgid "complete"
-msgstr "vollständig"
-
-#: src/storage.c:324
-#, c-format
-msgid "Volumes"
-msgstr "Volumes"
-
-#: src/storage.c:339
-#, c-format
-msgid "Unnamed volume"
-msgstr "Unbenanntes Volume"
-
-#: src/storage.c:343
-#, c-format
-msgid "mounted"
-msgstr "eingehängt"
-
-#: src/storage.c:343
-#, c-format
-msgid "not mounted"
-msgstr "nicht eingehängt"
-
-#: src/storage.c:347
-#, c-format
-msgid "read-only"
-msgstr "schreibgeschützt"
-
-#: src/storage.c:354
-#, c-format
-msgid "Mounts"
-msgstr "Einhängungen"
-
-#: src/storage.c:370
-#, c-format
-msgid "network"
-msgstr "Netzwerk"
-
-#: src/storage.c:379
-#, c-format
-msgid "Warning: this snapshot is partial; storage operations are disabled."
-msgstr ""
-"Warnung: Dieser Speicherstatus ist unvollständig; Speicheraktionen sind "
-"deaktiviert."
-
-#: src/storage.c:468
-#, c-format
-msgid "This filesystem is not supported for mounting."
-msgstr "Dieses Dateisystem wird für das Einhängen nicht unterstützt."
-
-#: src/storage.c:471
-#, c-format
-msgid "The volume is already mounted."
-msgstr "Das Volume ist bereits eingehängt."
-
-#: src/storage.c:474
-#, c-format
-msgid "This mount is not managed by Plainroot."
-msgstr "Diese Einhängung wird nicht von Plainroot verwaltet."
-
-#: src/storage.c:480
-#, c-format
-msgid "The authorization service is unavailable."
-msgstr "Der Autorisierungsdienst ist nicht verfügbar."
-
-#: src/storage.c:483
-#, c-format
-msgid "The storage catalog failed."
-msgstr "Der Speicherkatalog ist fehlgeschlagen."
-
-#: src/storage.c:486
+#: src/storage.c:114 src/storage.c:480
 #, c-format
 msgid "The operation outcome is unknown; refresh storage before retrying."
 msgstr ""
 "Das Ergebnis des Vorgangs ist unbekannt; Speicher vor einem erneuten Versuch "
 "aktualisieren."
 
-#: src/storage.c:489
-#, c-format
-msgid "A mount location could not be created."
-msgstr "Ein Einhängepunkt konnte nicht erstellt werden."
-
-#: src/storage.c:510
-#, c-format
-msgid "Storage operation completed successfully."
-msgstr "Der Speichervorgang wurde erfolgreich abgeschlossen."
-
-#: src/storage.c:511
+#: src/storage.c:128 src/storage.c:505 src/network.c:354
 #, c-format
 msgid "Operation ID"
 msgstr "Vorgangs-ID"
 
-#: src/storage.c:523
+#: src/storage.c:316
+#, c-format
+msgid "Storage revision"
+msgstr "Speicherrevision"
+
+#: src/storage.c:317
+#, c-format
+msgid "partial"
+msgstr "teilweise"
+
+#: src/storage.c:317
+#, c-format
+msgid "complete"
+msgstr "vollständig"
+
+#: src/storage.c:318
+#, c-format
+msgid "Volumes"
+msgstr "Volumes"
+
+#: src/storage.c:333
+#, c-format
+msgid "Unnamed volume"
+msgstr "Unbenanntes Volume"
+
+#: src/storage.c:337
+#, c-format
+msgid "mounted"
+msgstr "eingehängt"
+
+#: src/storage.c:337
+#, c-format
+msgid "not mounted"
+msgstr "nicht eingehängt"
+
+#: src/storage.c:341
+#, c-format
+msgid "read-only"
+msgstr "schreibgeschützt"
+
+#: src/storage.c:348
+#, c-format
+msgid "Mounts"
+msgstr "Einhängungen"
+
+#: src/storage.c:364
+#, c-format
+msgid "network"
+msgstr "Netzwerk"
+
+#: src/storage.c:373
+#, c-format
+msgid "Warning: this snapshot is partial; storage operations are disabled."
+msgstr ""
+"Warnung: Dieser Speicherstatus ist unvollständig; Speicheraktionen sind "
+"deaktiviert."
+
+#: src/storage.c:462
+#, c-format
+msgid "This filesystem is not supported for mounting."
+msgstr "Dieses Dateisystem wird für das Einhängen nicht unterstützt."
+
+#: src/storage.c:465
+#, c-format
+msgid "The volume is already mounted."
+msgstr "Das Volume ist bereits eingehängt."
+
+#: src/storage.c:468
+#, c-format
+msgid "This mount is not managed by Plainroot."
+msgstr "Diese Einhängung wird nicht von Plainroot verwaltet."
+
+#: src/storage.c:474
+#, c-format
+msgid "The authorization service is unavailable."
+msgstr "Der Autorisierungsdienst ist nicht verfügbar."
+
+#: src/storage.c:477
+#, c-format
+msgid "The storage catalog failed."
+msgstr "Der Speicherkatalog ist fehlgeschlagen."
+
+#: src/storage.c:483
+#, c-format
+msgid "A mount location could not be created."
+msgstr "Ein Einhängepunkt konnte nicht erstellt werden."
+
+#: src/storage.c:504
+#, c-format
+msgid "Storage operation completed successfully."
+msgstr "Der Speichervorgang wurde erfolgreich abgeschlossen."
+
+#: src/storage.c:517
 #, c-format
 msgid "Storage IDs must be hexadecimal values printed by storage list."
 msgstr ""
 "Speicher-IDs müssen Hexadezimalwerte aus der Ausgabe von storage list sein."
 
+#: src/network.c:157
+#, fuzzy, c-format
+msgid "Invalid network command argument."
+msgstr "Ungültiges Speicherargument."
+
+#: src/network.c:161
 #, c-format
-#~ msgid "Operation"
-#~ msgstr "Vorgang"
+msgid "SFTP mounting requires sshfs and fusermount3."
+msgstr ""
+
+#: src/network.c:170
+#, fuzzy, c-format
+msgid "The network service is unavailable."
+msgstr "Der Speicherdienst ist nicht verfügbar."
+
+#: src/network.c:173
+#, fuzzy, c-format
+msgid "The network mount or operation was not found."
+msgstr "Speicherelement nicht gefunden."
+
+#: src/network.c:177
+#, fuzzy, c-format
+msgid "The network request could not be allocated."
+msgstr "Ein Einhängepunkt konnte nicht erstellt werden."
+
+#: src/network.c:181
+#, fuzzy, c-format
+msgid "The network operation failed."
+msgstr "Der Speichervorgang ist fehlgeschlagen."
+
+#: src/network.c:233
+#, fuzzy, c-format
+msgid "Network mounts revision"
+msgstr "Speicherrevision"
+
+#: src/network.c:234
+#, c-format
+msgid "No managed network mounts."
+msgstr ""
+
+#: src/network.c:340
+#, fuzzy, c-format
+msgid "The operation outcome is unknown; list network mounts before retrying."
+msgstr ""
+"Das Ergebnis des Vorgangs ist unbekannt; Speicher vor einem erneuten Versuch "
+"aktualisieren."
+
+#: src/network.c:496
+#, fuzzy, c-format
+msgid "Network operation"
+msgstr "Vorgang"
+
+#: src/network.c:498
+#, c-format
+msgid "SFTP connected."
+msgstr ""
+
+#: src/network.c:500
+#, fuzzy, c-format
+msgid "Mount path"
+msgstr "Einhängungen"
+
+#: src/network.c:503
+#, fuzzy, c-format
+msgid "Network operation failed"
+msgstr "Der Speichervorgang ist fehlgeschlagen."
+
+#: src/network.c:565
+#, c-format
+msgid "Invalid network mount ID."
+msgstr ""
+
+#, c-format
+#~ msgid "The storage request timed out."
+#~ msgstr "Zeitüberschreitung bei der Speicheranfrage."
 
 #, c-format
 #~ msgid "State"

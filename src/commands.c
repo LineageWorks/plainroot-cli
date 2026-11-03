@@ -45,6 +45,20 @@ static const cli_option_metadata storage_mount_options[] = {
 static const cli_option_metadata storage_unmount_options[] = {
     {"--yes", CLI_N("Confirm the unmount operation."), NULL, NULL, NULL, 0, true},
 };
+static const cli_argument_metadata network_host_argument[] = {
+    {"HOST", "hostname", CLI_N("SFTP server host name or address."), NULL, 0, true},
+};
+static const cli_argument_metadata network_mount_id_argument[] = {
+    {"MOUNT_ID", "hex-id", CLI_N("Opaque network mount ID printed by network list."), NULL, 0, true},
+};
+static const cli_option_metadata network_connect_options[] = {
+    {"--username", CLI_N("Remote account name; defaults to the local account."), "USER", "string", NULL, 0, false},
+    {"--port", CLI_N("SFTP server port (1-65535)."), "PORT", "port", NULL, 0, false},
+    {"--remote-path", CLI_N("Absolute path to mount on the server."), "PATH", "absolute-path", NULL, 0, false},
+};
+static const cli_option_metadata network_disconnect_options[] = {
+    {"--yes", CLI_N("Confirm disconnecting the network mount."), NULL, NULL, NULL, 0, true},
+};
 static const char *const appearance_source_choices[] = {
     "nord", "solarized", "wallpaper",
 };
@@ -173,6 +187,22 @@ static const cli_command commands[] = {
      storage_mount_id_argument, 1, storage_unmount_options,
      sizeof(storage_unmount_options) / sizeof(storage_unmount_options[0]),
      CLI_COMMAND_STORAGE_UNMOUNT},
+    {"network list", "plainroot-ctl [--json] network list",
+     CLI_N("List managed network mounts."),
+     CLI_N("Show SFTP mounts managed by the current user's Networkd service."),
+     NULL, 0, NULL, 0, CLI_COMMAND_NETWORK_LIST},
+    {"network connect sftp", "plainroot-ctl [--json] network connect sftp HOST [OPTIONS]",
+     CLI_N("Connect an SFTP location."),
+     CLI_N("Create a managed SSHFS mount using the current user's Networkd service."),
+     network_host_argument, 1, network_connect_options,
+     sizeof(network_connect_options) / sizeof(network_connect_options[0]),
+     CLI_COMMAND_NETWORK_CONNECT_SFTP},
+    {"network disconnect", "plainroot-ctl [--json] network disconnect MOUNT_ID --yes",
+     CLI_N("Disconnect a managed network mount."),
+     CLI_N("Normally unmount a network location managed by Networkd; confirmation is required."),
+     network_mount_id_argument, 1, network_disconnect_options,
+     sizeof(network_disconnect_options) / sizeof(network_disconnect_options[0]),
+     CLI_COMMAND_NETWORK_DISCONNECT},
     {"appearance preview",
      "plainroot-ctl [--json] appearance preview --source SOURCE [OPTIONS]",
      CLI_N("Preview a generated appearance."),
@@ -274,6 +304,15 @@ bool cli_command_path_matches_query(const cli_command *command, int argc,
 
 static bool value_matches(const char *type, const char *const *choices,
                           size_t choice_count, const char *value) {
+  if (type != NULL && strcmp(type, "port") == 0) {
+    if (value[0] == '\0') return false;
+    for (const unsigned char *cursor = (const unsigned char *)value;
+         *cursor != '\0'; cursor++)
+      if (*cursor < '0' || *cursor > '9') return false;
+    char *end = NULL;
+    const unsigned long port = strtoul(value, &end, 10);
+    return end != value && *end == '\0' && port >= 1 && port <= 65535;
+  }
   if (type != NULL && strcmp(type, "absolute-path") == 0)
     return value[0] == '/';
   if (type != NULL && strcmp(type, "hex-id") == 0) {
@@ -471,6 +510,10 @@ int cli_execute_command(plainroot_settings_client *client,
     case CLI_COMMAND_STORAGE_MOUNT:
     case CLI_COMMAND_STORAGE_UNMOUNT:
       return cli_run_storage(command->action, argc, argv, format);
+    case CLI_COMMAND_NETWORK_LIST:
+    case CLI_COMMAND_NETWORK_CONNECT_SFTP:
+    case CLI_COMMAND_NETWORK_DISCONNECT:
+      return cli_run_network(command->action, argc, argv, format);
     case CLI_COMMAND_APPEARANCE_PREVIEW:
     case CLI_COMMAND_APPEARANCE_APPLY:
     case CLI_COMMAND_APPEARANCE_WALLPAPERS:

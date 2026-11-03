@@ -17,6 +17,9 @@ typedef enum {
   CLI_COMMAND_STORAGE_LIST,
   CLI_COMMAND_STORAGE_MOUNT,
   CLI_COMMAND_STORAGE_UNMOUNT,
+  CLI_COMMAND_NETWORK_LIST,
+  CLI_COMMAND_NETWORK_CONNECT_SFTP,
+  CLI_COMMAND_NETWORK_DISCONNECT,
   CLI_COMMAND_APPEARANCE_PREVIEW,
   CLI_COMMAND_APPEARANCE_APPLY,
   CLI_COMMAND_APPEARANCE_WALLPAPERS,
@@ -68,6 +71,8 @@ int cli_execute_command(plainroot_settings_client *client,
                         const cli_command *command, int argc,
                         char *const argv[], cli_output_format format);
 int cli_run_storage(cli_command_action action, int argc, char *const argv[],
+                    cli_output_format format);
+int cli_run_network(cli_command_action action, int argc, char *const argv[],
                     cli_output_format format);
 #if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
 int cli_run_appearance(plainroot_settings_client *client,

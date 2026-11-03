@@ -24,6 +24,9 @@ plainroot-ctl [--json] wallpaper clear OUTPUT
 plainroot-ctl [--json] storage list
 plainroot-ctl [--json] storage mount VOLUME_ID [--read-only]
 plainroot-ctl [--json] storage unmount MOUNT_ID --yes
+plainroot-ctl [--json] network list
+plainroot-ctl [--json] network connect sftp HOST [--username USER] [--port PORT] [--remote-path PATH]
+plainroot-ctl [--json] network disconnect MOUNT_ID --yes
 plainroot-ctl [--json] appearance preview --source SOURCE [OPTIONS]
 plainroot-ctl [--json] appearance apply --source SOURCE [OPTIONS]
 plainroot-ctl [--json] appearance wallpapers [--location all|system|home]
@@ -110,6 +113,21 @@ terminal `state`. Timeout or lost-reply errors use `outcome_unknown` so callers
 refresh storage before retrying. When the service returned an operation ID,
 the error also includes that `operation_id` for follow-up.
 
+The `network` commands use `plainroot-storage-network-client` and the current
+user's `plainroot-networkd` service. `network list` shows managed SFTP mounts.
+`network connect sftp HOST` starts an SSHFS mount; `--username` defaults to the
+local SSH account, `--port` defaults to 22, and `--remote-path` defaults to
+`/`. Network mount and operation IDs are printed as hex-encoded bytes and can
+be copied back to `network disconnect MOUNT_ID --yes`. Disconnect requires
+confirmation and requests a normal unmount. JSON responses include a revision
+and mount records for listing, or the operation ID, terminal state, error
+category, and mount details for connect/disconnect. If the operation result
+cannot be confirmed, the CLI reports `outcome_unknown`; list network mounts
+before retrying. Networkd requires strict SSH host-key verification and
+noninteractive SSH authentication; add the server key to `known_hosts` and
+ensure an SSH key or agent is available before connecting. The CLI does not
+disable host-key checking or request passwords interactively.
+
 The optional Appearance command group calls the same headless operations API as
 the Appearance application. `appearance preview` decodes a wallpaper when
 needed and prints a generated semantic theme snapshot without changing settings
@@ -184,7 +202,8 @@ just run-ctl --help
 ```
 
 The executable links against `plainroot-settings-client`,
-`plainroot-storage-client`, and `plainroot-i18n`. Settings and storage command
+`plainroot-storage-client`, `plainroot-storage-network-client`, and
+`plainroot-i18n`. Settings, storage, and network command
 surfaces are limited to operations exposed by their typed client APIs; add
 service functionality there before adding corresponding CLI behavior. See the
 [PlainrootDE CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md)
