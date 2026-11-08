@@ -43,6 +43,16 @@ these three values as one snapshot. Per-output wallpaper assignments use the
 separate `wallpaper` commands; there is no command to enumerate every assigned
 output yet.
 
+Command discovery, help, version reporting, `settings list` without `--values`,
+Appearance preview, and wallpaper catalog listing do not require settingsd.
+Settings reads and writes, per-output wallpaper assignment commands, and
+Appearance apply use the current session's settings service. Storage commands
+use the system-bus Storaged service; network commands use the current user's
+Networkd service. Storage and network CLI operations have private-bus
+integration coverage. Live acceptance remains open: storage needs an installed
+Storaged service and a disposable mount target, while network needs an installed
+Networkd service and a disposable SFTP endpoint.
+
 Localized text is provided in English, German, Russian, Arabic, and Hebrew.
 `just run-ctl` uses the workspace `locale` selection and staged build libraries.
 JSON success payloads retain schema version 1. Help and metadata have stable
@@ -172,7 +182,9 @@ catalog. It defaults to all catalog locations. `--location system` searches
 `--location home` searches `$HOME/Pictures`, `$XDG_PICTURES_DIR`, and the
 optional `$PLAINROOT_APPEARANCE_WALLPAPER_DIR`. JSON reports each path, display
 label, and its `home` or `system` location. Manually assigned images outside
-these catalog directories are not included.
+these catalog directories are not included. The standalone
+`plainroot-appearance wallpapers` command provides the same headless catalog
+listing through the Appearance application.
 
 ```sh
 plainroot-ctl appearance wallpapers
@@ -189,8 +201,8 @@ or apply a wallpaper-derived theme and does not confirm that wallpaperd has
 displayed the image. Appearance preview and apply share the typed operations
 API used by the Appearance GUI.
 
-The service must be available on the current user's session D-Bus. The
-installed D-Bus activation service can start `plainroot-settingsd` on demand.
+`plainroot-settingsd` is available on the current user's session D-Bus. Its
+installed D-Bus activation service can start it on demand.
 
 ## Build in the PlainrootDE workspace
 
