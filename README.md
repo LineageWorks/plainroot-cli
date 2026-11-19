@@ -21,6 +21,12 @@ plainroot-ctl [--json] settings set active-theme|color-scheme|default-output VAL
 plainroot-ctl [--json] wallpaper get OUTPUT
 plainroot-ctl [--json] wallpaper set OUTPUT ABS_PATH
 plainroot-ctl [--json] wallpaper clear OUTPUT
+plainroot-ctl [--json] wallpaper state OUTPUT
+plainroot-ctl [--json] wallpaper color OUTPUT #RRGGBB
+plainroot-ctl [--json] wallpaper reactive OUTPUT on|off [GAIN]
+plainroot-ctl [--json] visualizer get
+plainroot-ctl [--json] visualizer set FIELD VALUE [NODE_NAME]
+plainroot-ctl [--json] visualizer sources
 plainroot-ctl [--json] storage list
 plainroot-ctl [--json] storage mount VOLUME_ID [--read-only]
 plainroot-ctl [--json] storage unmount MOUNT_ID --yes
@@ -44,14 +50,16 @@ separate `wallpaper` commands; there is no command to enumerate every assigned
 output yet.
 
 Command discovery, help, version reporting, `settings list` without `--values`,
-Appearance preview, and wallpaper catalog listing do not require settingsd.
-Settings reads and writes, per-output wallpaper assignment commands, and
-Appearance apply use the current session's settings service. Storage commands
-use the system-bus Storaged service; network commands use the current user's
-Networkd service. Storage and network CLI operations have private-bus
-integration coverage. Live acceptance remains open: storage needs an installed
-Storaged service and a disposable mount target, while network needs an installed
-Networkd service and a disposable SFTP endpoint.
+Appearance preview, wallpaper catalog listing, and `visualizer sources` do not
+require settingsd. The source command still requires PipeWire source discovery
+to be available. Settings reads and writes, per-output wallpaper commands,
+visualizer preference reads and writes, and Appearance apply use the current
+session's settings service. Storage commands use the system-bus Storaged
+service; network commands use the current user's Networkd service. Storage and
+network CLI operations have private-bus integration coverage. Live acceptance
+remains open: storage needs an installed Storaged service and a disposable
+mount target, while network needs an installed Networkd service and a
+disposable SFTP endpoint.
 
 Localized text is provided in English, German, Russian, Arabic, and Hebrew.
 `just run-ctl` uses the workspace `locale` selection and staged build libraries.
@@ -60,9 +68,26 @@ schema-versioned JSON forms, while errors keep machine-readable codes separate
 from localized messages. See the
 [CLI and consumer integration roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-cli-roadmap.md).
 
-`wallpaper clear` removes the saved assignment for that output, allowing
-wallpaperd to use its configured fallback. Output names are stable Wayland
-names such as `eDP-1`. Setting a wallpaper requires an absolute path.
+`wallpaper clear` removes the saved assignment for that output, allowing the
+current wallpaperd configuration to supply its fallback. Output names are
+stable Wayland names such as `eDP-1`. Setting an image requires an absolute
+path. `wallpaper state OUTPUT` reports whether the output uses an image, a
+solid color, or has no assignment, along with its brightness-reactivity state
+and independent effect gain. `wallpaper color` stores a solid `#RRGGBB` color.
+`wallpaper reactive` changes only brightness reactivity and, when supplied,
+its gain; both commands preserve the output's existing image/color assignment.
+
+The `visualizer` commands manage session-global preferences for the separate
+audio-reactive overlay. `visualizer set` updates one field while retaining the
+other settings. Fields are `enabled` (`on`/`off` or `true`/`false`), `output`
+(a stable Wayland output name or `default`), `source` (`default`, or `input`
+and `output-monitor` followed by a stable PipeWire `node.name`), `view`
+(`bars`, `wave`, `wave_line`, or `spectrum_waves`), `gain` (0–10),
+`accent-color` (`default` or `#RRGGBB`), and `bar-count` (1–1024). Use
+`visualizer sources` to discover explicit input and output-monitor sources;
+the selected node name is the stable value to pass to `visualizer set source`.
+The default source follows the system's default output monitor and does not
+need a node name.
 
 Command arguments that are passed to settingsd must be valid UTF-8. Stable
 output names follow the service's ASCII identifier rules and are limited to
@@ -213,7 +238,7 @@ just build
 just run-ctl --help
 ```
 
-The executable links against `plainroot-settings-client`,
+The executable links against `plainroot-settings-client`, `plainroot-audio`,
 `plainroot-storage-client`, `plainroot-storage-network-client`, and
 `plainroot-i18n`. Settings, storage, and network command
 surfaces are limited to operations exposed by their typed client APIs; add

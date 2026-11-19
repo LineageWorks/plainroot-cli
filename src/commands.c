@@ -1,5 +1,7 @@
 #include "commands.h"
 
+#include <glib.h>
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -28,6 +30,28 @@ static const cli_argument_metadata wallpaper_set_arguments[] = {
     {"OUTPUT", "output-name", CLI_N("Stable Wayland output name."), NULL, 0, true},
     {"ABS_PATH", "absolute-path", CLI_N("Wallpaper image path."), NULL, 0,
      true},
+};
+static const char *const wallpaper_reactive_choices[] = {"on", "off"};
+static const cli_argument_metadata wallpaper_color_arguments[] = {
+    {"OUTPUT", "output-name", CLI_N("Stable Wayland output name."), NULL, 0, true},
+    {"COLOR", "color", CLI_N("Solid wallpaper color in #RRGGBB format."), NULL, 0, true},
+};
+static const cli_argument_metadata wallpaper_reactive_arguments[] = {
+    {"OUTPUT", "output-name", CLI_N("Stable Wayland output name."), NULL, 0, true},
+    {"STATE", "enum", CLI_N("Enable or disable wallpaper brightness reactivity."),
+     wallpaper_reactive_choices,
+     sizeof(wallpaper_reactive_choices) / sizeof(wallpaper_reactive_choices[0]), true},
+    {"GAIN", "decimal", CLI_N("Optional brightness effect gain from 0 to 10."), NULL, 0, false},
+};
+static const char *const visualizer_field_choices[] = {
+    "enabled", "output", "source", "view", "gain", "accent-color", "bar-count",
+};
+static const cli_argument_metadata visualizer_set_arguments[] = {
+    {"FIELD", "enum", CLI_N("Visualizer preference field."),
+     visualizer_field_choices,
+     sizeof(visualizer_field_choices) / sizeof(visualizer_field_choices[0]), true},
+    {"VALUE", "string", CLI_N("Field value; source accepts default, input, or output-monitor."), NULL, 0, true},
+    {"NODE_NAME", "string", CLI_N("Stable PipeWire node.name for an explicit source."), NULL, 0, false},
 };
 static const cli_option_metadata settings_list_options[] = {
     {"--values", CLI_N("Read the current values of the supported settings."),
@@ -171,6 +195,37 @@ static const cli_command commands[] = {
      output_argument,
      sizeof(output_argument) / sizeof(output_argument[0]),
      NULL, 0, CLI_COMMAND_WALLPAPER_CLEAR},
+    {"wallpaper state", "plainroot-ctl [--json] wallpaper state OUTPUT",
+     CLI_N("Read a complete output wallpaper state."),
+     CLI_N("Read image or solid-color assignment and brightness reactivity."),
+     output_argument, sizeof(output_argument) / sizeof(output_argument[0]),
+     NULL, 0, CLI_COMMAND_WALLPAPER_STATE},
+    {"wallpaper color", "plainroot-ctl [--json] wallpaper color OUTPUT #RRGGBB",
+     CLI_N("Set an output to a solid wallpaper color."),
+     CLI_N("Save a solid color while preserving brightness-reactivity settings."),
+     wallpaper_color_arguments,
+     sizeof(wallpaper_color_arguments) / sizeof(wallpaper_color_arguments[0]),
+     NULL, 0, CLI_COMMAND_WALLPAPER_COLOR},
+    {"wallpaper reactive", "plainroot-ctl [--json] wallpaper reactive OUTPUT on|off [GAIN]",
+     CLI_N("Set wallpaper brightness reactivity."),
+     CLI_N("Enable or disable the effect and optionally set its independent gain."),
+     wallpaper_reactive_arguments,
+     sizeof(wallpaper_reactive_arguments) / sizeof(wallpaper_reactive_arguments[0]),
+     NULL, 0, CLI_COMMAND_WALLPAPER_REACTIVE},
+    {"visualizer get", "plainroot-ctl [--json] visualizer get",
+     CLI_N("Read visualizer overlay settings."),
+     CLI_N("Read the session-global audio-reactive overlay preferences."),
+     NULL, 0, NULL, 0, CLI_COMMAND_VISUALIZER_GET},
+    {"visualizer set", "plainroot-ctl [--json] visualizer set FIELD VALUE [NODE_NAME]",
+     CLI_N("Update one visualizer overlay setting."),
+     CLI_N("Update one preference without replacing unrelated settings."),
+     visualizer_set_arguments,
+     sizeof(visualizer_set_arguments) / sizeof(visualizer_set_arguments[0]),
+     NULL, 0, CLI_COMMAND_VISUALIZER_SET},
+    {"visualizer sources", "plainroot-ctl [--json] visualizer sources",
+     CLI_N("List available audio sources."),
+     CLI_N("Discover PipeWire inputs and output monitors with stable node names."),
+     NULL, 0, NULL, 0, CLI_COMMAND_VISUALIZER_SOURCES},
     {"storage list", "plainroot-ctl [--json] storage list",
      CLI_N("List storage volumes and mounts."),
      CLI_N("Show the current storage snapshot, including copyable opaque IDs."),
@@ -315,6 +370,22 @@ static bool value_matches(const char *type, const char *const *choices,
   }
   if (type != NULL && strcmp(type, "absolute-path") == 0)
     return value[0] == '/';
+  if (type != NULL && strcmp(type, "color") == 0) {
+    if (strlen(value) != 7 || value[0] != '#') return false;
+    for (size_t index = 1; index < 7; index++)
+      if (!((value[index] >= '0' && value[index] <= '9') ||
+            (value[index] >= 'a' && value[index] <= 'f') ||
+            (value[index] >= 'A' && value[index] <= 'F')))
+        return false;
+    return true;
+  }
+  if (type != NULL && strcmp(type, "decimal") == 0) {
+    if (value[0] == '\0') return false;
+    char *end = NULL;
+    const double parsed = g_ascii_strtod(value, &end);
+    return end != value && *end == '\0' && isfinite(parsed) &&
+           parsed >= 0.0 && parsed <= 10.0;
+  }
   if (type != NULL && strcmp(type, "hex-id") == 0) {
     const size_t length = strlen(value);
     if (length == 0 || length > 512 || (length % 2) != 0) return false;
@@ -447,6 +518,11 @@ bool cli_command_needs_service(const cli_command *command, int argc,
     case CLI_COMMAND_WALLPAPER_GET:
     case CLI_COMMAND_WALLPAPER_SET:
     case CLI_COMMAND_WALLPAPER_CLEAR:
+    case CLI_COMMAND_WALLPAPER_STATE:
+    case CLI_COMMAND_WALLPAPER_COLOR:
+    case CLI_COMMAND_WALLPAPER_REACTIVE:
+    case CLI_COMMAND_VISUALIZER_GET:
+    case CLI_COMMAND_VISUALIZER_SET:
       return true;
     case CLI_COMMAND_APPEARANCE_APPLY:
 #if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
@@ -506,6 +582,18 @@ int cli_execute_command(plainroot_settings_client *client,
       char *wallpaper_argv[] = {operation, argv[0]};
       return cli_run_wallpaper(client, 2, wallpaper_argv, format);
     }
+    case CLI_COMMAND_WALLPAPER_STATE:
+      return cli_run_wallpaper_state(client, argc, argv, format);
+    case CLI_COMMAND_WALLPAPER_COLOR:
+      return cli_run_wallpaper_color(client, argc, argv, format);
+    case CLI_COMMAND_WALLPAPER_REACTIVE:
+      return cli_run_wallpaper_reactive(client, argc, argv, format);
+    case CLI_COMMAND_VISUALIZER_GET:
+      return cli_run_visualizer_get(client, format);
+    case CLI_COMMAND_VISUALIZER_SET:
+      return cli_run_visualizer_set(client, argc, argv, format);
+    case CLI_COMMAND_VISUALIZER_SOURCES:
+      return cli_run_visualizer_sources(format);
     case CLI_COMMAND_STORAGE_LIST:
     case CLI_COMMAND_STORAGE_MOUNT:
     case CLI_COMMAND_STORAGE_UNMOUNT:

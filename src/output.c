@@ -345,6 +345,98 @@ void cli_print_wallpaper(cli_output_format format, const char *output_name,
     printf(CLI_TR("Wallpaper for %s: %s\n"), output_name, display_path);
 }
 
+void cli_print_wallpaper_state(
+    cli_output_format format, const char *output_name,
+    const plainroot_settings_wallpaper_state_v1 *state,
+    const char *image_path, const char *solid_color, bool updated) {
+  const char *assignment = state->assignment_kind ==
+          PLAINROOT_SETTINGS_WALLPAPER_IMAGE ? "image" :
+      state->assignment_kind == PLAINROOT_SETTINGS_WALLPAPER_SOLID ? "solid" :
+      "none";
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"wallpaper\":{\"output\":", stdout);
+    cli_write_json_string(stdout, output_name);
+    fputs(",\"assignment\":", stdout);
+    cli_write_json_string(stdout, assignment);
+    fputs(",\"image_path\":", stdout);
+    cli_write_json_string(stdout, image_path);
+    fputs(",\"solid_color\":", stdout);
+    cli_write_json_string(stdout, solid_color);
+    fprintf(stdout,
+            ",\"audio_reactive_enabled\":%s,\"audio_gain\":%.17g,"
+            "\"revision\":%llu},\"updated\":%s}\n",
+            state->audio_reactive_enabled ? "true" : "false",
+            state->audio_gain, (unsigned long long)state->revision,
+            updated ? "true" : "false");
+    return;
+  }
+
+  printf(CLI_TR("Wallpaper state for %s:\n"), output_name);
+  printf(CLI_TR("  Assignment: %s\n"), assignment);
+  if (image_path[0] != '\0')
+    printf(CLI_TR("  Image: %s\n"), image_path);
+  if (solid_color[0] != '\0')
+    printf(CLI_TR("  Color: %s\n"), solid_color);
+  printf(CLI_TR("  Brightness reactivity: %s\n"),
+         state->audio_reactive_enabled ? CLI_TR("on") : CLI_TR("off"));
+  printf(CLI_TR("  Effect gain: %.2f\n"), state->audio_gain);
+  printf(CLI_TR("  Revision: %llu\n"),
+         (unsigned long long)state->revision);
+  if (updated) printf("%s\n", CLI_TR("Update accepted."));
+}
+
+void cli_print_visualizer_state(
+    cli_output_format format,
+    const plainroot_settings_visualizer_state_v1 *state,
+    const char *output_name, const char *source_node_name,
+    const char *accent_color, bool updated) {
+  static const char *const source_names[] = {
+      "default-output-monitor", "input", "output-monitor"};
+  static const char *const view_names[] = {
+      "bars", "wave", "wave_line", "spectrum_waves"};
+  const char *source = state->source_kind <
+          sizeof(source_names) / sizeof(source_names[0])
+      ? source_names[state->source_kind] : "unknown";
+  const char *view = state->view < sizeof(view_names) / sizeof(view_names[0])
+      ? view_names[state->view] : "unknown";
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"visualizer\":{\"enabled\":", stdout);
+    fputs(state->enabled ? "true" : "false", stdout);
+    fputs(",\"output\":", stdout);
+    cli_write_json_string(stdout, output_name);
+    fputs(",\"source_kind\":", stdout);
+    cli_write_json_string(stdout, source);
+    fputs(",\"source_node_name\":", stdout);
+    cli_write_json_string(stdout, source_node_name);
+    fputs(",\"view\":", stdout);
+    cli_write_json_string(stdout, view);
+    fprintf(stdout, ",\"gain\":%.17g,\"accent_color\":", state->gain);
+    cli_write_json_string(stdout, accent_color);
+    fprintf(stdout, ",\"bar_count\":%u,\"revision\":%llu},"
+                    "\"updated\":%s}\n",
+            state->bar_count, (unsigned long long)state->revision,
+            updated ? "true" : "false");
+    return;
+  }
+
+  printf("%s\n", CLI_TR("Visualizer settings:"));
+  printf(CLI_TR("  Enabled: %s\n"),
+         state->enabled ? CLI_TR("yes") : CLI_TR("no"));
+  printf(CLI_TR("  Output: %s\n"),
+         output_name[0] == '\0' ? CLI_TR("default output") : output_name);
+  printf(CLI_TR("  Source: %s\n"), source);
+  if (source_node_name[0] != '\0')
+    printf(CLI_TR("  Source node: %s\n"), source_node_name);
+  printf(CLI_TR("  View: %s\n"), view);
+  printf(CLI_TR("  Gain: %.2f\n"), state->gain);
+  printf(CLI_TR("  Accent color: %s\n"),
+         accent_color[0] == '\0' ? CLI_TR("theme accent") : accent_color);
+  printf(CLI_TR("  Bar count: %u\n"), state->bar_count);
+  printf(CLI_TR("  Revision: %llu\n"),
+         (unsigned long long)state->revision);
+  if (updated) printf("%s\n", CLI_TR("Update accepted."));
+}
+
 int cli_print_error(cli_output_format format, int exit_code, const char *code,
                     const char *message) {
   if (format == CLI_OUTPUT_JSON) {

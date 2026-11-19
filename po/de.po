@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 21:16+0200\n"
+"POT-Creation-Date: 2026-11-19 22:24+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -52,201 +52,273 @@ msgstr ""
 "Unbekannter Befehlspfad. Mit describe werden die Befehlsmetadaten "
 "aufgelistet."
 
-#: src/commands.c:11
+#: src/commands.c:13
 msgid "Command path to describe."
 msgstr "Befehlspfad, dessen Metadaten angezeigt werden sollen."
 
-#: src/commands.c:15 src/commands.c:19
+#: src/commands.c:17 src/commands.c:21
 msgid "Setting key."
 msgstr "Einstellungsschlüssel."
 
-#: src/commands.c:21
+#: src/commands.c:23
 msgid "Value to store. An empty value clears supported selections."
 msgstr "Zu speichernder Wert. Ein leerer Wert hebt unterstützte Auswahlen auf."
 
-#: src/commands.c:25 src/commands.c:28
+#: src/commands.c:27 src/commands.c:30 src/commands.c:36 src/commands.c:40
 msgid "Stable Wayland output name."
 msgstr "Stabiler Wayland-Ausgabename."
 
-#: src/commands.c:29
+#: src/commands.c:31
 msgid "Wallpaper image path."
 msgstr "Pfad zum Hintergrundbild."
 
-#: src/commands.c:33
+#: src/commands.c:37
+msgid "Solid wallpaper color in #RRGGBB format."
+msgstr "Einfarbiger Hintergrund im Format #RRGGBB."
+
+#: src/commands.c:41
+msgid "Enable or disable wallpaper brightness reactivity."
+msgstr "Helligkeitsreaktion des Hintergrunds aktivieren oder deaktivieren."
+
+#: src/commands.c:44
+msgid "Optional brightness effect gain from 0 to 10."
+msgstr "Optionale Stärke des Helligkeitseffekts von 0 bis 10."
+
+#: src/commands.c:50
+msgid "Visualizer preference field."
+msgstr "Feld der Visualizer-Einstellung."
+
+#: src/commands.c:53
+msgid "Field value; source accepts default, input, or output-monitor."
+msgstr "Feldwert; source akzeptiert default, input oder output-monitor."
+
+#: src/commands.c:54
+msgid "Stable PipeWire node.name for an explicit source."
+msgstr "Stabiler PipeWire-node.name für eine explizite Quelle."
+
+#: src/commands.c:57
 msgid "Read the current values of the supported settings."
 msgstr "Aktuelle Werte der unterstützten Einstellungen lesen."
 
-#: src/commands.c:37
+#: src/commands.c:61
 msgid "Opaque volume ID printed by storage list."
 msgstr "Opake Volume-ID aus der Ausgabe von „storage list“."
 
-#: src/commands.c:40
+#: src/commands.c:64
 msgid "Opaque mount ID printed by storage list."
 msgstr "Opake Einhänge-ID aus der Ausgabe von „storage list“."
 
-#: src/commands.c:43
+#: src/commands.c:67
 msgid "Mount the volume read-only."
 msgstr "Volume schreibgeschützt einhängen."
 
-#: src/commands.c:46
+#: src/commands.c:70
 msgid "Confirm the unmount operation."
 msgstr "Aushängen bestätigen."
 
-#: src/commands.c:49
+#: src/commands.c:73
 msgid "SFTP server host name or address."
 msgstr ""
 
-#: src/commands.c:52
+#: src/commands.c:76
 #, fuzzy
 msgid "Opaque network mount ID printed by network list."
 msgstr "Opake Einhänge-ID aus der Ausgabe von „storage list“."
 
-#: src/commands.c:55
+#: src/commands.c:79
 msgid "Remote account name; defaults to the local account."
 msgstr ""
 
-#: src/commands.c:56
+#: src/commands.c:80
 msgid "SFTP server port (1-65535)."
 msgstr ""
 
-#: src/commands.c:57
+#: src/commands.c:81
 msgid "Absolute path to mount on the server."
 msgstr ""
 
-#: src/commands.c:60
+#: src/commands.c:84
 msgid "Confirm disconnecting the network mount."
 msgstr ""
 
-#: src/commands.c:76
+#: src/commands.c:100
 msgid "Filter wallpapers by location."
 msgstr "Hintergrundbilder nach Speicherort filtern."
 
-#: src/commands.c:83 src/commands.c:103
+#: src/commands.c:107 src/commands.c:127
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "Palettenquelle: nord, solarized oder wallpaper."
 
-#: src/commands.c:87 src/commands.c:107
+#: src/commands.c:111 src/commands.c:131
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr ""
 "Absoluter Pfad zum Hintergrundbild; für die Quelle wallpaper erforderlich."
 
-#: src/commands.c:89 src/commands.c:109
+#: src/commands.c:113 src/commands.c:133
 msgid "Generated color variant."
 msgstr "Erzeugte Farbvariante."
 
-#: src/commands.c:93 src/commands.c:113
+#: src/commands.c:117 src/commands.c:137
 msgid "Generated visual style profile."
 msgstr "Erzeugtes Stilprofil."
 
-#: src/commands.c:97 src/commands.c:117
+#: src/commands.c:121 src/commands.c:141
 msgid "Wallpaper color extraction strategy."
 msgstr "Methode zur Farbermittlung aus dem Hintergrundbild."
 
-#: src/commands.c:121
+#: src/commands.c:145
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "Stabiler Ausgabename; bei wallpaper wird andernfalls die gespeicherte "
 "Standardausgabe verwendet."
 
-#: src/commands.c:126
+#: src/commands.c:150
 msgid "List available commands."
 msgstr "Verfügbare Befehle auflisten."
 
-#: src/commands.c:127
+#: src/commands.c:151
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "Befehle und Kurzbeschreibungen ohne Verbindung zu settingsd auflisten."
 
-#: src/commands.c:130
+#: src/commands.c:154
 msgid "Show command metadata."
 msgstr "Befehlsmetadaten anzeigen."
 
-#: src/commands.c:131
+#: src/commands.c:155
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 "Befehlspfade, Argumenttypen, Auswahlmöglichkeiten, Optionen und "
 "Beschreibungen anzeigen."
 
-#: src/commands.c:134
+#: src/commands.c:158
 msgid "Show command help."
 msgstr "Befehlshilfe anzeigen."
 
-#: src/commands.c:135
+#: src/commands.c:159
 msgid "Show general help or help for a command or command group."
 msgstr ""
 "Allgemeine Hilfe oder Hilfe zu einem Befehl beziehungsweise einer "
 "Befehlsgruppe anzeigen."
 
-#: src/commands.c:138
+#: src/commands.c:162
 msgid "Show the client version."
 msgstr "Clientversion anzeigen."
 
-#: src/commands.c:138
+#: src/commands.c:162
 msgid "Print the plainroot-ctl version."
 msgstr "Die Version von plainroot-ctl ausgeben."
 
-#: src/commands.c:141
+#: src/commands.c:165
 msgid "List supported settings."
 msgstr "Unterstützte Einstellungen auflisten."
 
-#: src/commands.c:142
+#: src/commands.c:166
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 "Unterstützte Einstellungsschlüssel auflisten oder ihre aktuellen Werte lesen."
 
-#: src/commands.c:147
+#: src/commands.c:171
 msgid "Read a setting."
 msgstr "Einstellung lesen."
 
-#: src/commands.c:147
+#: src/commands.c:171
 msgid "Read one supported setting value."
 msgstr "Den Wert einer unterstützten Einstellung lesen."
 
-#: src/commands.c:152
+#: src/commands.c:176
 msgid "Update a setting."
 msgstr "Einstellung ändern."
 
-#: src/commands.c:152
+#: src/commands.c:176
 msgid "Store one supported setting value."
 msgstr "Den Wert einer unterstützten Einstellung speichern."
 
-#: src/commands.c:157
+#: src/commands.c:181
 msgid "Read an output wallpaper."
 msgstr "Hintergrundbild eines Ausgabegeräts lesen."
 
-#: src/commands.c:158
+#: src/commands.c:182
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "Die gespeicherte Hintergrundbildzuweisung eines Ausgabegeräts lesen."
 
-#: src/commands.c:163
+#: src/commands.c:187
 msgid "Set an output wallpaper."
 msgstr "Hintergrundbild eines Ausgabegeräts festlegen."
 
-#: src/commands.c:164
+#: src/commands.c:188
 msgid "Save an absolute wallpaper path for one output."
 msgstr "Einen absoluten Hintergrundbildpfad für ein Ausgabegerät speichern."
 
-#: src/commands.c:169
+#: src/commands.c:193
 msgid "Clear an output wallpaper."
 msgstr "Hintergrundbildzuweisung eines Ausgabegeräts entfernen."
 
-#: src/commands.c:170
+#: src/commands.c:194
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "Die gespeicherte Hintergrundbildzuweisung eines Ausgabegeräts löschen."
 
-#: src/commands.c:175
+#: src/commands.c:199
+msgid "Read a complete output wallpaper state."
+msgstr "Vollständigen Hintergrundstatus eines Ausgabegeräts lesen."
+
+#: src/commands.c:200
+msgid "Read image or solid-color assignment and brightness reactivity."
+msgstr "Bild- oder Farbzuweisung und Helligkeitsreaktion lesen."
+
+#: src/commands.c:204
+msgid "Set an output to a solid wallpaper color."
+msgstr "Einfarbige Hintergrundfarbe für ein Ausgabegerät festlegen."
+
+#: src/commands.c:205
+msgid "Save a solid color while preserving brightness-reactivity settings."
+msgstr "Einfarbigen Hintergrund speichern und Einstellungen zur Helligkeitsreaktion beibehalten."
+
+#: src/commands.c:210
+msgid "Set wallpaper brightness reactivity."
+msgstr "Helligkeitsreaktion des Hintergrunds festlegen."
+
+#: src/commands.c:211
+msgid "Enable or disable the effect and optionally set its independent gain."
+msgstr "Effekt aktivieren oder deaktivieren und optional seine unabhängige Stärke festlegen."
+
+#: src/commands.c:216
+msgid "Read visualizer overlay settings."
+msgstr "Einstellungen der Visualizer-Einblendung lesen."
+
+#: src/commands.c:217
+msgid "Read the session-global audio-reactive overlay preferences."
+msgstr "Globale Einstellungen der audioreaktiven Einblendung lesen."
+
+#: src/commands.c:220
+msgid "Update one visualizer overlay setting."
+msgstr "Eine Einstellung für die Visualizer-Einblendung ändern."
+
+#: src/commands.c:221
+msgid "Update one preference without replacing unrelated settings."
+msgstr "Eine Einstellung aktualisieren, ohne andere Einstellungen zu überschreiben."
+
+#: src/commands.c:226
+msgid "List available audio sources."
+msgstr "Verfügbare Audioquellen auflisten."
+
+#: src/commands.c:227
+msgid "Discover PipeWire inputs and output monitors with stable node names."
+msgstr "PipeWire-Eingänge und Ausgabemonitore mit stabilen Knotennamen ermitteln."
+
+#: src/commands.c:230
 msgid "List storage volumes and mounts."
 msgstr "Speichervolumes und Einhängungen auflisten."
 
-#: src/commands.c:176
+#: src/commands.c:231
 msgid "Show the current storage snapshot, including copyable opaque IDs."
 msgstr "Aktuellen Speicherstatus mit kopierbaren opaken IDs anzeigen."
 
-#: src/commands.c:179
+#: src/commands.c:234
 msgid "Mount a local storage volume."
 msgstr "Ein lokales Speichervolume einhängen."
 
-#: src/commands.c:180
+#: src/commands.c:235
 msgid ""
 "Request an authorized mount through the storage service and wait for its "
 "result."
@@ -254,70 +326,70 @@ msgstr ""
 "Über den Speicherdienst ein autorisiertes Einhängen anfordern und auf das "
 "Ergebnis warten."
 
-#: src/commands.c:185
+#: src/commands.c:240
 msgid "Unmount a storage mount."
 msgstr "Eine Speicher-Einhängung aushängen."
 
-#: src/commands.c:186
+#: src/commands.c:241
 msgid "Request a normal authorized unmount; confirmation is required."
 msgstr "Normales autorisiertes Aushängen anfordern; Bestätigung erforderlich."
 
-#: src/commands.c:191
+#: src/commands.c:246
 #, fuzzy
 msgid "List managed network mounts."
 msgstr "Speichervolumes und Einhängungen auflisten."
 
-#: src/commands.c:192
+#: src/commands.c:247
 msgid "Show SFTP mounts managed by the current user's Networkd service."
 msgstr ""
 
-#: src/commands.c:195
+#: src/commands.c:250
 msgid "Connect an SFTP location."
 msgstr ""
 
-#: src/commands.c:196
+#: src/commands.c:251
 msgid "Create a managed SSHFS mount using the current user's Networkd service."
 msgstr ""
 
-#: src/commands.c:201
+#: src/commands.c:256
 msgid "Disconnect a managed network mount."
 msgstr ""
 
-#: src/commands.c:202
+#: src/commands.c:257
 msgid ""
 "Normally unmount a network location managed by Networkd; confirmation is "
 "required."
 msgstr ""
 
-#: src/commands.c:208
+#: src/commands.c:263
 msgid "Preview a generated appearance."
 msgstr "Ein erzeugtes Erscheinungsbild anzeigen."
 
-#: src/commands.c:209
+#: src/commands.c:264
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr ""
 "Ein Theme-Abbild erstellen, ohne es anzuwenden oder settingsd zu "
 "kontaktieren."
 
-#: src/commands.c:215
+#: src/commands.c:270
 msgid "Apply a generated appearance."
 msgstr "Ein erzeugtes Erscheinungsbild anwenden."
 
-#: src/commands.c:216
+#: src/commands.c:271
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr ""
 "Theme-Dateien erstellen und settingsd aktualisieren, ohne ein Fenster zu "
 "öffnen."
 
-#: src/commands.c:222
+#: src/commands.c:277
 msgid "List available wallpapers."
 msgstr "Verfügbare Hintergrundbilder auflisten."
 
-#: src/commands.c:223
+#: src/commands.c:278
 msgid "List wallpapers discovered in home or system locations."
 msgstr "Hintergrundbilder aus Benutzer- und Systemverzeichnissen auflisten."
 
-#: src/commands.c:524
+#: src/commands.c:615
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "Appearance-Befehle sind in diesem Build nicht verfügbar."
@@ -417,44 +489,159 @@ msgstr "Hintergrundbild für %s aktualisiert: %s\n"
 msgid "Wallpaper for %s: %s\n"
 msgstr "Hintergrundbild für %s: %s\n"
 
-#: src/output.c:367
+#: src/output.c:374
+#, c-format
+msgid "Wallpaper state for %s:\n"
+msgstr "Hintergrundstatus für %s:\n"
+
+#: src/output.c:375
+#, c-format
+msgid "  Assignment: %s\n"
+msgstr "  Zuweisung: %s\n"
+
+#: src/output.c:377
+#, c-format
+msgid "  Image: %s\n"
+msgstr "  Bild: %s\n"
+
+#: src/output.c:379
+#, c-format
+msgid "  Color: %s\n"
+msgstr "  Farbe: %s\n"
+
+#: src/output.c:380
+#, c-format
+msgid "  Brightness reactivity: %s\n"
+msgstr "  Helligkeitsreaktion: %s\n"
+
+#: src/output.c:381
+#, c-format
+msgid "on"
+msgstr "ein"
+
+#: src/output.c:381
+#, c-format
+msgid "off"
+msgstr "aus"
+
+#: src/output.c:382
+#, c-format
+msgid "  Effect gain: %.2f\n"
+msgstr "  Effektstärke: %.2f\n"
+
+#: src/output.c:383 src/output.c:435
+#, c-format
+msgid "  Revision: %llu\n"
+msgstr "  Revision: %llu\n"
+
+#: src/output.c:385 src/output.c:437
+#, c-format
+msgid "Update accepted."
+msgstr "Änderung übernommen."
+
+#: src/output.c:422
+#, c-format
+msgid "Visualizer settings:"
+msgstr "Visualizer-Einstellungen:"
+
+#: src/output.c:423
+#, c-format
+msgid "  Enabled: %s\n"
+msgstr "  Aktiviert: %s\n"
+
+#: src/output.c:424
+#, c-format
+msgid "yes"
+msgstr "ja"
+
+#: src/output.c:424
+#, c-format
+msgid "no"
+msgstr "nein"
+
+#: src/output.c:425
+#, c-format
+msgid "  Output: %s\n"
+msgstr "  Ausgabe: %s\n"
+
+#: src/output.c:426
+#, c-format
+msgid "default output"
+msgstr "Standardausgabe"
+
+#: src/output.c:427
+#, c-format
+msgid "  Source: %s\n"
+msgstr "  Quelle: %s\n"
+
+#: src/output.c:429
+#, c-format
+msgid "  Source node: %s\n"
+msgstr "  Quellknoten: %s\n"
+
+#: src/output.c:430
+#, c-format
+msgid "  View: %s\n"
+msgstr "  Ansicht: %s\n"
+
+#: src/output.c:431
+#, c-format
+msgid "  Gain: %.2f\n"
+msgstr "  Stärke: %.2f\n"
+
+#: src/output.c:432
+#, c-format
+msgid "  Accent color: %s\n"
+msgstr "  Akzentfarbe: %s\n"
+
+#: src/output.c:433
+#, c-format
+msgid "theme accent"
+msgstr "Designakzent"
+
+#: src/output.c:434
+#, c-format
+msgid "  Bar count: %u\n"
+msgstr "  Anzahl der Balken: %u\n"
+
+#: src/output.c:459
 #, c-format
 msgid "Invalid setting or command argument."
 msgstr "Ungültige Einstellung oder ungültiges Befehlsargument."
 
-#: src/output.c:370
+#: src/output.c:462
 #, c-format
 msgid "Value exceeds the supported size."
 msgstr "Der Wert überschreitet die zulässige Größe."
 
-#: src/output.c:374
+#: src/output.c:466
 #, c-format
 msgid "Settings service is unavailable."
 msgstr "Der Einstellungsdienst ist nicht verfügbar."
 
-#: src/output.c:377
+#: src/output.c:469
 #, c-format
 msgid "The request timed out."
 msgstr "Zeitüberschreitung bei der Anfrage."
 
-#: src/output.c:380
+#: src/output.c:472
 #, c-format
 msgid "Permission denied."
 msgstr "Zugriff verweigert."
 
-#: src/output.c:383
+#: src/output.c:475
 #, c-format
 msgid "Settings storage failed."
 msgstr "Fehler beim Speichern der Einstellungen."
 
-#: src/output.c:386
+#: src/output.c:478
 #, c-format
 msgid "The settings changed during the operation; try again."
 msgstr ""
 "Die Einstellungen wurden während des Vorgangs geändert. Versuchen Sie es "
 "erneut."
 
-#: src/output.c:388
+#: src/output.c:480
 #, c-format
 msgid "Settings operation failed."
 msgstr "Einstellungsvorgang fehlgeschlagen."
@@ -706,7 +893,7 @@ msgstr ""
 "Das Ergebnis des Vorgangs ist unbekannt; Speicher vor einem erneuten Versuch "
 "aktualisieren."
 
-#: src/storage.c:128 src/storage.c:505 src/network.c:354
+#: src/storage.c:128 src/storage.c:505 src/network.c:358
 #, c-format
 msgid "Operation ID"
 msgstr "Vorgangs-ID"
@@ -849,34 +1036,34 @@ msgstr "Speicherrevision"
 msgid "No managed network mounts."
 msgstr ""
 
-#: src/network.c:340
+#: src/network.c:344
 #, fuzzy, c-format
 msgid "The operation outcome is unknown; list network mounts before retrying."
 msgstr ""
 "Das Ergebnis des Vorgangs ist unbekannt; Speicher vor einem erneuten Versuch "
 "aktualisieren."
 
-#: src/network.c:496
+#: src/network.c:501
 #, fuzzy, c-format
 msgid "Network operation"
 msgstr "Vorgang"
 
-#: src/network.c:498
+#: src/network.c:503
 #, c-format
 msgid "SFTP connected."
 msgstr ""
 
-#: src/network.c:500
+#: src/network.c:505
 #, fuzzy, c-format
 msgid "Mount path"
 msgstr "Einhängungen"
 
-#: src/network.c:503
+#: src/network.c:508
 #, fuzzy, c-format
 msgid "Network operation failed"
 msgstr "Der Speichervorgang ist fehlgeschlagen."
 
-#: src/network.c:565
+#: src/network.c:570
 #, c-format
 msgid "Invalid network mount ID."
 msgstr ""

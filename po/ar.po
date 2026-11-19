@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 21:16+0200\n"
+"POT-Creation-Date: 2026-11-19 22:24+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -46,260 +46,332 @@ msgstr "يجب أن تكون وسائط الأمر بترميز UTF-8 صالح."
 msgid "Unknown command path. Use describe to list command metadata."
 msgstr "مسار الأمر غير معروف. استخدم describe لعرض بيانات الأوامر."
 
-#: src/commands.c:11
+#: src/commands.c:13
 msgid "Command path to describe."
 msgstr "مسار الأمر الذي تريد عرض بياناته."
 
-#: src/commands.c:15 src/commands.c:19
+#: src/commands.c:17 src/commands.c:21
 msgid "Setting key."
 msgstr "مفتاح الإعداد."
 
-#: src/commands.c:21
+#: src/commands.c:23
 msgid "Value to store. An empty value clears supported selections."
 msgstr "القيمة المراد حفظها. تؤدي القيمة الفارغة إلى مسح الاختيارات المدعومة."
 
-#: src/commands.c:25 src/commands.c:28
+#: src/commands.c:27 src/commands.c:30 src/commands.c:36 src/commands.c:40
 msgid "Stable Wayland output name."
 msgstr "اسم ثابت لمخرج Wayland."
 
-#: src/commands.c:29
+#: src/commands.c:31
 msgid "Wallpaper image path."
 msgstr "مسار صورة الخلفية."
 
-#: src/commands.c:33
+#: src/commands.c:37
+msgid "Solid wallpaper color in #RRGGBB format."
+msgstr "لون خلفية ثابت بتنسيق ‎#RRGGBB."
+
+#: src/commands.c:41
+msgid "Enable or disable wallpaper brightness reactivity."
+msgstr "تفعيل أو تعطيل استجابة سطوع الخلفية."
+
+#: src/commands.c:44
+msgid "Optional brightness effect gain from 0 to 10."
+msgstr "مقدار اختياري لتأثير السطوع من 0 إلى 10."
+
+#: src/commands.c:50
+msgid "Visualizer preference field."
+msgstr "حقل تفضيلات المرئي."
+
+#: src/commands.c:53
+msgid "Field value; source accepts default, input, or output-monitor."
+msgstr "قيمة الحقل؛ يقبل source القيم default أو input أو output-monitor."
+
+#: src/commands.c:54
+msgid "Stable PipeWire node.name for an explicit source."
+msgstr "اسم PipeWire node.name ثابت لمصدر محدد."
+
+#: src/commands.c:57
 msgid "Read the current values of the supported settings."
 msgstr "قراءة القيم الحالية للإعدادات المدعومة."
 
-#: src/commands.c:37
+#: src/commands.c:61
 msgid "Opaque volume ID printed by storage list."
 msgstr "مُعرّف وحدة التخزين المعتم من مخرجات storage list."
 
-#: src/commands.c:40
+#: src/commands.c:64
 msgid "Opaque mount ID printed by storage list."
 msgstr "مُعرّف نقطة التحميل المعتم من مخرجات storage list."
 
-#: src/commands.c:43
+#: src/commands.c:67
 msgid "Mount the volume read-only."
 msgstr "تحميل وحدة التخزين للقراءة فقط."
 
-#: src/commands.c:46
+#: src/commands.c:70
 msgid "Confirm the unmount operation."
 msgstr "تأكيد عملية إلغاء التحميل."
 
-#: src/commands.c:49
+#: src/commands.c:73
 msgid "SFTP server host name or address."
 msgstr ""
 
-#: src/commands.c:52
+#: src/commands.c:76
 #, fuzzy
 msgid "Opaque network mount ID printed by network list."
 msgstr "مُعرّف نقطة التحميل المعتم من مخرجات storage list."
 
-#: src/commands.c:55
+#: src/commands.c:79
 msgid "Remote account name; defaults to the local account."
 msgstr ""
 
-#: src/commands.c:56
+#: src/commands.c:80
 msgid "SFTP server port (1-65535)."
 msgstr ""
 
-#: src/commands.c:57
+#: src/commands.c:81
 msgid "Absolute path to mount on the server."
 msgstr ""
 
-#: src/commands.c:60
+#: src/commands.c:84
 msgid "Confirm disconnecting the network mount."
 msgstr ""
 
-#: src/commands.c:76
+#: src/commands.c:100
 msgid "Filter wallpapers by location."
 msgstr "تصفية الخلفيات حسب الموقع."
 
-#: src/commands.c:83 src/commands.c:103
+#: src/commands.c:107 src/commands.c:127
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "مصدر لوحة الألوان: nord أو solarized أو wallpaper."
 
-#: src/commands.c:87 src/commands.c:107
+#: src/commands.c:111 src/commands.c:131
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr "المسار المطلق لصورة الخلفية؛ مطلوب عند اختيار wallpaper."
 
-#: src/commands.c:89 src/commands.c:109
+#: src/commands.c:113 src/commands.c:133
 msgid "Generated color variant."
 msgstr "نسق الألوان المُنشأ."
 
-#: src/commands.c:93 src/commands.c:113
+#: src/commands.c:117 src/commands.c:137
 msgid "Generated visual style profile."
 msgstr "ملف نمط العرض المُنشأ."
 
-#: src/commands.c:97 src/commands.c:117
+#: src/commands.c:121 src/commands.c:141
 msgid "Wallpaper color extraction strategy."
 msgstr "طريقة استخراج الألوان من الخلفية."
 
-#: src/commands.c:121
+#: src/commands.c:145
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "اسم ثابت للشاشة؛ يستخدم الشاشة الافتراضية المحفوظة عند اختيار wallpaper إذا "
 "لم يُحدد."
 
-#: src/commands.c:126
+#: src/commands.c:150
 msgid "List available commands."
 msgstr "عرض الأوامر المتاحة."
 
-#: src/commands.c:127
+#: src/commands.c:151
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "عرض الأوامر وملخصاتها دون الاتصال بـ settingsd."
 
-#: src/commands.c:130
+#: src/commands.c:154
 msgid "Show command metadata."
 msgstr "عرض بيانات الأوامر."
 
-#: src/commands.c:131
+#: src/commands.c:155
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr "عرض مسارات الأوامر وأنواع الوسائط والاختيارات والخيارات والأوصاف."
 
-#: src/commands.c:134
+#: src/commands.c:158
 msgid "Show command help."
 msgstr "عرض مساعدة الأوامر."
 
-#: src/commands.c:135
+#: src/commands.c:159
 msgid "Show general help or help for a command or command group."
 msgstr "عرض المساعدة العامة أو مساعدة أمر أو مجموعة أوامر."
 
-#: src/commands.c:138
+#: src/commands.c:162
 msgid "Show the client version."
 msgstr "عرض إصدار العميل."
 
-#: src/commands.c:138
+#: src/commands.c:162
 msgid "Print the plainroot-ctl version."
 msgstr "إظهار إصدار plainroot-ctl."
 
-#: src/commands.c:141
+#: src/commands.c:165
 msgid "List supported settings."
 msgstr "عرض الإعدادات المدعومة."
 
-#: src/commands.c:142
+#: src/commands.c:166
 msgid "List the supported setting keys, or read their current values."
 msgstr "عرض مفاتيح الإعدادات المدعومة أو قراءة قيمها الحالية."
 
-#: src/commands.c:147
+#: src/commands.c:171
 msgid "Read a setting."
 msgstr "قراءة إعداد."
 
-#: src/commands.c:147
+#: src/commands.c:171
 msgid "Read one supported setting value."
 msgstr "قراءة قيمة إعداد مدعوم واحد."
 
-#: src/commands.c:152
+#: src/commands.c:176
 msgid "Update a setting."
 msgstr "تحديث إعداد."
 
-#: src/commands.c:152
+#: src/commands.c:176
 msgid "Store one supported setting value."
 msgstr "حفظ قيمة إعداد مدعوم."
 
-#: src/commands.c:157
+#: src/commands.c:181
 msgid "Read an output wallpaper."
 msgstr "قراءة خلفية مخرج."
 
-#: src/commands.c:158
+#: src/commands.c:182
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "قراءة تعيين الخلفية المحفوظ لمخرج واحد."
 
-#: src/commands.c:163
+#: src/commands.c:187
 msgid "Set an output wallpaper."
 msgstr "تعيين خلفية لمخرج."
 
-#: src/commands.c:164
+#: src/commands.c:188
 msgid "Save an absolute wallpaper path for one output."
 msgstr "حفظ مسار مطلق للخلفية على مخرج واحد."
 
-#: src/commands.c:169
+#: src/commands.c:193
 msgid "Clear an output wallpaper."
 msgstr "مسح خلفية مخرج."
 
-#: src/commands.c:170
+#: src/commands.c:194
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "إزالة تعيين الخلفية المحفوظ لمخرج واحد."
 
-#: src/commands.c:175
+#: src/commands.c:199
+msgid "Read a complete output wallpaper state."
+msgstr "قراءة الحالة الكاملة لخلفية المخرج."
+
+#: src/commands.c:200
+msgid "Read image or solid-color assignment and brightness reactivity."
+msgstr "قراءة تعيين الصورة أو اللون الثابت واستجابة السطوع."
+
+#: src/commands.c:204
+msgid "Set an output to a solid wallpaper color."
+msgstr "ضبط لون خلفية ثابت للمخرج."
+
+#: src/commands.c:205
+msgid "Save a solid color while preserving brightness-reactivity settings."
+msgstr "حفظ لون ثابت مع الإبقاء على إعدادات استجابة السطوع."
+
+#: src/commands.c:210
+msgid "Set wallpaper brightness reactivity."
+msgstr "ضبط استجابة سطوع الخلفية."
+
+#: src/commands.c:211
+msgid "Enable or disable the effect and optionally set its independent gain."
+msgstr "تفعيل التأثير أو تعطيله، مع ضبط مقدار مستقل اختياري."
+
+#: src/commands.c:216
+msgid "Read visualizer overlay settings."
+msgstr "قراءة إعدادات طبقة المرئي."
+
+#: src/commands.c:217
+msgid "Read the session-global audio-reactive overlay preferences."
+msgstr "قراءة تفضيلات الطبقة التفاعلية مع الصوت على مستوى الجلسة."
+
+#: src/commands.c:220
+msgid "Update one visualizer overlay setting."
+msgstr "تحديث إعداد واحد لطبقة المرئي."
+
+#: src/commands.c:221
+msgid "Update one preference without replacing unrelated settings."
+msgstr "تحديث تفضيل واحد دون استبدال الإعدادات الأخرى."
+
+#: src/commands.c:226
+msgid "List available audio sources."
+msgstr "عرض مصادر الصوت المتاحة."
+
+#: src/commands.c:227
+msgid "Discover PipeWire inputs and output monitors with stable node names."
+msgstr "اكتشاف مداخل PipeWire ومراقبات المخارج باستخدام أسماء عقد ثابتة."
+
+#: src/commands.c:230
 msgid "List storage volumes and mounts."
 msgstr "عرض وحدات التخزين ونقاط التحميل."
 
-#: src/commands.c:176
+#: src/commands.c:231
 msgid "Show the current storage snapshot, including copyable opaque IDs."
 msgstr "عرض لقطة التخزين الحالية، بما في ذلك المعرّفات المعتمة القابلة للنسخ."
 
-#: src/commands.c:179
+#: src/commands.c:234
 msgid "Mount a local storage volume."
 msgstr "تحميل وحدة تخزين محلية."
 
-#: src/commands.c:180
+#: src/commands.c:235
 msgid ""
 "Request an authorized mount through the storage service and wait for its "
 "result."
 msgstr "طلب تحميل مصرح به عبر خدمة التخزين وانتظار النتيجة."
 
-#: src/commands.c:185
+#: src/commands.c:240
 msgid "Unmount a storage mount."
 msgstr "إلغاء تحميل وحدة تخزين."
 
-#: src/commands.c:186
+#: src/commands.c:241
 msgid "Request a normal authorized unmount; confirmation is required."
 msgstr "طلب إلغاء تحميل عادي ومصرح به؛ يلزم التأكيد."
 
-#: src/commands.c:191
+#: src/commands.c:246
 #, fuzzy
 msgid "List managed network mounts."
 msgstr "عرض وحدات التخزين ونقاط التحميل."
 
-#: src/commands.c:192
+#: src/commands.c:247
 msgid "Show SFTP mounts managed by the current user's Networkd service."
 msgstr ""
 
-#: src/commands.c:195
+#: src/commands.c:250
 msgid "Connect an SFTP location."
 msgstr ""
 
-#: src/commands.c:196
+#: src/commands.c:251
 msgid "Create a managed SSHFS mount using the current user's Networkd service."
 msgstr ""
 
-#: src/commands.c:201
+#: src/commands.c:256
 msgid "Disconnect a managed network mount."
 msgstr ""
 
-#: src/commands.c:202
+#: src/commands.c:257
 msgid ""
 "Normally unmount a network location managed by Networkd; confirmation is "
 "required."
 msgstr ""
 
-#: src/commands.c:208
+#: src/commands.c:263
 msgid "Preview a generated appearance."
 msgstr "معاينة مظهر مُنشأ."
 
-#: src/commands.c:209
+#: src/commands.c:264
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr "إنشاء لقطة للسمة دون تطبيقها أو الاتصال بـ settingsd."
 
-#: src/commands.c:215
+#: src/commands.c:270
 msgid "Apply a generated appearance."
 msgstr "تطبيق مظهر مُنشأ."
 
-#: src/commands.c:216
+#: src/commands.c:271
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr "إنشاء ملفات السمة وتحديث settingsd دون فتح نافذة."
 
-#: src/commands.c:222
+#: src/commands.c:277
 msgid "List available wallpapers."
 msgstr "عرض الخلفيات المتاحة."
 
-#: src/commands.c:223
+#: src/commands.c:278
 msgid "List wallpapers discovered in home or system locations."
 msgstr "عرض الخلفيات الموجودة في مواقع المستخدم والنظام."
 
-#: src/commands.c:524
+#: src/commands.c:615
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "أوامر المظهر غير متاحة في هذا الإصدار."
@@ -399,42 +471,157 @@ msgstr "تم تحديث خلفية %s: %s\n"
 msgid "Wallpaper for %s: %s\n"
 msgstr "خلفية %s: %s\n"
 
-#: src/output.c:367
+#: src/output.c:374
+#, c-format
+msgid "Wallpaper state for %s:\n"
+msgstr "حالة الخلفية للمخرج %s:\n"
+
+#: src/output.c:375
+#, c-format
+msgid "  Assignment: %s\n"
+msgstr "  التعيين: %s\n"
+
+#: src/output.c:377
+#, c-format
+msgid "  Image: %s\n"
+msgstr "  الصورة: %s\n"
+
+#: src/output.c:379
+#, c-format
+msgid "  Color: %s\n"
+msgstr "  اللون: %s\n"
+
+#: src/output.c:380
+#, c-format
+msgid "  Brightness reactivity: %s\n"
+msgstr "  استجابة السطوع: %s\n"
+
+#: src/output.c:381
+#, c-format
+msgid "on"
+msgstr "تشغيل"
+
+#: src/output.c:381
+#, c-format
+msgid "off"
+msgstr "إيقاف"
+
+#: src/output.c:382
+#, c-format
+msgid "  Effect gain: %.2f\n"
+msgstr "  مقدار التأثير: %.2f\n"
+
+#: src/output.c:383 src/output.c:435
+#, c-format
+msgid "  Revision: %llu\n"
+msgstr "  المراجعة: %llu\n"
+
+#: src/output.c:385 src/output.c:437
+#, c-format
+msgid "Update accepted."
+msgstr "تم قبول التحديث."
+
+#: src/output.c:422
+#, c-format
+msgid "Visualizer settings:"
+msgstr "إعدادات المرئي:"
+
+#: src/output.c:423
+#, c-format
+msgid "  Enabled: %s\n"
+msgstr "  مفعّل: %s\n"
+
+#: src/output.c:424
+#, c-format
+msgid "yes"
+msgstr "نعم"
+
+#: src/output.c:424
+#, c-format
+msgid "no"
+msgstr "لا"
+
+#: src/output.c:425
+#, c-format
+msgid "  Output: %s\n"
+msgstr "  المخرج: %s\n"
+
+#: src/output.c:426
+#, c-format
+msgid "default output"
+msgstr "المخرج الافتراضي"
+
+#: src/output.c:427
+#, c-format
+msgid "  Source: %s\n"
+msgstr "  المصدر: %s\n"
+
+#: src/output.c:429
+#, c-format
+msgid "  Source node: %s\n"
+msgstr "  عقدة المصدر: %s\n"
+
+#: src/output.c:430
+#, c-format
+msgid "  View: %s\n"
+msgstr "  العرض: %s\n"
+
+#: src/output.c:431
+#, c-format
+msgid "  Gain: %.2f\n"
+msgstr "  الكسب: %.2f\n"
+
+#: src/output.c:432
+#, c-format
+msgid "  Accent color: %s\n"
+msgstr "  لون التمييز: %s\n"
+
+#: src/output.c:433
+#, c-format
+msgid "theme accent"
+msgstr "لون تمييز السمة"
+
+#: src/output.c:434
+#, c-format
+msgid "  Bar count: %u\n"
+msgstr "  عدد الأشرطة: %u\n"
+
+#: src/output.c:459
 #, c-format
 msgid "Invalid setting or command argument."
 msgstr "إعداد أو وسيط أمر غير صالح."
 
-#: src/output.c:370
+#: src/output.c:462
 #, c-format
 msgid "Value exceeds the supported size."
 msgstr "تتجاوز القيمة الحجم المدعوم."
 
-#: src/output.c:374
+#: src/output.c:466
 #, c-format
 msgid "Settings service is unavailable."
 msgstr "خدمة الإعدادات غير متاحة."
 
-#: src/output.c:377
+#: src/output.c:469
 #, c-format
 msgid "The request timed out."
 msgstr "انتهت مهلة الطلب."
 
-#: src/output.c:380
+#: src/output.c:472
 #, c-format
 msgid "Permission denied."
 msgstr "تم رفض الإذن."
 
-#: src/output.c:383
+#: src/output.c:475
 #, c-format
 msgid "Settings storage failed."
 msgstr "تعذر حفظ الإعدادات."
 
-#: src/output.c:386
+#: src/output.c:478
 #, c-format
 msgid "The settings changed during the operation; try again."
 msgstr "تغيّرت الإعدادات أثناء العملية. حاول مجددًا."
 
-#: src/output.c:388
+#: src/output.c:480
 #, c-format
 msgid "Settings operation failed."
 msgstr "فشلت عملية الإعدادات."
@@ -676,7 +863,7 @@ msgstr "فشلت عملية التخزين."
 msgid "The operation outcome is unknown; refresh storage before retrying."
 msgstr "نتيجة العملية غير معروفة؛ حدّث قائمة التخزين قبل إعادة المحاولة."
 
-#: src/storage.c:128 src/storage.c:505 src/network.c:354
+#: src/storage.c:128 src/storage.c:505 src/network.c:358
 #, c-format
 msgid "Operation ID"
 msgstr "مُعرّف العملية"
@@ -816,32 +1003,32 @@ msgstr "مراجعة التخزين"
 msgid "No managed network mounts."
 msgstr ""
 
-#: src/network.c:340
+#: src/network.c:344
 #, fuzzy, c-format
 msgid "The operation outcome is unknown; list network mounts before retrying."
 msgstr "نتيجة العملية غير معروفة؛ حدّث قائمة التخزين قبل إعادة المحاولة."
 
-#: src/network.c:496
+#: src/network.c:501
 #, fuzzy, c-format
 msgid "Network operation"
 msgstr "العملية"
 
-#: src/network.c:498
+#: src/network.c:503
 #, c-format
 msgid "SFTP connected."
 msgstr ""
 
-#: src/network.c:500
+#: src/network.c:505
 #, fuzzy, c-format
 msgid "Mount path"
 msgstr "نقاط التحميل"
 
-#: src/network.c:503
+#: src/network.c:508
 #, fuzzy, c-format
 msgid "Network operation failed"
 msgstr "فشلت عملية التخزين."
 
-#: src/network.c:565
+#: src/network.c:570
 #, c-format
 msgid "Invalid network mount ID."
 msgstr ""

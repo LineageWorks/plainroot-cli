@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plainroot-cli 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 21:16+0200\n"
+"POT-Creation-Date: 2026-11-19 22:24+0200\n"
 "PO-Revision-Date: 2026-10-31 07:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -55,199 +55,271 @@ msgstr ""
 "Неизвестный путь команды. Используйте describe, чтобы просмотреть метаданные "
 "команд."
 
-#: src/commands.c:11
+#: src/commands.c:13
 msgid "Command path to describe."
 msgstr "Путь команды, метаданные которой нужно показать."
 
-#: src/commands.c:15 src/commands.c:19
+#: src/commands.c:17 src/commands.c:21
 msgid "Setting key."
 msgstr "Ключ настройки."
 
-#: src/commands.c:21
+#: src/commands.c:23
 msgid "Value to store. An empty value clears supported selections."
 msgstr "Сохраняемое значение. Пустое значение сбрасывает поддерживаемый выбор."
 
-#: src/commands.c:25 src/commands.c:28
+#: src/commands.c:27 src/commands.c:30 src/commands.c:36 src/commands.c:40
 msgid "Stable Wayland output name."
 msgstr "Стабильное имя выхода Wayland."
 
-#: src/commands.c:29
+#: src/commands.c:31
 msgid "Wallpaper image path."
 msgstr "Путь к изображению обоев."
 
-#: src/commands.c:33
+#: src/commands.c:37
+msgid "Solid wallpaper color in #RRGGBB format."
+msgstr "Однотонный цвет обоев в формате #RRGGBB."
+
+#: src/commands.c:41
+msgid "Enable or disable wallpaper brightness reactivity."
+msgstr "Включить или отключить реакцию яркости обоев."
+
+#: src/commands.c:44
+msgid "Optional brightness effect gain from 0 to 10."
+msgstr "Необязательная сила эффекта яркости от 0 до 10."
+
+#: src/commands.c:50
+msgid "Visualizer preference field."
+msgstr "Поле настройки визуализатора."
+
+#: src/commands.c:53
+msgid "Field value; source accepts default, input, or output-monitor."
+msgstr "Значение поля; source принимает default, input или output-monitor."
+
+#: src/commands.c:54
+msgid "Stable PipeWire node.name for an explicit source."
+msgstr "Стабильное имя PipeWire node.name для выбранного источника."
+
+#: src/commands.c:57
 msgid "Read the current values of the supported settings."
 msgstr "Показать текущие значения поддерживаемых настроек."
 
-#: src/commands.c:37
+#: src/commands.c:61
 msgid "Opaque volume ID printed by storage list."
 msgstr "Непрозрачный идентификатор тома из вывода storage list."
 
-#: src/commands.c:40
+#: src/commands.c:64
 msgid "Opaque mount ID printed by storage list."
 msgstr "Непрозрачный идентификатор точки монтирования из вывода storage list."
 
-#: src/commands.c:43
+#: src/commands.c:67
 msgid "Mount the volume read-only."
 msgstr "Подключить том только для чтения."
 
-#: src/commands.c:46
+#: src/commands.c:70
 msgid "Confirm the unmount operation."
 msgstr "Подтвердить отключение."
 
-#: src/commands.c:49
+#: src/commands.c:73
 msgid "SFTP server host name or address."
 msgstr ""
 
-#: src/commands.c:52
+#: src/commands.c:76
 #, fuzzy
 msgid "Opaque network mount ID printed by network list."
 msgstr "Непрозрачный идентификатор точки монтирования из вывода storage list."
 
-#: src/commands.c:55
+#: src/commands.c:79
 msgid "Remote account name; defaults to the local account."
 msgstr ""
 
-#: src/commands.c:56
+#: src/commands.c:80
 msgid "SFTP server port (1-65535)."
 msgstr ""
 
-#: src/commands.c:57
+#: src/commands.c:81
 msgid "Absolute path to mount on the server."
 msgstr ""
 
-#: src/commands.c:60
+#: src/commands.c:84
 msgid "Confirm disconnecting the network mount."
 msgstr ""
 
-#: src/commands.c:76
+#: src/commands.c:100
 msgid "Filter wallpapers by location."
 msgstr "Фильтровать обои по расположению."
 
-#: src/commands.c:83 src/commands.c:103
+#: src/commands.c:107 src/commands.c:127
 msgid "Palette source: nord, solarized, or wallpaper."
 msgstr "Источник палитры: nord, solarized или wallpaper."
 
-#: src/commands.c:87 src/commands.c:107
+#: src/commands.c:111 src/commands.c:131
 msgid "Absolute wallpaper image path; required for wallpaper source."
 msgstr ""
 "Абсолютный путь к изображению обоев; обязателен для источника wallpaper."
 
-#: src/commands.c:89 src/commands.c:109
+#: src/commands.c:113 src/commands.c:133
 msgid "Generated color variant."
 msgstr "Вариант цветовой схемы."
 
-#: src/commands.c:93 src/commands.c:113
+#: src/commands.c:117 src/commands.c:137
 msgid "Generated visual style profile."
 msgstr "Профиль визуального стиля."
 
-#: src/commands.c:97 src/commands.c:117
+#: src/commands.c:121 src/commands.c:141
 msgid "Wallpaper color extraction strategy."
 msgstr "Способ извлечения цветов из обоев."
 
-#: src/commands.c:121
+#: src/commands.c:145
 msgid ""
 "Stable output name; uses the saved default for wallpaper source when omitted."
 msgstr ""
 "Стабильное имя выхода; для wallpaper при отсутствии используется сохранённый "
 "выход по умолчанию."
 
-#: src/commands.c:126
+#: src/commands.c:150
 msgid "List available commands."
 msgstr "Показать список доступных команд."
 
-#: src/commands.c:127
+#: src/commands.c:151
 msgid "List commands and their summaries without connecting to settingsd."
 msgstr "Показать команды и их описания без подключения к settingsd."
 
-#: src/commands.c:130
+#: src/commands.c:154
 msgid "Show command metadata."
 msgstr "Показать метаданные команд."
 
-#: src/commands.c:131
+#: src/commands.c:155
 msgid "Show command paths, argument types, choices, options, and descriptions."
 msgstr ""
 "Показать пути команд, типы аргументов, варианты выбора, параметры и описания."
 
-#: src/commands.c:134
+#: src/commands.c:158
 msgid "Show command help."
 msgstr "Показать справку по командам."
 
-#: src/commands.c:135
+#: src/commands.c:159
 msgid "Show general help or help for a command or command group."
 msgstr "Показать общую справку или справку по команде либо группе команд."
 
-#: src/commands.c:138
+#: src/commands.c:162
 msgid "Show the client version."
 msgstr "Показать версию клиента."
 
-#: src/commands.c:138
+#: src/commands.c:162
 msgid "Print the plainroot-ctl version."
 msgstr "Вывести версию plainroot-ctl."
 
-#: src/commands.c:141
+#: src/commands.c:165
 msgid "List supported settings."
 msgstr "Показать список поддерживаемых настроек."
 
-#: src/commands.c:142
+#: src/commands.c:166
 msgid "List the supported setting keys, or read their current values."
 msgstr ""
 "Показать ключи поддерживаемых настроек или прочитать их текущие значения."
 
-#: src/commands.c:147
+#: src/commands.c:171
 msgid "Read a setting."
 msgstr "Прочитать настройку."
 
-#: src/commands.c:147
+#: src/commands.c:171
 msgid "Read one supported setting value."
 msgstr "Прочитать значение одной поддерживаемой настройки."
 
-#: src/commands.c:152
+#: src/commands.c:176
 msgid "Update a setting."
 msgstr "Изменить настройку."
 
-#: src/commands.c:152
+#: src/commands.c:176
 msgid "Store one supported setting value."
 msgstr "Сохранить значение поддерживаемой настройки."
 
-#: src/commands.c:157
+#: src/commands.c:181
 msgid "Read an output wallpaper."
 msgstr "Прочитать обои для выхода."
 
-#: src/commands.c:158
+#: src/commands.c:182
 msgid "Read the saved wallpaper assignment for one output."
 msgstr "Прочитать сохраненное назначение обоев для одного выхода."
 
-#: src/commands.c:163
+#: src/commands.c:187
 msgid "Set an output wallpaper."
 msgstr "Установить обои для выхода."
 
-#: src/commands.c:164
+#: src/commands.c:188
 msgid "Save an absolute wallpaper path for one output."
 msgstr "Сохранить абсолютный путь к обоям для одного выхода."
 
-#: src/commands.c:169
+#: src/commands.c:193
 msgid "Clear an output wallpaper."
 msgstr "Очистить обои для выхода."
 
-#: src/commands.c:170
+#: src/commands.c:194
 msgid "Remove the saved wallpaper assignment for one output."
 msgstr "Удалить сохраненное назначение обоев для одного выхода."
 
-#: src/commands.c:175
+#: src/commands.c:199
+msgid "Read a complete output wallpaper state."
+msgstr "Прочитать полное состояние обоев для выхода."
+
+#: src/commands.c:200
+msgid "Read image or solid-color assignment and brightness reactivity."
+msgstr "Показать назначение изображения или цвета и реакцию яркости."
+
+#: src/commands.c:204
+msgid "Set an output to a solid wallpaper color."
+msgstr "Установить однотонный цвет обоев для выхода."
+
+#: src/commands.c:205
+msgid "Save a solid color while preserving brightness-reactivity settings."
+msgstr "Сохранить однотонные обои, не меняя параметры реакции яркости."
+
+#: src/commands.c:210
+msgid "Set wallpaper brightness reactivity."
+msgstr "Настроить реакцию яркости обоев."
+
+#: src/commands.c:211
+msgid "Enable or disable the effect and optionally set its independent gain."
+msgstr "Включить или отключить эффект и при необходимости задать его отдельную силу."
+
+#: src/commands.c:216
+msgid "Read visualizer overlay settings."
+msgstr "Прочитать настройки наложения визуализатора."
+
+#: src/commands.c:217
+msgid "Read the session-global audio-reactive overlay preferences."
+msgstr "Показать общие для сеанса настройки аудиореактивного слоя."
+
+#: src/commands.c:220
+msgid "Update one visualizer overlay setting."
+msgstr "Изменить одну настройку наложения визуализатора."
+
+#: src/commands.c:221
+msgid "Update one preference without replacing unrelated settings."
+msgstr "Изменить один параметр, не заменяя остальные настройки."
+
+#: src/commands.c:226
+msgid "List available audio sources."
+msgstr "Показать доступные аудиоисточники."
+
+#: src/commands.c:227
+msgid "Discover PipeWire inputs and output monitors with stable node names."
+msgstr "Найти входы PipeWire и мониторы выходов по стабильным именам узлов."
+
+#: src/commands.c:230
 msgid "List storage volumes and mounts."
 msgstr "Показать тома и точки монтирования."
 
-#: src/commands.c:176
+#: src/commands.c:231
 msgid "Show the current storage snapshot, including copyable opaque IDs."
 msgstr ""
 "Показать текущий снимок хранилища и копируемые непрозрачные идентификаторы."
 
-#: src/commands.c:179
+#: src/commands.c:234
 msgid "Mount a local storage volume."
 msgstr "Подключить локальный том."
 
-#: src/commands.c:180
+#: src/commands.c:235
 msgid ""
 "Request an authorized mount through the storage service and wait for its "
 "result."
@@ -255,66 +327,66 @@ msgstr ""
 "Запросить разрешённое подключение через службу хранилища и дождаться "
 "результата."
 
-#: src/commands.c:185
+#: src/commands.c:240
 msgid "Unmount a storage mount."
 msgstr "Отключить точку монтирования."
 
-#: src/commands.c:186
+#: src/commands.c:241
 msgid "Request a normal authorized unmount; confirmation is required."
 msgstr "Запросить обычное разрешённое отключение; требуется подтверждение."
 
-#: src/commands.c:191
+#: src/commands.c:246
 #, fuzzy
 msgid "List managed network mounts."
 msgstr "Показать тома и точки монтирования."
 
-#: src/commands.c:192
+#: src/commands.c:247
 msgid "Show SFTP mounts managed by the current user's Networkd service."
 msgstr ""
 
-#: src/commands.c:195
+#: src/commands.c:250
 msgid "Connect an SFTP location."
 msgstr ""
 
-#: src/commands.c:196
+#: src/commands.c:251
 msgid "Create a managed SSHFS mount using the current user's Networkd service."
 msgstr ""
 
-#: src/commands.c:201
+#: src/commands.c:256
 msgid "Disconnect a managed network mount."
 msgstr ""
 
-#: src/commands.c:202
+#: src/commands.c:257
 msgid ""
 "Normally unmount a network location managed by Networkd; confirmation is "
 "required."
 msgstr ""
 
-#: src/commands.c:208
+#: src/commands.c:263
 msgid "Preview a generated appearance."
 msgstr "Предварительно просмотреть оформление."
 
-#: src/commands.c:209
+#: src/commands.c:264
 msgid "Generate a theme snapshot without applying it or contacting settingsd."
 msgstr "Создать снимок темы без применения и подключения к settingsd."
 
-#: src/commands.c:215
+#: src/commands.c:270
 msgid "Apply a generated appearance."
 msgstr "Применить оформление."
 
-#: src/commands.c:216
+#: src/commands.c:271
 msgid "Generate theme files and update settingsd without opening a window."
 msgstr "Создать файлы темы и обновить settingsd, не открывая окно."
 
-#: src/commands.c:222
+#: src/commands.c:277
 msgid "List available wallpapers."
 msgstr "Показать доступные обои."
 
-#: src/commands.c:223
+#: src/commands.c:278
 msgid "List wallpapers discovered in home or system locations."
 msgstr "Показать обои из пользовательских и системных каталогов."
 
-#: src/commands.c:524
+#: src/commands.c:615
 #, c-format
 msgid "Appearance commands are not available in this build."
 msgstr "Команды оформления недоступны в этой сборке."
@@ -414,42 +486,157 @@ msgstr "Обои для %s обновлены: %s\n"
 msgid "Wallpaper for %s: %s\n"
 msgstr "Обои для %s: %s\n"
 
-#: src/output.c:367
+#: src/output.c:374
+#, c-format
+msgid "Wallpaper state for %s:\n"
+msgstr "Состояние обоев для %s:\n"
+
+#: src/output.c:375
+#, c-format
+msgid "  Assignment: %s\n"
+msgstr "  Назначение: %s\n"
+
+#: src/output.c:377
+#, c-format
+msgid "  Image: %s\n"
+msgstr "  Изображение: %s\n"
+
+#: src/output.c:379
+#, c-format
+msgid "  Color: %s\n"
+msgstr "  Цвет: %s\n"
+
+#: src/output.c:380
+#, c-format
+msgid "  Brightness reactivity: %s\n"
+msgstr "  Реакция яркости: %s\n"
+
+#: src/output.c:381
+#, c-format
+msgid "on"
+msgstr "вкл."
+
+#: src/output.c:381
+#, c-format
+msgid "off"
+msgstr "выкл."
+
+#: src/output.c:382
+#, c-format
+msgid "  Effect gain: %.2f\n"
+msgstr "  Сила эффекта: %.2f\n"
+
+#: src/output.c:383 src/output.c:435
+#, c-format
+msgid "  Revision: %llu\n"
+msgstr "  Ревизия: %llu\n"
+
+#: src/output.c:385 src/output.c:437
+#, c-format
+msgid "Update accepted."
+msgstr "Изменение принято."
+
+#: src/output.c:422
+#, c-format
+msgid "Visualizer settings:"
+msgstr "Настройки визуализатора:"
+
+#: src/output.c:423
+#, c-format
+msgid "  Enabled: %s\n"
+msgstr "  Включено: %s\n"
+
+#: src/output.c:424
+#, c-format
+msgid "yes"
+msgstr "да"
+
+#: src/output.c:424
+#, c-format
+msgid "no"
+msgstr "нет"
+
+#: src/output.c:425
+#, c-format
+msgid "  Output: %s\n"
+msgstr "  Выход: %s\n"
+
+#: src/output.c:426
+#, c-format
+msgid "default output"
+msgstr "выход по умолчанию"
+
+#: src/output.c:427
+#, c-format
+msgid "  Source: %s\n"
+msgstr "  Источник: %s\n"
+
+#: src/output.c:429
+#, c-format
+msgid "  Source node: %s\n"
+msgstr "  Узел источника: %s\n"
+
+#: src/output.c:430
+#, c-format
+msgid "  View: %s\n"
+msgstr "  Вид: %s\n"
+
+#: src/output.c:431
+#, c-format
+msgid "  Gain: %.2f\n"
+msgstr "  Усиление: %.2f\n"
+
+#: src/output.c:432
+#, c-format
+msgid "  Accent color: %s\n"
+msgstr "  Цвет акцента: %s\n"
+
+#: src/output.c:433
+#, c-format
+msgid "theme accent"
+msgstr "цвет акцента темы"
+
+#: src/output.c:434
+#, c-format
+msgid "  Bar count: %u\n"
+msgstr "  Число полос: %u\n"
+
+#: src/output.c:459
 #, c-format
 msgid "Invalid setting or command argument."
 msgstr "Недопустимая настройка или аргумент команды."
 
-#: src/output.c:370
+#: src/output.c:462
 #, c-format
 msgid "Value exceeds the supported size."
 msgstr "Размер значения превышает допустимый."
 
-#: src/output.c:374
+#: src/output.c:466
 #, c-format
 msgid "Settings service is unavailable."
 msgstr "Сервис настроек недоступен."
 
-#: src/output.c:377
+#: src/output.c:469
 #, c-format
 msgid "The request timed out."
 msgstr "Время ожидания запроса истекло."
 
-#: src/output.c:380
+#: src/output.c:472
 #, c-format
 msgid "Permission denied."
 msgstr "Недостаточно прав."
 
-#: src/output.c:383
+#: src/output.c:475
 #, c-format
 msgid "Settings storage failed."
 msgstr "Не удалось сохранить настройки."
 
-#: src/output.c:386
+#: src/output.c:478
 #, c-format
 msgid "The settings changed during the operation; try again."
 msgstr "Настройки изменились во время операции. Повторите попытку."
 
-#: src/output.c:388
+#: src/output.c:480
 #, c-format
 msgid "Settings operation failed."
 msgstr "Не удалось выполнить операцию с настройками."
@@ -695,7 +882,7 @@ msgid "The operation outcome is unknown; refresh storage before retrying."
 msgstr ""
 "Результат операции неизвестен; обновите список хранилища перед повтором."
 
-#: src/storage.c:128 src/storage.c:505 src/network.c:354
+#: src/storage.c:128 src/storage.c:505 src/network.c:358
 #, c-format
 msgid "Operation ID"
 msgstr "Идентификатор операции"
@@ -837,33 +1024,33 @@ msgstr "Версия снимка хранилища"
 msgid "No managed network mounts."
 msgstr ""
 
-#: src/network.c:340
+#: src/network.c:344
 #, fuzzy, c-format
 msgid "The operation outcome is unknown; list network mounts before retrying."
 msgstr ""
 "Результат операции неизвестен; обновите список хранилища перед повтором."
 
-#: src/network.c:496
+#: src/network.c:501
 #, fuzzy, c-format
 msgid "Network operation"
 msgstr "Операция"
 
-#: src/network.c:498
+#: src/network.c:503
 #, c-format
 msgid "SFTP connected."
 msgstr ""
 
-#: src/network.c:500
+#: src/network.c:505
 #, fuzzy, c-format
 msgid "Mount path"
 msgstr "Точки монтирования"
 
-#: src/network.c:503
+#: src/network.c:508
 #, fuzzy, c-format
 msgid "Network operation failed"
 msgstr "Не удалось выполнить операцию с хранилищем."
 
-#: src/network.c:565
+#: src/network.c:570
 #, c-format
 msgid "Invalid network mount ID."
 msgstr ""
