@@ -235,6 +235,15 @@ static const cli_command commands[] = {
      CLI_N("Control desktop widget edit mode."),
      CLI_N("Edit the position and size of widgets in the running desktop session."),
      widget_edit_arguments, 1, NULL, 0, CLI_COMMAND_WIDGETS_EDIT},
+    {"widgets on", "plainroot-ctl [--json] widgets on",
+     CLI_N("Show desktop widgets."), CLI_N("Show all configured widgets using the saved layout."),
+     NULL, 0, NULL, 0, CLI_COMMAND_WIDGETS_ON},
+    {"widgets off", "plainroot-ctl [--json] widgets off",
+     CLI_N("Hide desktop widgets."), CLI_N("Hide all widgets and leave edit mode, keeping the saved layout."),
+     NULL, 0, NULL, 0, CLI_COMMAND_WIDGETS_OFF},
+    {"widgets status", "plainroot-ctl [--json] widgets status",
+     CLI_N("Show whether desktop widgets are enabled."), CLI_N("Read visibility from the running widget host."),
+     NULL, 0, NULL, 0, CLI_COMMAND_WIDGETS_STATUS},
     {"storage list", "plainroot-ctl [--json] storage list",
      CLI_N("List storage volumes and mounts."),
      CLI_N("Show the current storage snapshot, including copyable opaque IDs."),
@@ -604,7 +613,13 @@ int cli_execute_command(plainroot_settings_client *client,
     case CLI_COMMAND_VISUALIZER_SOURCES:
       return cli_run_visualizer_sources(format);
     case CLI_COMMAND_WIDGETS_EDIT:
-      return cli_run_widgets_edit(argv[0], format);
+      return cli_run_widget_switch(argv[0], true, format);
+    case CLI_COMMAND_WIDGETS_ON:
+      return cli_run_widget_switch("on", false, format);
+    case CLI_COMMAND_WIDGETS_OFF:
+      return cli_run_widget_switch("off", false, format);
+    case CLI_COMMAND_WIDGETS_STATUS:
+      return cli_run_widget_switch("status", false, format);
     case CLI_COMMAND_STORAGE_LIST:
     case CLI_COMMAND_STORAGE_MOUNT:
     case CLI_COMMAND_STORAGE_UNMOUNT:

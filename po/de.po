@@ -1100,3 +1100,30 @@ msgstr "Der Bearbeitungsmodus für Desktop-Widgets ist eingeschaltet."
 
 msgid "Desktop widget edit mode is off."
 msgstr "Der Bearbeitungsmodus für Desktop-Widgets ist ausgeschaltet."
+
+msgid "Show desktop widgets."
+msgstr "Desktop-Widgets anzeigen."
+
+msgid "Hide desktop widgets."
+msgstr "Desktop-Widgets ausblenden."
+
+msgid "Hide all widgets and leave edit mode, keeping the saved layout."
+msgstr "Alle Widgets ausblenden und den Bearbeitungsmodus beenden. Das gespeicherte Layout bleibt erhalten."
+
+msgid "Show whether desktop widgets are enabled."
+msgstr "Anzeigen, ob Desktop-Widgets aktiviert sind."
+
+msgid "Could not change or read desktop widget visibility."
+msgstr "Die Sichtbarkeit der Desktop-Widgets konnte nicht geändert oder abgefragt werden."
+
+msgid "Desktop widgets are on."
+msgstr "Desktop-Widgets sind eingeschaltet."
+
+msgid "Desktop widgets are off."
+msgstr "Desktop-Widgets sind ausgeschaltet."
+
+msgid "Show all configured widgets using the saved layout."
+msgstr "Alle konfigurierten Widgets im gespeicherten Layout anzeigen."
+
+msgid "Read visibility from the running widget host."
+msgstr "Sichtbarkeit beim laufenden Widget-Dienst abfragen."

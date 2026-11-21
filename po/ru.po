@@ -1087,3 +1087,30 @@ msgstr "Режим редактирования виджетов рабочег�
 
 msgid "Desktop widget edit mode is off."
 msgstr "Режим редактирования виджетов рабочего стола выключен."
+
+msgid "Show desktop widgets."
+msgstr "Показать виджеты рабочего стола."
+
+msgid "Hide desktop widgets."
+msgstr "Скрыть виджеты рабочего стола."
+
+msgid "Hide all widgets and leave edit mode, keeping the saved layout."
+msgstr "Скрыть все виджеты и выйти из режима редактирования, сохранив текущую раскладку."
+
+msgid "Show whether desktop widgets are enabled."
+msgstr "Показать, включены ли виджеты рабочего стола."
+
+msgid "Could not change or read desktop widget visibility."
+msgstr "Не удалось изменить или проверить видимость виджетов рабочего стола."
+
+msgid "Desktop widgets are on."
+msgstr "Виджеты рабочего стола включены."
+
+msgid "Desktop widgets are off."
+msgstr "Виджеты рабочего стола выключены."
+
+msgid "Show all configured widgets using the saved layout."
+msgstr "Показать все настроенные виджеты в сохранённой раскладке."
+
+msgid "Read visibility from the running widget host."
+msgstr "Запросить состояние видимости у запущенной службы виджетов."

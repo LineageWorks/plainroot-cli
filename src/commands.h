@@ -21,6 +21,9 @@ typedef enum {
   CLI_COMMAND_VISUALIZER_SET,
   CLI_COMMAND_VISUALIZER_SOURCES,
   CLI_COMMAND_WIDGETS_EDIT,
+  CLI_COMMAND_WIDGETS_ON,
+  CLI_COMMAND_WIDGETS_OFF,
+  CLI_COMMAND_WIDGETS_STATUS,
   CLI_COMMAND_STORAGE_LIST,
   CLI_COMMAND_STORAGE_MOUNT,
   CLI_COMMAND_STORAGE_UNMOUNT,
@@ -81,7 +84,7 @@ int cli_run_storage(cli_command_action action, int argc, char *const argv[],
                     cli_output_format format);
 int cli_run_network(cli_command_action action, int argc, char *const argv[],
                     cli_output_format format);
-int cli_run_widgets_edit(const char *state, cli_output_format format);
+int cli_run_widget_switch(const char *state, bool editing, cli_output_format format);
 #if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
 int cli_run_appearance(plainroot_settings_client *client,
                        cli_command_action action, int argc,

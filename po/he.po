@@ -1066,3 +1066,30 @@ msgstr "מצב העריכה של הווידג׳טים בשולחן העבודה 
 
 msgid "Desktop widget edit mode is off."
 msgstr "מצב העריכה של הווידג׳טים בשולחן העבודה כבוי."
+
+msgid "Show desktop widgets."
+msgstr "הצגת וידג׳טים בשולחן העבודה."
+
+msgid "Hide desktop widgets."
+msgstr "הסתרת וידג׳טים בשולחן העבודה."
+
+msgid "Hide all widgets and leave edit mode, keeping the saved layout."
+msgstr "הסתרת כל הווידג׳טים ויציאה ממצב העריכה תוך שמירה על הפריסה השמורה."
+
+msgid "Show whether desktop widgets are enabled."
+msgstr "הצגה אם הווידג׳טים בשולחן העבודה מופעלים."
+
+msgid "Could not change or read desktop widget visibility."
+msgstr "לא ניתן לשנות או לבדוק אם הווידג׳טים בשולחן העבודה מוצגים."
+
+msgid "Desktop widgets are on."
+msgstr "הווידג׳טים בשולחן העבודה מופעלים."
+
+msgid "Desktop widgets are off."
+msgstr "הווידג׳טים בשולחן העבודה כבויים."
+
+msgid "Show all configured widgets using the saved layout."
+msgstr "הצגת כל הווידג׳טים שהוגדרו לפי הפריסה השמורה."
+
+msgid "Read visibility from the running widget host."
+msgstr "בדיקת מצב התצוגה מול שירות הווידג׳טים הפעיל."

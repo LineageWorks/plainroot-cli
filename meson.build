@@ -13,7 +13,7 @@ project(
 
 settings_client_dep = dependency('plainroot-settings-client', version: '>= 0.1.0')
 audio_dep = dependency('plainroot-audio', version: '>= 0.1.0')
-plugins_client_dep = dependency('plainroot-plugins-client', version: '>= 0.1.0')
+plugins_client_dep = dependency('plainroot-plugins-client', version: '>= 0.1.1')
 storage_client_dep = dependency('plainroot-storage-client', version: '>= 0.1.0')
 storage_network_client_dep = dependency('plainroot-storage-network-client',
                                         version: '>= 0.1.0')

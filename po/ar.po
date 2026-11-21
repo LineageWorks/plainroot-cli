@@ -1065,3 +1065,30 @@ msgstr "وضع تحرير أدوات سطح المكتب مفعّل."
 
 msgid "Desktop widget edit mode is off."
 msgstr "وضع تحرير أدوات سطح المكتب معطّل."
+
+msgid "Show desktop widgets."
+msgstr "أظهر أدوات سطح المكتب."
+
+msgid "Hide desktop widgets."
+msgstr "أخفِ أدوات سطح المكتب."
+
+msgid "Hide all widgets and leave edit mode, keeping the saved layout."
+msgstr "أخفِ جميع أدوات سطح المكتب واخرج من وضع التحرير مع الاحتفاظ بالتخطيط المحفوظ."
+
+msgid "Show whether desktop widgets are enabled."
+msgstr "تحقّق مما إذا كانت أدوات سطح المكتب مفعّلة."
+
+msgid "Could not change or read desktop widget visibility."
+msgstr "تعذّر تغيير حالة ظهور أدوات سطح المكتب أو الاستعلام عنها."
+
+msgid "Desktop widgets are on."
+msgstr "أدوات سطح المكتب مفعّلة."
+
+msgid "Desktop widgets are off."
+msgstr "أدوات سطح المكتب معطّلة."
+
+msgid "Show all configured widgets using the saved layout."
+msgstr "أظهر كل الأدوات المضبوطة وفق التخطيط المحفوظ."
+
+msgid "Read visibility from the running widget host."
+msgstr "استعلم عن حالة ظهور الأدوات من الخدمة قيد التشغيل."

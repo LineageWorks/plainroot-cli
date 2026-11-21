@@ -1050,3 +1050,30 @@ msgstr ""
 
 msgid "Desktop widget edit mode is off."
 msgstr ""
+
+msgid "Show desktop widgets."
+msgstr ""
+
+msgid "Hide desktop widgets."
+msgstr ""
+
+msgid "Hide all widgets and leave edit mode, keeping the saved layout."
+msgstr ""
+
+msgid "Show whether desktop widgets are enabled."
+msgstr ""
+
+msgid "Could not change or read desktop widget visibility."
+msgstr ""
+
+msgid "Desktop widgets are on."
+msgstr ""
+
+msgid "Desktop widgets are off."
+msgstr ""
+
+msgid "Show all configured widgets using the saved layout."
+msgstr ""
+
+msgid "Read visibility from the running widget host."
+msgstr ""

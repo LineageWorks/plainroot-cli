@@ -28,6 +28,7 @@ plainroot-ctl [--json] visualizer get
 plainroot-ctl [--json] visualizer set FIELD VALUE [NODE_NAME]
 plainroot-ctl [--json] visualizer sources
 plainroot-ctl [--json] widgets edit on|off|status
+plainroot-ctl [--json] widgets on|off|status
 plainroot-ctl [--json] storage list
 plainroot-ctl [--json] storage mount VOLUME_ID [--read-only]
 plainroot-ctl [--json] storage unmount MOUNT_ID --yes
@@ -93,6 +94,9 @@ need a node name.
 `widgets edit on` and `off` open and close the placement editor for the
 running `plainroot-plugins` host. `widgets edit status` queries the current
 mode. With `--json`, these commands return `schema_version` and `enabled`.
+Use `widgets on` and `off` to show or hide all configured widgets in the
+running host. Turning widgets off also closes the editor. The saved layout
+is used again when widgets are turned on.
 
 Command arguments that are passed to settingsd must be valid UTF-8. Stable
 output names follow the service's ASCII identifier rules and are limited to
