@@ -1079,3 +1079,24 @@ msgstr ""
 #, c-format
 #~ msgid "Details"
 #~ msgstr "Details"
+
+msgid "Enable, disable, or query desktop widget edit mode."
+msgstr "Bearbeitungsmodus für Desktop-Widgets ein- oder ausschalten oder seinen Status abfragen."
+
+msgid "Control desktop widget edit mode."
+msgstr "Bearbeitungsmodus für Desktop-Widgets steuern."
+
+msgid "Edit the position and size of widgets in the running desktop session."
+msgstr "Position und Größe von Widgets in der laufenden Desktop-Sitzung ändern."
+
+msgid "The desktop widget host is unavailable."
+msgstr "Der Dienst für Desktop-Widgets ist nicht verfügbar."
+
+msgid "Could not control desktop widget edit mode."
+msgstr "Der Bearbeitungsmodus für Desktop-Widgets konnte nicht gesteuert werden."
+
+msgid "Desktop widget edit mode is on."
+msgstr "Der Bearbeitungsmodus für Desktop-Widgets ist eingeschaltet."
+
+msgid "Desktop widget edit mode is off."
+msgstr "Der Bearbeitungsmodus für Desktop-Widgets ist ausgeschaltet."

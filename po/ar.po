@@ -1044,3 +1044,24 @@ msgstr ""
 #, c-format
 #~ msgid "Details"
 #~ msgstr "التفاصيل"
+
+msgid "Enable, disable, or query desktop widget edit mode."
+msgstr "فعّل وضع تحرير أدوات سطح المكتب أو عطّله أو استعلم عن حالته."
+
+msgid "Control desktop widget edit mode."
+msgstr "التحكم في وضع تحرير أدوات سطح المكتب."
+
+msgid "Edit the position and size of widgets in the running desktop session."
+msgstr "غيّر موضع أدوات سطح المكتب وحجمها في الجلسة الحالية."
+
+msgid "The desktop widget host is unavailable."
+msgstr "خدمة أدوات سطح المكتب غير متاحة."
+
+msgid "Could not control desktop widget edit mode."
+msgstr "تعذّر التحكم في وضع تحرير أدوات سطح المكتب."
+
+msgid "Desktop widget edit mode is on."
+msgstr "وضع تحرير أدوات سطح المكتب مفعّل."
+
+msgid "Desktop widget edit mode is off."
+msgstr "وضع تحرير أدوات سطح المكتب معطّل."

@@ -1029,3 +1029,24 @@ msgstr ""
 #, c-format
 msgid "Invalid network mount ID."
 msgstr ""
+
+msgid "Enable, disable, or query desktop widget edit mode."
+msgstr ""
+
+msgid "Control desktop widget edit mode."
+msgstr ""
+
+msgid "Edit the position and size of widgets in the running desktop session."
+msgstr ""
+
+msgid "The desktop widget host is unavailable."
+msgstr ""
+
+msgid "Could not control desktop widget edit mode."
+msgstr ""
+
+msgid "Desktop widget edit mode is on."
+msgstr ""
+
+msgid "Desktop widget edit mode is off."
+msgstr ""

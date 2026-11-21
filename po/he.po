@@ -1045,3 +1045,24 @@ msgstr ""
 #, c-format
 #~ msgid "Details"
 #~ msgstr "פרטים"
+
+msgid "Enable, disable, or query desktop widget edit mode."
+msgstr "הפעלה, כיבוי או בדיקת מצב העריכה של הווידג׳טים בשולחן העבודה."
+
+msgid "Control desktop widget edit mode."
+msgstr "שליטה במצב העריכה של הווידג׳טים בשולחן העבודה."
+
+msgid "Edit the position and size of widgets in the running desktop session."
+msgstr "שינוי המיקום והגודל של הווידג׳טים בהפעלת שולחן העבודה הנוכחית."
+
+msgid "The desktop widget host is unavailable."
+msgstr "שירות הווידג׳טים של שולחן העבודה אינו זמין."
+
+msgid "Could not control desktop widget edit mode."
+msgstr "לא ניתן לשלוט במצב העריכה של הווידג׳טים בשולחן העבודה."
+
+msgid "Desktop widget edit mode is on."
+msgstr "מצב העריכה של הווידג׳טים בשולחן העבודה פעיל."
+
+msgid "Desktop widget edit mode is off."
+msgstr "מצב העריכה של הווידג׳טים בשולחן העבודה כבוי."

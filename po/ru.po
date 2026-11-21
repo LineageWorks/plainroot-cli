@@ -1066,3 +1066,24 @@ msgstr ""
 #, c-format
 #~ msgid "Details"
 #~ msgstr "Подробности"
+
+msgid "Enable, disable, or query desktop widget edit mode."
+msgstr "Включить или выключить режим редактирования виджетов рабочего стола либо узнать его состояние."
+
+msgid "Control desktop widget edit mode."
+msgstr "Управление режимом редактирования виджетов рабочего стола."
+
+msgid "Edit the position and size of widgets in the running desktop session."
+msgstr "Изменить положение и размер виджетов в текущем сеансе рабочего стола."
+
+msgid "The desktop widget host is unavailable."
+msgstr "Служба виджетов рабочего стола недоступна."
+
+msgid "Could not control desktop widget edit mode."
+msgstr "Не удалось выполнить команду режима редактирования виджетов рабочего стола."
+
+msgid "Desktop widget edit mode is on."
+msgstr "Режим редактирования виджетов рабочего стола включён."
+
+msgid "Desktop widget edit mode is off."
+msgstr "Режим редактирования виджетов рабочего стола выключен."

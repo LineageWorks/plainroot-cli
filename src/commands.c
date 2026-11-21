@@ -53,6 +53,11 @@ static const cli_argument_metadata visualizer_set_arguments[] = {
     {"VALUE", "string", CLI_N("Field value; source accepts default, input, or output-monitor."), NULL, 0, true},
     {"NODE_NAME", "string", CLI_N("Stable PipeWire node.name for an explicit source."), NULL, 0, false},
 };
+static const char *const widget_edit_choices[] = {"on", "off", "status"};
+static const cli_argument_metadata widget_edit_arguments[] = {
+    {"STATE", "enum", CLI_N("Enable, disable, or query desktop widget edit mode."),
+     widget_edit_choices, sizeof(widget_edit_choices) / sizeof(widget_edit_choices[0]), true},
+};
 static const cli_option_metadata settings_list_options[] = {
     {"--values", CLI_N("Read the current values of the supported settings."),
      NULL, NULL, NULL, 0, false},
@@ -226,6 +231,10 @@ static const cli_command commands[] = {
      CLI_N("List available audio sources."),
      CLI_N("Discover PipeWire inputs and output monitors with stable node names."),
      NULL, 0, NULL, 0, CLI_COMMAND_VISUALIZER_SOURCES},
+    {"widgets edit", "plainroot-ctl [--json] widgets edit STATE",
+     CLI_N("Control desktop widget edit mode."),
+     CLI_N("Edit the position and size of widgets in the running desktop session."),
+     widget_edit_arguments, 1, NULL, 0, CLI_COMMAND_WIDGETS_EDIT},
     {"storage list", "plainroot-ctl [--json] storage list",
      CLI_N("List storage volumes and mounts."),
      CLI_N("Show the current storage snapshot, including copyable opaque IDs."),
@@ -594,6 +603,8 @@ int cli_execute_command(plainroot_settings_client *client,
       return cli_run_visualizer_set(client, argc, argv, format);
     case CLI_COMMAND_VISUALIZER_SOURCES:
       return cli_run_visualizer_sources(format);
+    case CLI_COMMAND_WIDGETS_EDIT:
+      return cli_run_widgets_edit(argv[0], format);
     case CLI_COMMAND_STORAGE_LIST:
     case CLI_COMMAND_STORAGE_MOUNT:
     case CLI_COMMAND_STORAGE_UNMOUNT:

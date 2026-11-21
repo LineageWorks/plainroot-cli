@@ -27,6 +27,7 @@ plainroot-ctl [--json] wallpaper reactive OUTPUT on|off [GAIN]
 plainroot-ctl [--json] visualizer get
 plainroot-ctl [--json] visualizer set FIELD VALUE [NODE_NAME]
 plainroot-ctl [--json] visualizer sources
+plainroot-ctl [--json] widgets edit on|off|status
 plainroot-ctl [--json] storage list
 plainroot-ctl [--json] storage mount VOLUME_ID [--read-only]
 plainroot-ctl [--json] storage unmount MOUNT_ID --yes
@@ -88,6 +89,10 @@ and `output-monitor` followed by a stable PipeWire `node.name`), `view`
 the selected node name is the stable value to pass to `visualizer set source`.
 The default source follows the system's default output monitor and does not
 need a node name.
+
+`widgets edit on` and `off` open and close the placement editor for the
+running `plainroot-plugins` host. `widgets edit status` queries the current
+mode. With `--json`, these commands return `schema_version` and `enabled`.
 
 Command arguments that are passed to settingsd must be valid UTF-8. Stable
 output names follow the service's ASCII identifier rules and are limited to
