@@ -92,7 +92,7 @@ The default source follows the system's default output monitor and does not
 need a node name.
 
 `widgets edit on` and `off` open and close the placement editor for the
-running `plainroot-plugins` host. `widgets edit status` queries the current
+running `plainroot-pluginsd` host. `widgets edit status` queries the current
 mode. With `--json`, these commands return `schema_version` and `enabled`.
 Use `widgets on` and `off` to show or hide all configured widgets in the
 running host. Turning widgets off also closes the editor. The saved layout
