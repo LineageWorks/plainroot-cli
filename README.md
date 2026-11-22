@@ -238,6 +238,18 @@ API used by the Appearance GUI.
 `plainroot-settingsd` is available on the current user's session D-Bus. Its
 installed D-Bus activation service can start it on demand.
 
+## Desktop notifications
+
+```sh
+plainroot-ctl notify send 'Backup complete' 'Your files are up to date.'
+plainroot-ctl --json notify send --urgency low --expire-time 3000 'Update available'
+plainroot-ctl notify close 42
+```
+
+`notify send --print-id` prints the notification ID for scripts.
+Use `--replace-id ID` to update an active notification. The commands work with
+the current session's freedesktop notification server.
+
 ## Build in the PlainrootDE workspace
 
 From `plainroot-desktop`, build the workspace and run the CLI with:

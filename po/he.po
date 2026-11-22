@@ -1093,3 +1093,51 @@ msgstr "הצגת כל הווידג׳טים שהוגדרו לפי הפריסה ה
 
 msgid "Read visibility from the running widget host."
 msgstr "בדיקת מצב התצוגה מול שירות הווידג׳טים הפעיל."
+
+msgid "Notification summary."
+msgstr "כותרת ההתראה."
+
+msgid "Optional notification body."
+msgstr "תוכן אופציונלי של ההתראה."
+
+msgid "Notification ID."
+msgstr "מזהה ההתראה."
+
+msgid "Set the application name."
+msgstr "הגדרת שם היישום."
+
+msgid "Set the notification icon."
+msgstr "הגדרת סמל ההתראה."
+
+msgid "Set the notification urgency."
+msgstr "הגדרת דחיפות ההתראה."
+
+msgid "Set the timeout in milliseconds."
+msgstr "הגדרת זמן התצוגה באלפיות שנייה."
+
+msgid "Replace an active notification."
+msgstr "החלפת התראה פעילה."
+
+msgid "Print the notification ID."
+msgstr "הדפסת מזהה ההתראה."
+
+msgid "Send a desktop notification."
+msgstr "שליחת התראה לשולחן העבודה."
+
+msgid "Send a message through the session notification service."
+msgstr "שליחת הודעה דרך שירות ההתראות של ההפעלה."
+
+msgid "Close a desktop notification."
+msgstr "סגירת התראה של שולחן העבודה."
+
+msgid "Dismiss a notification by its ID."
+msgstr "סגירת התראה לפי המזהה שלה."
+
+msgid "Invalid notification arguments."
+msgstr "ארגומנטים לא תקינים להתראה."
+
+msgid "The notification service is unavailable."
+msgstr "שירות ההתראות אינו זמין."
+
+msgid "The notification request failed."
+msgstr "בקשת ההתראה נכשלה."

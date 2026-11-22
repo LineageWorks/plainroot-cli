@@ -151,6 +151,24 @@ static const cli_option_metadata appearance_apply_options[] = {
      "OUTPUT", "output-name", NULL, 0, false},
 };
 
+static const cli_argument_metadata notification_send_arguments[] = {
+    {"SUMMARY", "string", CLI_N("Notification summary."), NULL, 0, true},
+    {"BODY", "string", CLI_N("Optional notification body."), NULL, 0, false},
+};
+static const cli_argument_metadata notification_close_arguments[] = {
+    {"ID", "decimal-id", CLI_N("Notification ID."), NULL, 0, true},
+};
+static const char *const notification_urgency_choices[] = {"low", "normal", "critical"};
+static const cli_option_metadata notification_send_options[] = {
+    {"--app-name", CLI_N("Set the application name."), "NAME", "string", NULL, 0, false},
+    {"--icon", CLI_N("Set the notification icon."), "ICON", "string", NULL, 0, false},
+    {"--urgency", CLI_N("Set the notification urgency."), "LEVEL", "enum",
+     notification_urgency_choices, 3, false},
+    {"--expire-time", CLI_N("Set the timeout in milliseconds."), "MS", "milliseconds", NULL, 0, false},
+    {"--replace-id", CLI_N("Replace an active notification."), "ID", "decimal-id", NULL, 0, false},
+    {"--print-id", CLI_N("Print the notification ID."), NULL, NULL, NULL, 0, false},
+};
+
 static const cli_command commands[] = {
     {"list", "plainroot-ctl [--json] list", CLI_N("List available commands."),
      CLI_N("List commands and their summaries without connecting to settingsd."),
@@ -276,6 +294,14 @@ static const cli_command commands[] = {
      network_mount_id_argument, 1, network_disconnect_options,
      sizeof(network_disconnect_options) / sizeof(network_disconnect_options[0]),
      CLI_COMMAND_NETWORK_DISCONNECT},
+    {"notify send", "plainroot-ctl [--json] notify send [OPTIONS] SUMMARY [BODY]",
+     CLI_N("Send a desktop notification."),
+     CLI_N("Send a message through the session notification service."),
+     notification_send_arguments, 2, notification_send_options, 6, CLI_COMMAND_NOTIFY_SEND},
+    {"notify close", "plainroot-ctl [--json] notify close ID",
+     CLI_N("Close a desktop notification."),
+     CLI_N("Dismiss a notification by its ID."),
+     notification_close_arguments, 1, NULL, 0, CLI_COMMAND_NOTIFY_CLOSE},
     {"appearance preview",
      "plainroot-ctl [--json] appearance preview --source SOURCE [OPTIONS]",
      CLI_N("Preview a generated appearance."),
@@ -628,6 +654,9 @@ int cli_execute_command(plainroot_settings_client *client,
     case CLI_COMMAND_NETWORK_CONNECT_SFTP:
     case CLI_COMMAND_NETWORK_DISCONNECT:
       return cli_run_network(command->action, argc, argv, format);
+    case CLI_COMMAND_NOTIFY_SEND:
+    case CLI_COMMAND_NOTIFY_CLOSE:
+      return cli_run_notifications(command->action, argc, argv, format);
     case CLI_COMMAND_APPEARANCE_PREVIEW:
     case CLI_COMMAND_APPEARANCE_APPLY:
     case CLI_COMMAND_APPEARANCE_WALLPAPERS:

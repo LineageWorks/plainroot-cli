@@ -1114,3 +1114,51 @@ msgstr "Показать все настроенные виджеты в сох�
 
 msgid "Read visibility from the running widget host."
 msgstr "Запросить состояние видимости у запущенной службы виджетов."
+
+msgid "Notification summary."
+msgstr "Заголовок уведомления."
+
+msgid "Optional notification body."
+msgstr "Необязательный текст уведомления."
+
+msgid "Notification ID."
+msgstr "Идентификатор уведомления."
+
+msgid "Set the application name."
+msgstr "Задать имя приложения."
+
+msgid "Set the notification icon."
+msgstr "Задать значок уведомления."
+
+msgid "Set the notification urgency."
+msgstr "Задать срочность уведомления."
+
+msgid "Set the timeout in milliseconds."
+msgstr "Задать время показа в миллисекундах."
+
+msgid "Replace an active notification."
+msgstr "Заменить активное уведомление."
+
+msgid "Print the notification ID."
+msgstr "Вывести идентификатор уведомления."
+
+msgid "Send a desktop notification."
+msgstr "Отправить уведомление на рабочий стол."
+
+msgid "Send a message through the session notification service."
+msgstr "Отправить сообщение через службу уведомлений сеанса."
+
+msgid "Close a desktop notification."
+msgstr "Закрыть уведомление рабочего стола."
+
+msgid "Dismiss a notification by its ID."
+msgstr "Закрыть уведомление по его идентификатору."
+
+msgid "Invalid notification arguments."
+msgstr "Недопустимые аргументы уведомления."
+
+msgid "The notification service is unavailable."
+msgstr "Служба уведомлений недоступна."
+
+msgid "The notification request failed."
+msgstr "Не удалось выполнить запрос уведомления."

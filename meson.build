@@ -13,6 +13,7 @@ project(
 
 settings_client_dep = dependency('plainroot-settings-client', version: '>= 0.1.0')
 audio_dep = dependency('plainroot-audio', version: '>= 0.1.0')
+notifications_dep = dependency('plainroot-notifications', version: '>= 0.1.0')
 plugins_client_dep = dependency('plainroot-plugins-client', version: '>= 0.1.1')
 storage_client_dep = dependency('plainroot-storage-client', version: '>= 0.1.0')
 storage_network_client_dep = dependency('plainroot-storage-network-client',
@@ -40,9 +41,10 @@ cli_sources = [
   'src/widgets.c',
   'src/storage.c',
   'src/network.c',
+  'src/notifications.c',
 ]
 cli_dependencies = [settings_client_dep, audio_dep, plugins_client_dep, storage_client_dep,
-                     storage_network_client_dep, i18n_dep, glib_dep]
+                     storage_network_client_dep, notifications_dep, i18n_dep, glib_dep]
 cli_c_args = ['-DPLAINROOT_CLI_VERSION="' + meson.project_version() + '"']
 if appearance_cli_enabled
   cli_sources += [

@@ -1092,3 +1092,51 @@ msgstr "أظهر كل الأدوات المضبوطة وفق التخطيط ال
 
 msgid "Read visibility from the running widget host."
 msgstr "استعلم عن حالة ظهور الأدوات من الخدمة قيد التشغيل."
+
+msgid "Notification summary."
+msgstr "ملخص الإشعار."
+
+msgid "Optional notification body."
+msgstr "نص الإشعار الاختياري."
+
+msgid "Notification ID."
+msgstr "معرّف الإشعار."
+
+msgid "Set the application name."
+msgstr "تعيين اسم التطبيق."
+
+msgid "Set the notification icon."
+msgstr "تعيين أيقونة الإشعار."
+
+msgid "Set the notification urgency."
+msgstr "تعيين أولوية الإشعار."
+
+msgid "Set the timeout in milliseconds."
+msgstr "تعيين المهلة بالملّي ثانية."
+
+msgid "Replace an active notification."
+msgstr "استبدال إشعار نشط."
+
+msgid "Print the notification ID."
+msgstr "طباعة معرّف الإشعار."
+
+msgid "Send a desktop notification."
+msgstr "إرسال إشعار إلى سطح المكتب."
+
+msgid "Send a message through the session notification service."
+msgstr "إرسال رسالة عبر خدمة إشعارات الجلسة."
+
+msgid "Close a desktop notification."
+msgstr "إغلاق إشعار على سطح المكتب."
+
+msgid "Dismiss a notification by its ID."
+msgstr "إغلاق إشعار باستخدام معرّفه."
+
+msgid "Invalid notification arguments."
+msgstr "وسائط الإشعار غير صالحة."
+
+msgid "The notification service is unavailable."
+msgstr "خدمة الإشعارات غير متاحة."
+
+msgid "The notification request failed."
+msgstr "فشل طلب الإشعار."

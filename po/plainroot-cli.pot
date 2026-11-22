@@ -1077,3 +1077,51 @@ msgstr ""
 
 msgid "Read visibility from the running widget host."
 msgstr ""
+
+msgid "Notification summary."
+msgstr ""
+
+msgid "Optional notification body."
+msgstr ""
+
+msgid "Notification ID."
+msgstr ""
+
+msgid "Set the application name."
+msgstr ""
+
+msgid "Set the notification icon."
+msgstr ""
+
+msgid "Set the notification urgency."
+msgstr ""
+
+msgid "Set the timeout in milliseconds."
+msgstr ""
+
+msgid "Replace an active notification."
+msgstr ""
+
+msgid "Print the notification ID."
+msgstr ""
+
+msgid "Send a desktop notification."
+msgstr ""
+
+msgid "Send a message through the session notification service."
+msgstr ""
+
+msgid "Close a desktop notification."
+msgstr ""
+
+msgid "Dismiss a notification by its ID."
+msgstr ""
+
+msgid "Invalid notification arguments."
+msgstr ""
+
+msgid "The notification service is unavailable."
+msgstr ""
+
+msgid "The notification request failed."
+msgstr ""

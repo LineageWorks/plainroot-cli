@@ -1127,3 +1127,51 @@ msgstr "Alle konfigurierten Widgets im gespeicherten Layout anzeigen."
 
 msgid "Read visibility from the running widget host."
 msgstr "Sichtbarkeit beim laufenden Widget-Dienst abfragen."
+
+msgid "Notification summary."
+msgstr "Kurztext der Benachrichtigung."
+
+msgid "Optional notification body."
+msgstr "Optionaler Benachrichtigungstext."
+
+msgid "Notification ID."
+msgstr "ID der Benachrichtigung."
+
+msgid "Set the application name."
+msgstr "Anwendungsnamen festlegen."
+
+msgid "Set the notification icon."
+msgstr "Symbol der Benachrichtigung festlegen."
+
+msgid "Set the notification urgency."
+msgstr "Dringlichkeit der Benachrichtigung festlegen."
+
+msgid "Set the timeout in milliseconds."
+msgstr "Anzeigedauer in Millisekunden festlegen."
+
+msgid "Replace an active notification."
+msgstr "Eine aktive Benachrichtigung ersetzen."
+
+msgid "Print the notification ID."
+msgstr "ID der Benachrichtigung ausgeben."
+
+msgid "Send a desktop notification."
+msgstr "Eine Desktop-Benachrichtigung senden."
+
+msgid "Send a message through the session notification service."
+msgstr "Eine Nachricht über den Benachrichtigungsdienst der Sitzung senden."
+
+msgid "Close a desktop notification."
+msgstr "Eine Desktop-Benachrichtigung schließen."
+
+msgid "Dismiss a notification by its ID."
+msgstr "Eine Benachrichtigung anhand ihrer ID schließen."
+
+msgid "Invalid notification arguments."
+msgstr "Ungültige Benachrichtigungsargumente."
+
+msgid "The notification service is unavailable."
+msgstr "Der Benachrichtigungsdienst ist nicht verfügbar."
+
+msgid "The notification request failed."
+msgstr "Die Benachrichtigungsanfrage ist fehlgeschlagen."
