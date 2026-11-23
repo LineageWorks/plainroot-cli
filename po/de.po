@@ -1140,6 +1140,9 @@ msgstr "ID der Benachrichtigung."
 msgid "Set the application name."
 msgstr "Anwendungsnamen festlegen."
 
+msgid "Set the desktop file ID used to look up the application icon."
+msgstr "Die Desktop-Datei-ID für die Suche nach dem Anwendungssymbol festlegen."
+
 msgid "Set the notification icon."
 msgstr "Symbol der Benachrichtigung festlegen."
 

@@ -161,6 +161,8 @@ static const cli_argument_metadata notification_close_arguments[] = {
 static const char *const notification_urgency_choices[] = {"low", "normal", "critical"};
 static const cli_option_metadata notification_send_options[] = {
     {"--app-name", CLI_N("Set the application name."), "NAME", "string", NULL, 0, false},
+    {"--desktop-entry", CLI_N("Set the desktop file ID used to look up the application icon."),
+     "ID", "string", NULL, 0, false},
     {"--icon", CLI_N("Set the notification icon."), "ICON", "string", NULL, 0, false},
     {"--urgency", CLI_N("Set the notification urgency."), "LEVEL", "enum",
      notification_urgency_choices, 3, false},

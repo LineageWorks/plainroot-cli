@@ -1106,6 +1106,9 @@ msgstr "מזהה ההתראה."
 msgid "Set the application name."
 msgstr "הגדרת שם היישום."
 
+msgid "Set the desktop file ID used to look up the application icon."
+msgstr "הגדרת מזהה קובץ שולחן העבודה לאיתור סמל היישום."
+
 msgid "Set the notification icon."
 msgstr "הגדרת סמל ההתראה."
 

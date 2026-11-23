@@ -1105,6 +1105,9 @@ msgstr "معرّف الإشعار."
 msgid "Set the application name."
 msgstr "تعيين اسم التطبيق."
 
+msgid "Set the desktop file ID used to look up the application icon."
+msgstr "تعيين معرّف ملف سطح المكتب للعثور على أيقونة التطبيق."
+
 msgid "Set the notification icon."
 msgstr "تعيين أيقونة الإشعار."
 

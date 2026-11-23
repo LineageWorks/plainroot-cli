@@ -45,9 +45,12 @@ int cli_run_notifications(cli_command_action action, int argc, char *const argv[
     return result;
   }
 
-  plainroot_notification_v1 request = {
-      .struct_size = sizeof(request), .application = "plainroot-ctl",
+  plainroot_notification_v2 request = {
+    .struct_size = sizeof(request),
+    .base = {
+      .struct_size = sizeof(request.base),
       .expire_timeout_ms = -1, .urgency = PLAINROOT_NOTIFICATION_NORMAL,
+    },
   };
   bool print_id = false;
   for (int i = 0; i < argc; ++i) {
@@ -56,32 +59,34 @@ int cli_run_notifications(cli_command_action action, int argc, char *const argv[
     if (strcmp(arg, "--print-id") == 0) {
       print_id = true;
     } else if (strcmp(arg, "--app-name") == 0) {
-      request.application = argv[++i];
+      request.base.application = argv[++i];
+    } else if (strcmp(arg, "--desktop-entry") == 0) {
+      request.desktop_entry = argv[++i];
     } else if (strcmp(arg, "--icon") == 0) {
-      request.icon = argv[++i];
+      request.base.icon = argv[++i];
     } else if (strcmp(arg, "--urgency") == 0) {
       const char *level = argv[++i];
-      request.urgency = strcmp(level, "low") == 0 ? PLAINROOT_NOTIFICATION_LOW
+      request.base.urgency = strcmp(level, "low") == 0 ? PLAINROOT_NOTIFICATION_LOW
           : strcmp(level, "critical") == 0 ? PLAINROOT_NOTIFICATION_CRITICAL
           : PLAINROOT_NOTIFICATION_NORMAL;
     } else if (strcmp(arg, "--expire-time") == 0) {
       if (!parse_number(argv[++i], -1, INT32_MAX, &value))
         return report(format, PLAINROOT_NOTIFICATIONS_INVALID_ARGUMENT);
-      request.expire_timeout_ms = (int32_t)value;
+      request.base.expire_timeout_ms = (int32_t)value;
     } else if (strcmp(arg, "--replace-id") == 0) {
       if (!parse_number(argv[++i], 1, UINT32_MAX, &value))
         return report(format, PLAINROOT_NOTIFICATIONS_INVALID_ARGUMENT);
-      request.replaces_id = (uint32_t)value;
+      request.base.replaces_id = (uint32_t)value;
     } else if (strncmp(arg, "--", 2) == 0) {
       return report(format, PLAINROOT_NOTIFICATIONS_INVALID_ARGUMENT);
-    } else if (request.summary == NULL) {
-      request.summary = arg;
+    } else if (request.base.summary == NULL) {
+      request.base.summary = arg;
     } else {
-      request.body = arg;
+      request.base.body = arg;
     }
   }
   uint32_t id;
-  const int result = report(format, plainroot_notifications_send_v1(&request, &id));
+  const int result = report(format, plainroot_notifications_send_v2(&request, &id));
   if (result == CLI_EXIT_OK) {
     if (format == CLI_OUTPUT_JSON) printf("{\"id\":%" PRIu32 "}\n", id);
     else if (print_id) printf("%" PRIu32 "\n", id);

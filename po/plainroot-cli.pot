@@ -1090,6 +1090,9 @@ msgstr ""
 msgid "Set the application name."
 msgstr ""
 
+msgid "Set the desktop file ID used to look up the application icon."
+msgstr ""
+
 msgid "Set the notification icon."
 msgstr ""
 

@@ -243,6 +243,7 @@ installed D-Bus activation service can start it on demand.
 ```sh
 plainroot-ctl notify send 'Backup complete' 'Your files are up to date.'
 plainroot-ctl --json notify send --urgency low --expire-time 3000 'Update available'
+plainroot-ctl notify send --app-name 'Backup Service' --desktop-entry org.example.Backup 'Backup complete'
 plainroot-ctl notify close 42
 ```
 
