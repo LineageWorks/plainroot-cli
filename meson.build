@@ -70,12 +70,13 @@ storage_cli_tests = executable(
   'plainroot-cli-storage-tests',
   'tests/storage_cli_test.c',
   dependencies: [systemd_dep, storage_client_dep],
+  build_by_default: get_option('build_tests'),
 )
 test(
   'Storage CLI dispatches mount and unmount requests',
   find_program('bash'),
   args: [files('tests/run_storage_cli_test.sh'),
-         storage_cli_tests.full_path(), plainroot_ctl.full_path()],
+         storage_cli_tests, plainroot_ctl],
   timeout: 15,
 )
 
@@ -83,11 +84,12 @@ network_cli_tests = executable(
   'plainroot-cli-network-tests',
   'tests/network_cli_test.c',
   dependencies: [systemd_dep, storage_network_client_dep],
+  build_by_default: get_option('build_tests'),
 )
 test(
   'Network CLI lists, connects, and disconnects through typed Networkd client',
   find_program('bash'),
   args: [files('tests/run_network_cli_test.sh'),
-         network_cli_tests.full_path(), plainroot_ctl.full_path()],
+         network_cli_tests, plainroot_ctl],
   timeout: 15,
 )

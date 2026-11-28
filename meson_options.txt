@@ -4,3 +4,6 @@ option(
   value: 'auto',
   description: 'Build plainroot-ctl Appearance preview and apply commands',
 )
+
+option('build_tests', type: 'boolean', value: false,
+       description: 'Include test binaries in the default build')
