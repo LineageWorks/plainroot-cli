@@ -155,6 +155,17 @@ static const cli_option_metadata appearance_apply_options[] = {
 static const cli_argument_metadata auth_profile_arguments[] = {
     {"PROFILE", "profile", CLI_N("Saved GitHub credential profile."), NULL, 0, true},
 };
+static const cli_argument_metadata auth_sign_in_arguments[] = {
+    {"PROFILE", "profile", CLI_N("Saved GitHub credential profile."), NULL, 0, true},
+    {"CLIENT_ID", "string", CLI_N("Public client ID of a GitHub App."), NULL, 0, true},
+};
+static const cli_option_metadata auth_repository_options[] = {
+    {"--oauth", CLI_N("Use a GitHub device sign-in profile."), NULL, NULL, NULL, 0, false},
+};
+static const cli_option_metadata auth_remove_options[] = {
+    {"--oauth", CLI_N("Use a GitHub device sign-in profile."), NULL, NULL, NULL, 0, false},
+    {"--yes", CLI_N("Confirm local removal of the saved credential."), NULL, NULL, NULL, 0, true},
+};
 #endif
 
 static const cli_argument_metadata notification_send_arguments[] = {
@@ -303,10 +314,18 @@ static const cli_command commands[] = {
      sizeof(network_disconnect_options) / sizeof(network_disconnect_options[0]),
      CLI_COMMAND_NETWORK_DISCONNECT},
 #if defined(PLAINROOT_CLI_AUTH_ENABLED)
-    {"auth github repos", "plainroot-ctl [--json] auth github repos PROFILE",
+    {"auth github repos", "plainroot-ctl [--json] auth github repos PROFILE [--oauth]",
      CLI_N("List recently updated GitHub repositories."),
      CLI_N("Show up to 30 repositories visible to the saved GitHub profile."),
-     auth_profile_arguments, 1, NULL, 0, CLI_COMMAND_AUTH_GITHUB_REPOS},
+     auth_profile_arguments, 1, auth_repository_options, 1, CLI_COMMAND_AUTH_GITHUB_REPOS},
+    {"auth github sign-in", "plainroot-ctl [--json] auth github sign-in PROFILE CLIENT_ID",
+     CLI_N("Sign in to GitHub using a device code."),
+     CLI_N("Verify a GitHub account and save its authorization in the desktop keyring."),
+     auth_sign_in_arguments, 2, NULL, 0, CLI_COMMAND_AUTH_GITHUB_SIGN_IN},
+    {"auth github remove", "plainroot-ctl [--json] auth github remove PROFILE --yes [--oauth]",
+     CLI_N("Remove a saved GitHub credential."),
+     CLI_N("Remove the selected GitHub credential from the desktop keyring."),
+     auth_profile_arguments, 1, auth_remove_options, 2, CLI_COMMAND_AUTH_GITHUB_REMOVE},
 #endif
     {"notify send", "plainroot-ctl [--json] notify send [OPTIONS] SUMMARY [BODY]",
      CLI_N("Send a desktop notification."),
@@ -669,8 +688,23 @@ int cli_execute_command(plainroot_settings_client *client,
     case CLI_COMMAND_NETWORK_DISCONNECT:
       return cli_run_network(command->action, argc, argv, format);
     case CLI_COMMAND_AUTH_GITHUB_REPOS:
+    case CLI_COMMAND_AUTH_GITHUB_SIGN_IN:
+    case CLI_COMMAND_AUTH_GITHUB_REMOVE:
 #if defined(PLAINROOT_CLI_AUTH_ENABLED)
-      return cli_run_auth_github_repos(argv[0], format);
+      if (command->action == CLI_COMMAND_AUTH_GITHUB_SIGN_IN)
+        return cli_run_auth_github_sign_in(argv[0], argv[1], format);
+      {
+        const char *profile = NULL;
+        bool oauth = false;
+        for (int index = 0; index < argc; index++) {
+          if (strcmp(argv[index], "--oauth") == 0) oauth = true;
+          else if (strcmp(argv[index], "--yes") != 0) profile = argv[index];
+        }
+        if (profile == NULL) return CLI_EXIT_USAGE;
+        if (command->action == CLI_COMMAND_AUTH_GITHUB_REMOVE)
+          return cli_run_auth_github_remove(profile, oauth, format);
+        return cli_run_auth_github_repos(profile, oauth, format);
+      }
 #else
       return CLI_EXIT_USAGE;
 #endif

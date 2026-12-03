@@ -29,7 +29,7 @@ image_dep = dependency('plainroot-image', version: '>= 0.1.0',
 appearance_cli_enabled = appearance_operations_dep.found() and image_dep.found()
 
 auth_cli = get_option('auth_cli')
-auth_dep = dependency('plainroot-auth', version: '>= 0.2.0', required: auth_cli)
+auth_dep = dependency('plainroot-auth', version: '>= 0.4.0', required: auth_cli)
 auth_json_dep = dependency('jansson', required: auth_cli)
 auth_cli_enabled = auth_dep.found() and auth_json_dep.found()
 

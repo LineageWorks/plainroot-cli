@@ -1,12 +1,15 @@
+#define _POSIX_C_SOURCE 200809L
 #include "commands.h"
 #include "json_output.h"
 
-#include <plainroot/auth/provider.h>
+#include <plainroot/auth/github_device.h>
 
 #include <jansson.h>
 
+#include <errno.h>
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 
 typedef struct {
   uint32_t status;
@@ -57,6 +60,12 @@ static int report_failure(cli_output_format format, plainroot_auth_result_v1 res
     case PLAINROOT_AUTH_AMBIGUOUS:
       return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "credential_ambiguous",
                              CLI_TR("More than one credential matches the GitHub profile."));
+    case PLAINROOT_AUTH_REAUTHORIZATION_REQUIRED:
+      return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_sign_in_required",
+                             CLI_TR("Sign in to GitHub again for this profile."));
+    case PLAINROOT_AUTH_PROFILE_BUSY:
+      return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "auth_profile_busy",
+                             CLI_TR("Another operation is using this GitHub profile. Try again."));
     default:
       if (status == 401 || status == 403)
         return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_access_denied",
@@ -66,10 +75,11 @@ static int report_failure(cli_output_format format, plainroot_auth_result_v1 res
   }
 }
 
-int cli_run_auth_github_repos(const char *name, cli_output_format format) {
+int cli_run_auth_github_repos(const char *name, bool oauth, cli_output_format format) {
   plainroot_auth_profile *profile = NULL;
   plainroot_auth_result_v1 result = plainroot_auth_profile_open_v1(
-      PLAINROOT_AUTH_GITHUB_PAT, name, strlen(name), &profile);
+      oauth ? PLAINROOT_AUTH_GITHUB_OAUTH_DEVICE : PLAINROOT_AUTH_GITHUB_PAT,
+      name, strlen(name), &profile);
   if (result != PLAINROOT_AUTH_OK) return report_failure(format, result, 0);
 
   const plainroot_auth_provider_request_options_v1 request = {
@@ -105,5 +115,116 @@ int cli_run_auth_github_repos(const char *name, cli_output_format format) {
   }
   if (format == CLI_OUTPUT_JSON) puts("]}");
   json_decref(response.repositories);
+  return CLI_EXIT_OK;
+}
+
+
+static int report_sign_in_failure(cli_output_format format, plainroot_auth_result_v1 result) {
+  switch (result) {
+    case PLAINROOT_AUTH_AUTHORIZATION_DENIED:
+      return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_sign_in_denied",
+                             CLI_TR("GitHub sign-in was denied."));
+    case PLAINROOT_AUTH_AUTHORIZATION_EXPIRED:
+      return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_sign_in_expired",
+                             CLI_TR("The GitHub sign-in code expired. Start sign-in again."));
+    case PLAINROOT_AUTH_ACCOUNT_MISMATCH:
+      return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_account_mismatch",
+                             CLI_TR("The saved profile belongs to a different GitHub account or app."));
+    case PLAINROOT_AUTH_LOCKED:
+    case PLAINROOT_AUTH_STORE_UNAVAILABLE:
+    case PLAINROOT_AUTH_AMBIGUOUS:
+    case PLAINROOT_AUTH_PROFILE_BUSY:
+    case PLAINROOT_AUTH_REAUTHORIZATION_REQUIRED:
+      return report_failure(format, result, 0);
+    default:
+      return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_sign_in_failed",
+                             CLI_TR("Could not complete GitHub sign-in."));
+  }
+}
+
+int cli_run_auth_github_sign_in(const char *name, const char *client_id, cli_output_format format) {
+  plainroot_auth_profile *profile = NULL;
+  plainroot_auth_github_device *device = NULL;
+  plainroot_auth_result_v1 result = plainroot_auth_profile_open_v1(
+      PLAINROOT_AUTH_GITHUB_OAUTH_DEVICE, name, strlen(name), &profile);
+  if (result != PLAINROOT_AUTH_OK) return report_failure(format, result, 0);
+
+  result = plainroot_auth_github_device_begin_v1(client_id, strlen(client_id), NULL, &device);
+  if (result == PLAINROOT_AUTH_INVALID_ARGUMENT) {
+    plainroot_auth_profile_destroy_v1(profile);
+    return cli_print_error(format, CLI_EXIT_USAGE, "invalid_github_client_id",
+                           CLI_TR("The GitHub App client ID is invalid."));
+  }
+  plainroot_auth_github_device_view_v1 view = {.struct_size = sizeof(view)};
+  if (result == PLAINROOT_AUTH_OK) {
+    result = plainroot_auth_github_device_get_view_v1(device, &view);
+    if (result == PLAINROOT_AUTH_OK) {
+      fprintf(stderr, CLI_TR("Open %s in your browser and enter the code %s."),
+              view.verification_url, view.user_code);
+      fputc('\n', stderr);
+      result = PLAINROOT_AUTH_AUTHORIZATION_PENDING;
+    }
+  }
+  while (result == PLAINROOT_AUTH_AUTHORIZATION_PENDING) {
+    const uint32_t seconds = view.poll_after_seconds < view.valid_for_seconds
+        ? view.poll_after_seconds : view.valid_for_seconds;
+    struct timespec delay = {.tv_sec = seconds};
+    while (nanosleep(&delay, &delay) != 0 && errno == EINTR) {}
+    result = plainroot_auth_github_device_poll_v1(device, NULL);
+    if (result == PLAINROOT_AUTH_AUTHORIZATION_PENDING) {
+      const plainroot_auth_result_v1 refreshed = plainroot_auth_github_device_get_view_v1(device, &view);
+      if (refreshed != PLAINROOT_AUTH_OK) result = refreshed;
+    }
+  }
+
+  if (result == PLAINROOT_AUTH_OK) {
+    result = plainroot_auth_github_device_get_view_v1(device, &view);
+    if (result == PLAINROOT_AUTH_OK)
+      result = plainroot_auth_github_device_save_v1(device, profile, NULL);
+    if (result == PLAINROOT_AUTH_LOCKED) {
+      result = plainroot_auth_profile_unlock_v1(profile, NULL);
+      if (result == PLAINROOT_AUTH_OK)
+        result = plainroot_auth_github_device_save_v1(device, profile, NULL);
+    }
+  }
+  plainroot_auth_github_device_destroy_v1(device);
+  plainroot_auth_profile_destroy_v1(profile);
+  if (result != PLAINROOT_AUTH_OK) return report_sign_in_failure(format, result);
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"profile\":", stdout);
+    cli_write_json_string(stdout, name);
+    fputs(",\"login\":", stdout);
+    cli_write_json_string(stdout, view.login);
+    puts("}");
+  } else {
+    printf(CLI_TR("Saved the GitHub profile %s for %s."), name, view.login);
+    putchar('\n');
+  }
+  return CLI_EXIT_OK;
+}
+
+
+int cli_run_auth_github_remove(const char *name, bool oauth, cli_output_format format) {
+  plainroot_auth_profile *profile = NULL;
+  const uint32_t provider = oauth ? PLAINROOT_AUTH_GITHUB_OAUTH_DEVICE : PLAINROOT_AUTH_GITHUB_PAT;
+  plainroot_auth_result_v1 result = plainroot_auth_profile_open_v1(
+      provider, name, strlen(name), &profile);
+  if (result != PLAINROOT_AUTH_OK) return report_failure(format, result, 0);
+  result = plainroot_auth_profile_remove_credential_v1(profile, NULL);
+  if (result == PLAINROOT_AUTH_LOCKED) {
+    result = plainroot_auth_profile_unlock_v1(profile, NULL);
+    if (result == PLAINROOT_AUTH_OK)
+      result = plainroot_auth_profile_remove_credential_v1(profile, NULL);
+  }
+  plainroot_auth_profile_destroy_v1(profile);
+  if (result != PLAINROOT_AUTH_OK) return report_failure(format, result, 0);
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"removed\":true,\"profile\":", stdout);
+    cli_write_json_string(stdout, name);
+    puts("}");
+  } else {
+    printf(CLI_TR("Removed the local GitHub credential for %s."), name);
+    putchar('\n');
+  }
   return CLI_EXIT_OK;
 }

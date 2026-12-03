@@ -1205,3 +1205,74 @@ msgstr "GitHub отказал в доступе для выбранного пр
 #: src/auth.c:65
 msgid "Could not list GitHub repositories."
 msgstr "Не удалось получить список репозиториев GitHub."
+
+#: src/commands.c:160
+msgid "Public client ID of a GitHub App."
+msgstr "Публичный идентификатор клиента приложения GitHub."
+
+#: src/commands.c:163
+msgid "Use a GitHub device sign-in profile."
+msgstr "Использовать профиль GitHub со входом по коду устройства."
+
+#: src/commands.c:318
+msgid "Sign in to GitHub using a device code."
+msgstr "Войти в GitHub по коду устройства."
+
+#: src/commands.c:319
+msgid "Verify a GitHub account and save its authorization in the desktop keyring."
+msgstr "Проверить учётную запись GitHub и сохранить разрешение в связке ключей рабочего стола."
+
+#: src/auth.c:65
+msgid "Sign in to GitHub again for this profile."
+msgstr "Снова войдите в GitHub для этого профиля."
+
+#: src/auth.c:68
+msgid "Another operation is using this GitHub profile. Try again."
+msgstr "Другая операция использует этот профиль GitHub. Повторите попытку."
+
+#: src/auth.c:126
+msgid "GitHub sign-in was denied."
+msgstr "Вход в GitHub был отклонён."
+
+#: src/auth.c:129
+msgid "The GitHub sign-in code expired. Start sign-in again."
+msgstr "Срок действия кода входа в GitHub истёк. Начните вход заново."
+
+#: src/auth.c:132
+msgid "The saved profile belongs to a different GitHub account or app."
+msgstr "Сохранённый профиль относится к другой учётной записи или приложению GitHub."
+
+#: src/auth.c:141
+msgid "Could not complete GitHub sign-in."
+msgstr "Не удалось завершить вход в GitHub."
+
+#: src/auth.c:156
+msgid "The GitHub App client ID is invalid."
+msgstr "Недопустимый идентификатор клиента приложения GitHub."
+
+#: src/auth.c:162
+#, c-format
+msgid "Open %s in your browser and enter the code %s."
+msgstr "Откройте %s в браузере и введите код %s."
+
+#: src/auth.c:200
+#, c-format
+msgid "Saved the GitHub profile %s for %s."
+msgstr "Профиль GitHub %s для %s сохранён."
+
+#: src/commands.c:167
+msgid "Confirm local removal of the saved credential."
+msgstr "Подтвердить локальное удаление сохранённых учётных данных."
+
+#: src/commands.c:326
+msgid "Remove a saved GitHub credential."
+msgstr "Удалить сохранённые учётные данные GitHub."
+
+#: src/commands.c:327
+msgid "Remove the selected GitHub credential from the desktop keyring."
+msgstr "Удалить выбранные учётные данные GitHub из связки ключей рабочего стола."
+
+#: src/auth.c:226
+#, c-format
+msgid "Removed the local GitHub credential for %s."
+msgstr "Локальные учётные данные GitHub для %s удалены."

@@ -1168,3 +1168,74 @@ msgstr ""
 #: src/auth.c:65
 msgid "Could not list GitHub repositories."
 msgstr ""
+
+#: src/commands.c:160
+msgid "Public client ID of a GitHub App."
+msgstr ""
+
+#: src/commands.c:163
+msgid "Use a GitHub device sign-in profile."
+msgstr ""
+
+#: src/commands.c:318
+msgid "Sign in to GitHub using a device code."
+msgstr ""
+
+#: src/commands.c:319
+msgid "Verify a GitHub account and save its authorization in the desktop keyring."
+msgstr ""
+
+#: src/auth.c:65
+msgid "Sign in to GitHub again for this profile."
+msgstr ""
+
+#: src/auth.c:68
+msgid "Another operation is using this GitHub profile. Try again."
+msgstr ""
+
+#: src/auth.c:126
+msgid "GitHub sign-in was denied."
+msgstr ""
+
+#: src/auth.c:129
+msgid "The GitHub sign-in code expired. Start sign-in again."
+msgstr ""
+
+#: src/auth.c:132
+msgid "The saved profile belongs to a different GitHub account or app."
+msgstr ""
+
+#: src/auth.c:141
+msgid "Could not complete GitHub sign-in."
+msgstr ""
+
+#: src/auth.c:156
+msgid "The GitHub App client ID is invalid."
+msgstr ""
+
+#: src/auth.c:162
+#, c-format
+msgid "Open %s in your browser and enter the code %s."
+msgstr ""
+
+#: src/auth.c:200
+#, c-format
+msgid "Saved the GitHub profile %s for %s."
+msgstr ""
+
+#: src/commands.c:167
+msgid "Confirm local removal of the saved credential."
+msgstr ""
+
+#: src/commands.c:326
+msgid "Remove a saved GitHub credential."
+msgstr ""
+
+#: src/commands.c:327
+msgid "Remove the selected GitHub credential from the desktop keyring."
+msgstr ""
+
+#: src/auth.c:226
+#, c-format
+msgid "Removed the local GitHub credential for %s."
+msgstr ""

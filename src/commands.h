@@ -31,6 +31,8 @@ typedef enum {
   CLI_COMMAND_NETWORK_CONNECT_SFTP,
   CLI_COMMAND_NETWORK_DISCONNECT,
   CLI_COMMAND_AUTH_GITHUB_REPOS,
+  CLI_COMMAND_AUTH_GITHUB_SIGN_IN,
+  CLI_COMMAND_AUTH_GITHUB_REMOVE,
   CLI_COMMAND_NOTIFY_SEND,
   CLI_COMMAND_NOTIFY_CLOSE,
   CLI_COMMAND_APPEARANCE_PREVIEW,
@@ -91,7 +93,10 @@ int cli_run_notifications(cli_command_action action, int argc, char *const argv[
                           cli_output_format format);
 int cli_run_widget_switch(const char *state, bool editing, cli_output_format format);
 #if defined(PLAINROOT_CLI_AUTH_ENABLED)
-int cli_run_auth_github_repos(const char *profile, cli_output_format format);
+int cli_run_auth_github_repos(const char *profile, bool oauth, cli_output_format format);
+int cli_run_auth_github_remove(const char *profile, bool oauth, cli_output_format format);
+int cli_run_auth_github_sign_in(const char *profile, const char *client_id,
+                               cli_output_format format);
 #endif
 #if defined(PLAINROOT_CLI_APPEARANCE_ENABLED)
 int cli_run_appearance(plainroot_settings_client *client,

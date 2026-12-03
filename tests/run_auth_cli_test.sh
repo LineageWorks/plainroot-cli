@@ -10,6 +10,8 @@ names=$("$cli" auth github repos fixture)
 [[ "$names" == $'fixture/alpha\nfixture/beta' ]]
 json=$("$cli" --json auth github repos fixture)
 [[ "$json" == '{"schema_version":1,"repositories":["fixture/alpha","fixture/beta"]}' ]]
+oauth=$("$cli" --json auth github repos --oauth fixture)
+[[ "$oauth" == "$json" ]]
 
 export PLAINROOT_CLI_AUTH_SCENARIO=locked
 status=0

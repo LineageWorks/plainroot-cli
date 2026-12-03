@@ -1184,3 +1184,74 @@ msgstr "GitHub דחתה את הגישה לפרופיל שנבחר."
 #: src/auth.c:65
 msgid "Could not list GitHub repositories."
 msgstr "לא ניתן להציג את רשימת מאגרי GitHub."
+
+#: src/commands.c:160
+msgid "Public client ID of a GitHub App."
+msgstr "מזהה הלקוח הציבורי של GitHub App."
+
+#: src/commands.c:163
+msgid "Use a GitHub device sign-in profile."
+msgstr "שימוש בפרופיל GitHub שנכנס באמצעות קוד מכשיר."
+
+#: src/commands.c:318
+msgid "Sign in to GitHub using a device code."
+msgstr "כניסה ל־GitHub באמצעות קוד מכשיר."
+
+#: src/commands.c:319
+msgid "Verify a GitHub account and save its authorization in the desktop keyring."
+msgstr "אימות חשבון GitHub ושמירת ההרשאה במחזיק המפתחות של שולחן העבודה."
+
+#: src/auth.c:65
+msgid "Sign in to GitHub again for this profile."
+msgstr "יש להיכנס שוב ל־GitHub עבור הפרופיל הזה."
+
+#: src/auth.c:68
+msgid "Another operation is using this GitHub profile. Try again."
+msgstr "פעולה אחרת משתמשת בפרופיל GitHub הזה. יש לנסות שוב."
+
+#: src/auth.c:126
+msgid "GitHub sign-in was denied."
+msgstr "הכניסה ל־GitHub נדחתה."
+
+#: src/auth.c:129
+msgid "The GitHub sign-in code expired. Start sign-in again."
+msgstr "תוקף קוד הכניסה ל־GitHub פג. יש להתחיל את הכניסה שוב."
+
+#: src/auth.c:132
+msgid "The saved profile belongs to a different GitHub account or app."
+msgstr "הפרופיל השמור שייך לחשבון GitHub או ליישום אחר."
+
+#: src/auth.c:141
+msgid "Could not complete GitHub sign-in."
+msgstr "לא ניתן להשלים את הכניסה ל־GitHub."
+
+#: src/auth.c:156
+msgid "The GitHub App client ID is invalid."
+msgstr "מזהה הלקוח של GitHub App אינו תקין."
+
+#: src/auth.c:162
+#, c-format
+msgid "Open %s in your browser and enter the code %s."
+msgstr "יש לפתוח את %s בדפדפן ולהזין את הקוד %s."
+
+#: src/auth.c:200
+#, c-format
+msgid "Saved the GitHub profile %s for %s."
+msgstr "פרופיל GitHub %s נשמר עבור %s."
+
+#: src/commands.c:167
+msgid "Confirm local removal of the saved credential."
+msgstr "אישור הסרה מקומית של פרטי הגישה השמורים."
+
+#: src/commands.c:326
+msgid "Remove a saved GitHub credential."
+msgstr "הסרת פרטי גישה שמורים ל־GitHub."
+
+#: src/commands.c:327
+msgid "Remove the selected GitHub credential from the desktop keyring."
+msgstr "הסרת פרטי הגישה שנבחרו ל־GitHub ממחזיק המפתחות של שולחן העבודה."
+
+#: src/auth.c:226
+#, c-format
+msgid "Removed the local GitHub credential for %s."
+msgstr "פרטי הגישה המקומיים ל־GitHub עבור %s הוסרו."

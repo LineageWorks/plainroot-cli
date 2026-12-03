@@ -286,3 +286,19 @@ plainroot-ctl --json auth github repos default
 The command requests a typed read-only operation through Plainroot Auth and
 reports a locked, unavailable, or missing credential separately. Its output
 contains only repository names.
+
+To enroll an OAuth profile with a GitHub App that has device flow enabled,
+supply its public client ID and follow the browser instructions. Then select
+the OAuth profile explicitly when listing repositories.
+
+```sh
+plainroot-ctl auth github sign-in work PUBLIC_GITHUB_APP_CLIENT_ID
+plainroot-ctl --json auth github repos work --oauth
+```
+
+The command stores the refresh grant in the desktop keyring. If a refresh
+outcome cannot be recovered, sign in again using the same profile name.
+
+Use `plainroot-ctl auth github remove work --oauth --yes` to remove the local
+OAuth profile. For provider-side revocation, remove the authorization from your
+GitHub account settings.
