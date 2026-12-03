@@ -151,6 +151,12 @@ static const cli_option_metadata appearance_apply_options[] = {
      "OUTPUT", "output-name", NULL, 0, false},
 };
 
+#if defined(PLAINROOT_CLI_AUTH_ENABLED)
+static const cli_argument_metadata auth_profile_arguments[] = {
+    {"PROFILE", "profile", CLI_N("Saved GitHub credential profile."), NULL, 0, true},
+};
+#endif
+
 static const cli_argument_metadata notification_send_arguments[] = {
     {"SUMMARY", "string", CLI_N("Notification summary."), NULL, 0, true},
     {"BODY", "string", CLI_N("Optional notification body."), NULL, 0, false},
@@ -296,6 +302,12 @@ static const cli_command commands[] = {
      network_mount_id_argument, 1, network_disconnect_options,
      sizeof(network_disconnect_options) / sizeof(network_disconnect_options[0]),
      CLI_COMMAND_NETWORK_DISCONNECT},
+#if defined(PLAINROOT_CLI_AUTH_ENABLED)
+    {"auth github repos", "plainroot-ctl [--json] auth github repos PROFILE",
+     CLI_N("List recently updated GitHub repositories."),
+     CLI_N("Show up to 30 repositories visible to the saved GitHub profile."),
+     auth_profile_arguments, 1, NULL, 0, CLI_COMMAND_AUTH_GITHUB_REPOS},
+#endif
     {"notify send", "plainroot-ctl [--json] notify send [OPTIONS] SUMMARY [BODY]",
      CLI_N("Send a desktop notification."),
      CLI_N("Send a message through the session notification service."),
@@ -656,6 +668,12 @@ int cli_execute_command(plainroot_settings_client *client,
     case CLI_COMMAND_NETWORK_CONNECT_SFTP:
     case CLI_COMMAND_NETWORK_DISCONNECT:
       return cli_run_network(command->action, argc, argv, format);
+    case CLI_COMMAND_AUTH_GITHUB_REPOS:
+#if defined(PLAINROOT_CLI_AUTH_ENABLED)
+      return cli_run_auth_github_repos(argv[0], format);
+#else
+      return CLI_EXIT_USAGE;
+#endif
     case CLI_COMMAND_NOTIFY_SEND:
     case CLI_COMMAND_NOTIFY_CLOSE:
       return cli_run_notifications(command->action, argc, argv, format);

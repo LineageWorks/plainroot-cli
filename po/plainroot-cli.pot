@@ -1128,3 +1128,43 @@ msgstr ""
 
 msgid "The notification request failed."
 msgstr ""
+
+#: src/commands.c:156
+msgid "Saved GitHub credential profile."
+msgstr ""
+
+#: src/commands.c:307
+msgid "List recently updated GitHub repositories."
+msgstr ""
+
+#: src/commands.c:308
+msgid "Show up to 30 repositories visible to the saved GitHub profile."
+msgstr ""
+
+#: src/auth.c:47
+msgid "The GitHub profile name is invalid."
+msgstr ""
+
+#: src/auth.c:50
+msgid "The GitHub profile has no saved credential."
+msgstr ""
+
+#: src/auth.c:53
+msgid "Unlock the desktop keyring and try again."
+msgstr ""
+
+#: src/auth.c:56
+msgid "The desktop keyring is unavailable."
+msgstr ""
+
+#: src/auth.c:59
+msgid "More than one credential matches the GitHub profile."
+msgstr ""
+
+#: src/auth.c:63
+msgid "GitHub denied access for the selected profile."
+msgstr ""
+
+#: src/auth.c:65
+msgid "Could not list GitHub repositories."
+msgstr ""

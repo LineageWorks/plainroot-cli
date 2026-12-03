@@ -1165,3 +1165,43 @@ msgstr "Служба уведомлений недоступна."
 
 msgid "The notification request failed."
 msgstr "Не удалось выполнить запрос уведомления."
+
+#: src/commands.c:156
+msgid "Saved GitHub credential profile."
+msgstr "Сохранённый профиль доступа к GitHub."
+
+#: src/commands.c:307
+msgid "List recently updated GitHub repositories."
+msgstr "Показать недавно обновлённые репозитории GitHub."
+
+#: src/commands.c:308
+msgid "Show up to 30 repositories visible to the saved GitHub profile."
+msgstr "Показать до 30 репозиториев, доступных сохранённому профилю GitHub."
+
+#: src/auth.c:47
+msgid "The GitHub profile name is invalid."
+msgstr "Недопустимое имя профиля GitHub."
+
+#: src/auth.c:50
+msgid "The GitHub profile has no saved credential."
+msgstr "Для профиля GitHub не сохранены учётные данные."
+
+#: src/auth.c:53
+msgid "Unlock the desktop keyring and try again."
+msgstr "Разблокируйте связку ключей рабочего стола и повторите попытку."
+
+#: src/auth.c:56
+msgid "The desktop keyring is unavailable."
+msgstr "Связка ключей рабочего стола недоступна."
+
+#: src/auth.c:59
+msgid "More than one credential matches the GitHub profile."
+msgstr "Профилю GitHub соответствует несколько записей с учётными данными."
+
+#: src/auth.c:63
+msgid "GitHub denied access for the selected profile."
+msgstr "GitHub отказал в доступе для выбранного профиля."
+
+#: src/auth.c:65
+msgid "Could not list GitHub repositories."
+msgstr "Не удалось получить список репозиториев GitHub."

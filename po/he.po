@@ -1144,3 +1144,43 @@ msgstr "שירות ההתראות אינו זמין."
 
 msgid "The notification request failed."
 msgstr "בקשת ההתראה נכשלה."
+
+#: src/commands.c:156
+msgid "Saved GitHub credential profile."
+msgstr "פרופיל גישה שמור ל־GitHub."
+
+#: src/commands.c:307
+msgid "List recently updated GitHub repositories."
+msgstr "הצגת מאגרי GitHub שעודכנו לאחרונה."
+
+#: src/commands.c:308
+msgid "Show up to 30 repositories visible to the saved GitHub profile."
+msgstr "הצגת עד 30 מאגרים שפרופיל GitHub השמור יכול לגשת אליהם."
+
+#: src/auth.c:47
+msgid "The GitHub profile name is invalid."
+msgstr "שם פרופיל GitHub אינו תקין."
+
+#: src/auth.c:50
+msgid "The GitHub profile has no saved credential."
+msgstr "לא נשמרו פרטי גישה לפרופיל GitHub."
+
+#: src/auth.c:53
+msgid "Unlock the desktop keyring and try again."
+msgstr "יש לשחרר את נעילת מחזיק המפתחות של שולחן העבודה ולנסות שוב."
+
+#: src/auth.c:56
+msgid "The desktop keyring is unavailable."
+msgstr "מחזיק המפתחות של שולחן העבודה אינו זמין."
+
+#: src/auth.c:59
+msgid "More than one credential matches the GitHub profile."
+msgstr "לפרופיל GitHub תואמות כמה רשומות של פרטי גישה."
+
+#: src/auth.c:63
+msgid "GitHub denied access for the selected profile."
+msgstr "GitHub דחתה את הגישה לפרופיל שנבחר."
+
+#: src/auth.c:65
+msgid "Could not list GitHub repositories."
+msgstr "לא ניתן להציג את רשימת מאגרי GitHub."

@@ -272,3 +272,17 @@ for the JSON contract and Appearance integration.
 
 Copyright © 2026 Alexei Nasra. This project is licensed under the GNU General
 Public License, version 3 or any later version. See [LICENSE](LICENSE).
+
+## GitHub repositories
+
+With `-Dauth_cli=enabled`, list the 30 most recently updated repositories
+visible to a GitHub PAT profile already saved in the desktop keyring.
+
+```sh
+plainroot-ctl auth github repos default
+plainroot-ctl --json auth github repos default
+```
+
+The command requests a typed read-only operation through Plainroot Auth and
+reports a locked, unavailable, or missing credential separately. Its output
+contains only repository names.

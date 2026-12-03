@@ -1143,3 +1143,43 @@ msgstr "خدمة الإشعارات غير متاحة."
 
 msgid "The notification request failed."
 msgstr "فشل طلب الإشعار."
+
+#: src/commands.c:156
+msgid "Saved GitHub credential profile."
+msgstr "ملف اعتماد GitHub محفوظ."
+
+#: src/commands.c:307
+msgid "List recently updated GitHub repositories."
+msgstr "اعرض مستودعات GitHub التي حُدِّثت مؤخرًا."
+
+#: src/commands.c:308
+msgid "Show up to 30 repositories visible to the saved GitHub profile."
+msgstr "اعرض ما يصل إلى 30 مستودعًا يمكن لملف GitHub المحفوظ الوصول إليها."
+
+#: src/auth.c:47
+msgid "The GitHub profile name is invalid."
+msgstr "اسم ملف GitHub غير صالح."
+
+#: src/auth.c:50
+msgid "The GitHub profile has no saved credential."
+msgstr "لا توجد بيانات اعتماد محفوظة لملف GitHub."
+
+#: src/auth.c:53
+msgid "Unlock the desktop keyring and try again."
+msgstr "افتح قفل حلقة مفاتيح سطح المكتب وحاول مرة أخرى."
+
+#: src/auth.c:56
+msgid "The desktop keyring is unavailable."
+msgstr "حلقة مفاتيح سطح المكتب غير متاحة."
+
+#: src/auth.c:59
+msgid "More than one credential matches the GitHub profile."
+msgstr "تطابق أكثر من مجموعة بيانات اعتماد ملف GitHub."
+
+#: src/auth.c:63
+msgid "GitHub denied access for the selected profile."
+msgstr "رفض GitHub وصول الملف المحدد."
+
+#: src/auth.c:65
+msgid "Could not list GitHub repositories."
+msgstr "تعذّر عرض قائمة مستودعات GitHub."

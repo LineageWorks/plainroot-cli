@@ -28,6 +28,11 @@ image_dep = dependency('plainroot-image', version: '>= 0.1.0',
                        required: appearance_cli)
 appearance_cli_enabled = appearance_operations_dep.found() and image_dep.found()
 
+auth_cli = get_option('auth_cli')
+auth_dep = dependency('plainroot-auth', version: '>= 0.2.0', required: auth_cli)
+auth_json_dep = dependency('jansson', required: auth_cli)
+auth_cli_enabled = auth_dep.found() and auth_json_dep.found()
+
 subdir('po')
 
 cli_sources = [
@@ -54,6 +59,12 @@ if appearance_cli_enabled
   ]
   cli_dependencies += [appearance_operations_dep, image_dep]
   cli_c_args += ['-DPLAINROOT_CLI_APPEARANCE_ENABLED=1']
+endif
+
+if auth_cli_enabled
+  cli_sources += ['src/auth.c']
+  cli_dependencies += [auth_dep, auth_json_dep]
+  cli_c_args += ['-DPLAINROOT_CLI_AUTH_ENABLED=1']
 endif
 
 plainroot_ctl = executable(
@@ -93,3 +104,15 @@ test(
          network_cli_tests, plainroot_ctl],
   timeout: 15,
 )
+
+if auth_cli_enabled
+  auth_fixture = shared_module('plainroot-cli-auth-fixture', 'tests/auth_fixture.c',
+    dependencies: [auth_dep],
+    build_by_default: get_option('build_tests'),
+  )
+  test('Auth CLI lists repositories through the typed provider operation',
+    find_program('bash'),
+    args: [files('tests/run_auth_cli_test.sh'), auth_fixture, plainroot_ctl],
+    timeout: 10,
+  )
+endif
