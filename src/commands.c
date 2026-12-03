@@ -318,6 +318,10 @@ static const cli_command commands[] = {
      CLI_N("List recently updated GitHub repositories."),
      CLI_N("Show up to 30 repositories visible to the saved GitHub profile."),
      auth_profile_arguments, 1, auth_repository_options, 1, CLI_COMMAND_AUTH_GITHUB_REPOS},
+    {"auth github status", "plainroot-ctl [--json] auth github status PROFILE [--oauth]",
+     CLI_N("Inspect a saved GitHub profile."),
+     CLI_N("Read the credential state and any verified account ID from the local keyring."),
+     auth_profile_arguments, 1, auth_repository_options, 1, CLI_COMMAND_AUTH_GITHUB_STATUS},
     {"auth github sign-in", "plainroot-ctl [--json] auth github sign-in PROFILE CLIENT_ID",
      CLI_N("Sign in to GitHub using a device code."),
      CLI_N("Verify a GitHub account and save its authorization in the desktop keyring."),
@@ -690,6 +694,7 @@ int cli_execute_command(plainroot_settings_client *client,
     case CLI_COMMAND_AUTH_GITHUB_REPOS:
     case CLI_COMMAND_AUTH_GITHUB_SIGN_IN:
     case CLI_COMMAND_AUTH_GITHUB_REMOVE:
+    case CLI_COMMAND_AUTH_GITHUB_STATUS:
 #if defined(PLAINROOT_CLI_AUTH_ENABLED)
       if (command->action == CLI_COMMAND_AUTH_GITHUB_SIGN_IN)
         return cli_run_auth_github_sign_in(argv[0], argv[1], format);
@@ -703,6 +708,8 @@ int cli_execute_command(plainroot_settings_client *client,
         if (profile == NULL) return CLI_EXIT_USAGE;
         if (command->action == CLI_COMMAND_AUTH_GITHUB_REMOVE)
           return cli_run_auth_github_remove(profile, oauth, format);
+        if (command->action == CLI_COMMAND_AUTH_GITHUB_STATUS)
+          return cli_run_auth_github_status(profile, oauth, format);
         return cli_run_auth_github_repos(profile, oauth, format);
       }
 #else

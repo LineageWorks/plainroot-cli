@@ -1255,3 +1255,25 @@ msgstr "הסרת פרטי הגישה שנבחרו ל־GitHub ממחזיק המפ
 #, c-format
 msgid "Removed the local GitHub credential for %s."
 msgstr "פרטי הגישה המקומיים ל־GitHub עבור %s הוסרו."
+
+#: src/commands.c:322
+msgid "Inspect a saved GitHub profile."
+msgstr "בדיקת פרופיל GitHub שמור."
+
+#: src/commands.c:323
+msgid "Read the credential state and any verified account ID from the local keyring."
+msgstr "קריאת מצב פרטי הגישה ומזהה החשבון המאומת, אם קיים, ממחזיק המפתחות המקומי."
+
+#: src/auth.c:100
+msgid "Could not inspect the GitHub profile."
+msgstr "לא ניתן לבדוק את פרופיל GitHub."
+
+#: src/auth.c:118
+#, c-format
+msgid "GitHub profile %s has a credential in the desktop keyring."
+msgstr "פרטי הגישה לפרופיל GitHub %s שמורים במחזיק המפתחות של שולחן העבודה."
+
+#: src/auth.c:123
+#, c-format
+msgid "Verified GitHub account ID %s."
+msgstr "מזהה חשבון GitHub המאומת הוא %s."

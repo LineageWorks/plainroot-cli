@@ -1276,3 +1276,25 @@ msgstr "Удалить выбранные учётные данные GitHub и�
 #, c-format
 msgid "Removed the local GitHub credential for %s."
 msgstr "Локальные учётные данные GitHub для %s удалены."
+
+#: src/commands.c:322
+msgid "Inspect a saved GitHub profile."
+msgstr "Проверить сохранённый профиль GitHub."
+
+#: src/commands.c:323
+msgid "Read the credential state and any verified account ID from the local keyring."
+msgstr "Прочитать из локальной связки ключей состояние учётных данных и подтверждённый идентификатор аккаунта, если он известен."
+
+#: src/auth.c:100
+msgid "Could not inspect the GitHub profile."
+msgstr "Не удалось проверить профиль GitHub."
+
+#: src/auth.c:118
+#, c-format
+msgid "GitHub profile %s has a credential in the desktop keyring."
+msgstr "В связке ключей рабочего стола сохранены учётные данные для профиля GitHub %s."
+
+#: src/auth.c:123
+#, c-format
+msgid "Verified GitHub account ID %s."
+msgstr "Подтверждённый идентификатор аккаунта GitHub: %s."

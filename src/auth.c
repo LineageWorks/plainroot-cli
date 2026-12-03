@@ -7,6 +7,7 @@
 #include <jansson.h>
 
 #include <errno.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -73,6 +74,58 @@ static int report_failure(cli_output_format format, plainroot_auth_result_v1 res
       return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_repositories_failed",
                              CLI_TR("Could not list GitHub repositories."));
   }
+}
+
+int cli_run_auth_github_status(const char *name, bool oauth, cli_output_format format) {
+  plainroot_auth_profile *profile = NULL;
+  plainroot_auth_result_v1 result = plainroot_auth_profile_open_v1(
+      oauth ? PLAINROOT_AUTH_GITHUB_OAUTH_DEVICE : PLAINROOT_AUTH_GITHUB_PAT,
+      name, strlen(name), &profile);
+  if (result != PLAINROOT_AUTH_OK) return report_failure(format, result, 0);
+
+  plainroot_auth_profile_view_v1 view = {.struct_size = sizeof(view)};
+  result = plainroot_auth_profile_get_view_v1(profile, NULL, &view);
+  plainroot_auth_profile_destroy_v1(profile);
+  switch (result) {
+    case PLAINROOT_AUTH_OK:
+      break;
+    case PLAINROOT_AUTH_MISSING:
+    case PLAINROOT_AUTH_LOCKED:
+    case PLAINROOT_AUTH_STORE_UNAVAILABLE:
+    case PLAINROOT_AUTH_AMBIGUOUS:
+    case PLAINROOT_AUTH_PROFILE_BUSY:
+    case PLAINROOT_AUTH_REAUTHORIZATION_REQUIRED:
+      return report_failure(format, result, 0);
+    default:
+      return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_profile_status_failed",
+                             CLI_TR("Could not inspect the GitHub profile."));
+  }
+
+  if (format == CLI_OUTPUT_JSON) {
+    fputs("{\"schema_version\":1,\"profile\":", stdout);
+    cli_write_json_string(stdout, view.name);
+    fputs(",\"method\":", stdout);
+    cli_write_json_string(stdout, oauth ? "oauth-device" : "personal-access-token");
+    fputs(",\"resource_origin\":", stdout);
+    cli_write_json_string(stdout, view.resource_origin);
+    fputs(",\"verified_account_id\":", stdout);
+    if (view.verified_account_id != 0) printf("%" PRIu64, view.verified_account_id);
+    else fputs("null", stdout);
+    fputs(",\"refresh_expires_unix_seconds\":", stdout);
+    if (view.refresh_expires_unix_seconds > 0) printf("%" PRId64, view.refresh_expires_unix_seconds);
+    else fputs("null", stdout);
+    puts("}");
+  } else {
+    printf(CLI_TR("GitHub profile %s has a credential in the desktop keyring."), view.name);
+    putchar('\n');
+    if (view.verified_account_id != 0) {
+      char account[24];
+      snprintf(account, sizeof(account), "%" PRIu64, view.verified_account_id);
+      printf(CLI_TR("Verified GitHub account ID %s."), account);
+      putchar('\n');
+    }
+  }
+  return CLI_EXIT_OK;
 }
 
 int cli_run_auth_github_repos(const char *name, bool oauth, cli_output_format format) {

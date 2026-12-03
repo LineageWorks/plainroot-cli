@@ -1254,3 +1254,25 @@ msgstr "أزل بيانات اعتماد GitHub المحددة من حلقة م�
 #, c-format
 msgid "Removed the local GitHub credential for %s."
 msgstr "أُزيلت بيانات اعتماد GitHub المحلية للملف %s."
+
+#: src/commands.c:322
+msgid "Inspect a saved GitHub profile."
+msgstr "افحص ملف GitHub المحفوظ."
+
+#: src/commands.c:323
+msgid "Read the credential state and any verified account ID from the local keyring."
+msgstr "اقرأ حالة بيانات الاعتماد ومعرّف الحساب المتحقق منه، إن وجد، من حلقة المفاتيح المحلية."
+
+#: src/auth.c:100
+msgid "Could not inspect the GitHub profile."
+msgstr "تعذّر فحص ملف GitHub."
+
+#: src/auth.c:118
+#, c-format
+msgid "GitHub profile %s has a credential in the desktop keyring."
+msgstr "يحتوي ملف GitHub %s على بيانات اعتماد في حلقة مفاتيح سطح المكتب."
+
+#: src/auth.c:123
+#, c-format
+msgid "Verified GitHub account ID %s."
+msgstr "معرّف حساب GitHub المتحقق منه هو %s."

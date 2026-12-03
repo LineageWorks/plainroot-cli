@@ -13,6 +13,9 @@ json=$("$cli" --json auth github repos fixture)
 oauth=$("$cli" --json auth github repos --oauth fixture)
 [[ "$oauth" == "$json" ]]
 
+profile=$("$cli" --json auth github status fixture --oauth)
+[[ "$profile" == '{"schema_version":1,"profile":"fixture","method":"oauth-device","resource_origin":"https://api.github.com","verified_account_id":12345,"refresh_expires_unix_seconds":1999999999}' ]]
+
 export PLAINROOT_CLI_AUTH_SCENARIO=locked
 status=0
 locked=$("$cli" --json auth github repos fixture 2>&1) || status=$?

@@ -1289,3 +1289,25 @@ msgstr "Die ausgewählten GitHub-Zugangsdaten aus dem Schlüsselbund entfernen."
 #, c-format
 msgid "Removed the local GitHub credential for %s."
 msgstr "Die lokalen GitHub-Zugangsdaten für %s wurden entfernt."
+
+#: src/commands.c:322
+msgid "Inspect a saved GitHub profile."
+msgstr "Ein gespeichertes GitHub-Profil prüfen."
+
+#: src/commands.c:323
+msgid "Read the credential state and any verified account ID from the local keyring."
+msgstr "Den Anmeldestatus und eine gegebenenfalls bestätigte Konto-ID aus dem lokalen Schlüsselbund lesen."
+
+#: src/auth.c:100
+msgid "Could not inspect the GitHub profile."
+msgstr "Das GitHub-Profil konnte nicht geprüft werden."
+
+#: src/auth.c:118
+#, c-format
+msgid "GitHub profile %s has a credential in the desktop keyring."
+msgstr "Die Zugangsdaten für GitHub-Profil %s sind im Schlüsselbund hinterlegt."
+
+#: src/auth.c:123
+#, c-format
+msgid "Verified GitHub account ID %s."
+msgstr "Bestätigte GitHub-Konto-ID %s."

@@ -24,3 +24,18 @@ plainroot_auth_result_v1 plainroot_auth_provider_request_v1(
       sizeof(event), PLAINROOT_AUTH_PROVIDER_COMPLETE, 200, 0, json, strlen(json)};
   return callback(&event, user_data) ? PLAINROOT_AUTH_OK : PLAINROOT_AUTH_CANCELLED;
 }
+
+plainroot_auth_result_v1 plainroot_auth_profile_get_view_v1(
+    const plainroot_auth_profile *profile, plainroot_auth_operation *operation,
+    plainroot_auth_profile_view_v1 *out_view) {
+  (void)operation;
+  if (profile == NULL || out_view == NULL || out_view->struct_size < sizeof(*out_view))
+    return PLAINROOT_AUTH_INVALID_ARGUMENT;
+  const char *scenario = getenv("PLAINROOT_CLI_AUTH_SCENARIO");
+  if (scenario != NULL && strcmp(scenario, "locked") == 0) return PLAINROOT_AUTH_LOCKED;
+  strcpy(out_view->name, "fixture");
+  strcpy(out_view->resource_origin, "https://api.github.com");
+  out_view->verified_account_id = 12345;
+  out_view->refresh_expires_unix_seconds = 1999999999;
+  return PLAINROOT_AUTH_OK;
+}

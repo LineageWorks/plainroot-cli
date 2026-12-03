@@ -293,10 +293,13 @@ the OAuth profile explicitly when listing repositories.
 
 ```sh
 plainroot-ctl auth github sign-in work PUBLIC_GITHUB_APP_CLIENT_ID
+plainroot-ctl --json auth github status work --oauth
 plainroot-ctl --json auth github repos work --oauth
 ```
 
-The command stores the refresh grant in the desktop keyring. If a refresh
+The command stores the refresh grant in the desktop keyring. The status
+command reads the saved profile locally, including its verified account ID
+and refresh expiry. Provider access is checked when running a provider operation. If a refresh
 outcome cannot be recovered, sign in again using the same profile name.
 
 Use `plainroot-ctl auth github remove work --oauth --yes` to remove the local
