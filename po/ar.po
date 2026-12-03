@@ -1276,3 +1276,11 @@ msgstr "يحتوي ملف GitHub %s على بيانات اعتماد في حلق
 #, c-format
 msgid "Verified GitHub account ID %s."
 msgstr "معرّف حساب GitHub المتحقق منه هو %s."
+
+#: src/auth.c:60
+msgid "The desktop keyring needs confirmation."
+msgstr "تتطلب حلقة مفاتيح سطح المكتب تأكيدًا."
+
+#: src/auth.c:63
+msgid "The operation was canceled."
+msgstr "أُلغيت العملية."

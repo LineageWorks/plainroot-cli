@@ -1261,3 +1261,11 @@ msgstr ""
 #, c-format
 msgid "Verified GitHub account ID %s."
 msgstr ""
+
+#: src/auth.c:60
+msgid "The desktop keyring needs confirmation."
+msgstr ""
+
+#: src/auth.c:63
+msgid "The operation was canceled."
+msgstr ""

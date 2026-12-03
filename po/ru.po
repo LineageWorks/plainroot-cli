@@ -1298,3 +1298,11 @@ msgstr "В связке ключей рабочего стола сохране�
 #, c-format
 msgid "Verified GitHub account ID %s."
 msgstr "Подтверждённый идентификатор аккаунта GitHub: %s."
+
+#: src/auth.c:60
+msgid "The desktop keyring needs confirmation."
+msgstr "В связке ключей рабочего стола требуется подтверждение."
+
+#: src/auth.c:63
+msgid "The operation was canceled."
+msgstr "Операция отменена."

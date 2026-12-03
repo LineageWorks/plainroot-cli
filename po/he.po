@@ -1277,3 +1277,11 @@ msgstr "פרטי הגישה לפרופיל GitHub %s שמורים במחזיק �
 #, c-format
 msgid "Verified GitHub account ID %s."
 msgstr "מזהה חשבון GitHub המאומת הוא %s."
+
+#: src/auth.c:60
+msgid "The desktop keyring needs confirmation."
+msgstr "מחזיק המפתחות של שולחן העבודה דורש אישור."
+
+#: src/auth.c:63
+msgid "The operation was canceled."
+msgstr "הפעולה בוטלה."

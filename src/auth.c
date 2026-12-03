@@ -55,6 +55,12 @@ static int report_failure(cli_output_format format, plainroot_auth_result_v1 res
     case PLAINROOT_AUTH_LOCKED:
       return cli_print_error(format, CLI_EXIT_SERVICE_UNAVAILABLE, "keyring_locked",
                              CLI_TR("Unlock the desktop keyring and try again."));
+    case PLAINROOT_AUTH_INTERACTION_REQUIRED:
+      return cli_print_error(format, CLI_EXIT_SERVICE_UNAVAILABLE, "keyring_interaction_required",
+                             CLI_TR("The desktop keyring needs confirmation."));
+    case PLAINROOT_AUTH_CANCELLED:
+      return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "operation_cancelled",
+                             CLI_TR("The operation was canceled."));
     case PLAINROOT_AUTH_STORE_UNAVAILABLE:
       return cli_print_error(format, CLI_EXIT_SERVICE_UNAVAILABLE, "keyring_unavailable",
                              CLI_TR("The desktop keyring is unavailable."));
@@ -91,6 +97,8 @@ int cli_run_auth_github_status(const char *name, bool oauth, cli_output_format f
       break;
     case PLAINROOT_AUTH_MISSING:
     case PLAINROOT_AUTH_LOCKED:
+    case PLAINROOT_AUTH_INTERACTION_REQUIRED:
+    case PLAINROOT_AUTH_CANCELLED:
     case PLAINROOT_AUTH_STORE_UNAVAILABLE:
     case PLAINROOT_AUTH_AMBIGUOUS:
     case PLAINROOT_AUTH_PROFILE_BUSY:
@@ -184,6 +192,8 @@ static int report_sign_in_failure(cli_output_format format, plainroot_auth_resul
       return cli_print_error(format, CLI_EXIT_OPERATION_FAILED, "github_account_mismatch",
                              CLI_TR("The saved profile belongs to a different GitHub account or app."));
     case PLAINROOT_AUTH_LOCKED:
+    case PLAINROOT_AUTH_INTERACTION_REQUIRED:
+    case PLAINROOT_AUTH_CANCELLED:
     case PLAINROOT_AUTH_STORE_UNAVAILABLE:
     case PLAINROOT_AUTH_AMBIGUOUS:
     case PLAINROOT_AUTH_PROFILE_BUSY:
@@ -232,12 +242,16 @@ int cli_run_auth_github_sign_in(const char *name, const char *client_id, cli_out
 
   if (result == PLAINROOT_AUTH_OK) {
     result = plainroot_auth_github_device_get_view_v1(device, &view);
-    if (result == PLAINROOT_AUTH_OK)
-      result = plainroot_auth_github_device_save_v1(device, profile, NULL);
-    if (result == PLAINROOT_AUTH_LOCKED) {
-      result = plainroot_auth_profile_unlock_v1(profile, NULL);
-      if (result == PLAINROOT_AUTH_OK)
-        result = plainroot_auth_github_device_save_v1(device, profile, NULL);
+    if (result == PLAINROOT_AUTH_OK) {
+      plainroot_auth_operation *operation = plainroot_auth_operation_create_interactive_v1();
+      result = operation ? plainroot_auth_github_device_save_v1(device, profile, operation)
+                         : PLAINROOT_AUTH_OUT_OF_MEMORY;
+      if (result == PLAINROOT_AUTH_LOCKED) {
+        result = plainroot_auth_profile_unlock_v1(profile, operation);
+        if (result == PLAINROOT_AUTH_OK)
+          result = plainroot_auth_github_device_save_v1(device, profile, operation);
+      }
+      plainroot_auth_operation_destroy_v1(operation);
     }
   }
   plainroot_auth_github_device_destroy_v1(device);
@@ -263,12 +277,15 @@ int cli_run_auth_github_remove(const char *name, bool oauth, cli_output_format f
   plainroot_auth_result_v1 result = plainroot_auth_profile_open_v1(
       provider, name, strlen(name), &profile);
   if (result != PLAINROOT_AUTH_OK) return report_failure(format, result, 0);
-  result = plainroot_auth_profile_remove_credential_v1(profile, NULL);
+  plainroot_auth_operation *operation = plainroot_auth_operation_create_interactive_v1();
+  result = operation ? plainroot_auth_profile_remove_credential_v1(profile, operation)
+                     : PLAINROOT_AUTH_OUT_OF_MEMORY;
   if (result == PLAINROOT_AUTH_LOCKED) {
-    result = plainroot_auth_profile_unlock_v1(profile, NULL);
+    result = plainroot_auth_profile_unlock_v1(profile, operation);
     if (result == PLAINROOT_AUTH_OK)
-      result = plainroot_auth_profile_remove_credential_v1(profile, NULL);
+      result = plainroot_auth_profile_remove_credential_v1(profile, operation);
   }
+  plainroot_auth_operation_destroy_v1(operation);
   plainroot_auth_profile_destroy_v1(profile);
   if (result != PLAINROOT_AUTH_OK) return report_failure(format, result, 0);
   if (format == CLI_OUTPUT_JSON) {

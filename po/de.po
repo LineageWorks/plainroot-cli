@@ -1311,3 +1311,11 @@ msgstr "Die Zugangsdaten für GitHub-Profil %s sind im Schlüsselbund hinterlegt
 #, c-format
 msgid "Verified GitHub account ID %s."
 msgstr "Bestätigte GitHub-Konto-ID %s."
+
+#: src/auth.c:60
+msgid "The desktop keyring needs confirmation."
+msgstr "Der Schlüsselbund benötigt eine Bestätigung."
+
+#: src/auth.c:63
+msgid "The operation was canceled."
+msgstr "Der Vorgang wurde abgebrochen."
