@@ -51,6 +51,14 @@ these three values as one snapshot. Per-output wallpaper assignments use the
 separate `wallpaper` commands; there is no command to enumerate every assigned
 output yet.
 
+The staged Appearance concurrency probe uses PyGObject and starts Settingsd
+with a disposable home and private session bus. Pass the stage's `usr`
+directory and a directory for its JSON results.
+
+```sh
+python3 -B tests/appearance_concurrency_test.py STAGED_PREFIX EVIDENCE_DIR
+```
+
 Command discovery, help, version reporting, `settings list` without `--values`,
 Appearance preview, wallpaper catalog listing, and `visualizer sources` do not
 require settingsd. The source command still requires PipeWire source discovery
