@@ -364,7 +364,7 @@ static int run_network_operation(
     plainroot_storage_network_client *client,
     plainroot_storage_network_request_kind_v1 request_kind,
     const char *host, const char *username, uint16_t port,
-    const char *remote_path, const char *mount_id,
+    const char *remote_path, plainroot_storage_bytes_v1 mount_id,
     cli_output_format format) {
   network_capture capture = {0};
   plainroot_storage_error_v1 error = {.struct_size = sizeof(error)};
@@ -375,8 +375,7 @@ static int run_network_operation(
         client, host, username, port, remote_path, &request_id, &error);
   } else {
     result = plainroot_storage_network_client_disconnect_v1(
-        client, (plainroot_storage_bytes_v1){mount_id, strlen(mount_id)},
-        &request_id, &error);
+        client, mount_id, &request_id, &error);
   }
   if (result != PLAINROOT_STORAGE_OK) {
     free(capture.request_operation_id);
@@ -556,7 +555,7 @@ int cli_run_network(cli_command_action action, int argc, char *const argv[],
     }
     exit_code = run_network_operation(
         client, PLAINROOT_STORAGE_NETWORK_REQUEST_CONNECT, host, username,
-        port, remote_path, NULL, format);
+        port, remote_path, (plainroot_storage_bytes_v1){0}, format);
   } else {
     const char *encoded_id = NULL;
     for (int index = 0; index < argc; index++) {
@@ -571,10 +570,10 @@ int cli_run_network(cli_command_action action, int argc, char *const argv[],
     } else {
       exit_code = run_network_operation(
           client, PLAINROOT_STORAGE_NETWORK_REQUEST_DISCONNECT, NULL, NULL,
-          0, NULL, mount_id, format);
+          0, NULL, (plainroot_storage_bytes_v1){mount_id, mount_id_size},
+          format);
     }
     free(mount_id);
-    (void)mount_id_size;
   }
   plainroot_storage_network_client_destroy_v1(client);
   free(capture.request_operation_id);

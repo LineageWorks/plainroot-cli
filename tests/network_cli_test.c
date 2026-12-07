@@ -307,7 +307,15 @@ static bool run_tests(const char *binary, mock_networkd *service) {
   CHECK(strstr(result.output, "\"operation\":\"disconnect\"") != NULL);
   CHECK(strstr(result.output, "\"state\":\"succeeded\"") != NULL);
   free(result.output);
+
+  char invalid_mount_id[2 * (sizeof(k_mount_id) - 1) + sizeof("00")];
+  snprintf(invalid_mount_id, sizeof(invalid_mount_id), "%s00", encoded_mount_id);
   free(encoded_mount_id);
+  result = run_cli(binary, (const char *const[]){
+      "--json", "network", "disconnect", invalid_mount_id, "--yes", NULL});
+  CHECK(result.status == 2);
+  CHECK(strstr(result.output, "\"code\":\"invalid_argument\"") != NULL);
+  free(result.output);
   pthread_mutex_lock(&service->mutex);
   const bool disconnect_ok = service->disconnect_calls == 1U;
   pthread_mutex_unlock(&service->mutex);
