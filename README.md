@@ -218,6 +218,10 @@ localized message in the standard error object. Built-in palette applications
 report `output: null`; wallpaper applications report the explicit or saved
 default output.
 
+When Appearance supplies a diagnostic for a failed export or settings
+operation, the CLI includes it in the error message. JSON retains the
+existing fields and stable error codes.
+
 `appearance wallpapers` lists images discovered in the Appearance wallpaper
 catalog. It defaults to all catalog locations. `--location system` searches
 `/usr/share/backgrounds`;

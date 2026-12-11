@@ -1,6 +1,7 @@
 #include "cli.h"
 #include "json_output.h"
 
+#include <glib.h>
 #include <stdio.h>
 
 static const char *const appearance_color_names[] = {
@@ -188,7 +189,15 @@ void cli_print_appearance_apply_result(
     const char *theme_id, const char *output_name,
     const plainroot_appearance_apply_report_v1 *report,
     const char *error_code, const char *message, const char *detail) {
-  (void)detail;
+  g_autofree char *combined_message = NULL;
+  if (!succeeded && detail != NULL && detail[0] != '\0') {
+    g_autofree char *valid_detail = g_utf8_make_valid(detail, -1);
+    if (g_strcmp0(message, valid_detail) != 0) {
+      combined_message = g_strconcat(message, "\n", valid_detail, NULL);
+      message = combined_message;
+    }
+  }
+
   FILE *stream = succeeded ? stdout : stderr;
   if (format == CLI_OUTPUT_JSON) {
     fprintf(stream, "{\"schema_version\":1,\"operation\":\"appearance.apply\",\"applied\":%s,\"theme_id\":",

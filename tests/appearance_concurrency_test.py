@@ -225,6 +225,21 @@ def exercise(prefix, root, evidence, bus, bus_address):
         assert wallpaper(TARGET) == new_state and wallpaper(OTHER) == unaffected
         print("PASS the original D-Bus snapshot and apply signatures still work", flush=True)
 
+        wezterm_export = config / "wezterm/plainroot-appearance-colors.lua"
+        wezterm_export.unlink()
+        wezterm_export.mkdir()
+        current = snapshot()
+        code, blocked = cli("blocked-export", "apply", *left)
+        assert code and blocked["error"]["code"] == "io_error", blocked
+        assert str(wezterm_export) in blocked["error"]["message"], blocked
+        assert outcomes(blocked)["terminal_theme"] == "failed", blocked
+        assert outcomes(blocked)["settings"] == "not_attempted", blocked
+        text = sp.run([prefix / "bin/plainroot-ctl", "appearance", "apply", *left],
+                      env=env, text=True, capture_output=True, timeout=30)
+        assert text.returncode and not text.stdout and str(wezterm_export) in text.stderr, text
+        assert snapshot() == current and wallpaper(OTHER) == unaffected
+        print("PASS Appearance reports the failed export path in JSON and text", flush=True)
+
 
 def main():
     if len(sys.argv) != 3:
