@@ -92,6 +92,11 @@ static int run_command(cli_output_format format, int argc, char **argv) {
 }
 
 int main(int argc, char **argv) {
+  /* Ignore a relative XDG config base before GLib caches the directory. */
+  const char *config = g_getenv("XDG_CONFIG_HOME");
+  if (config && *config && !g_path_is_absolute(config))
+    g_unsetenv("XDG_CONFIG_HOME");
+
   parsed_arguments parsed;
   cli_output_format format;
   bool help_requested;
