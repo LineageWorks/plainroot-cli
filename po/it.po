@@ -1,0 +1,1284 @@
+# Italian translations for plainroot-cli package
+# Italian translation for plainroot-cli.
+# Copyright (C) 2026 THE plainroot-cli'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the plainroot-cli package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plainroot-cli 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-19 22:24+0200\n"
+"PO-Revision-Date: 2026-12-09 11:26+0200\n"
+"Last-Translator: PlainrootDE contributors\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/main.c:29
+#, c-format
+msgid "Could not initialize localization."
+msgstr "Impossibile inizializzare la localizzazione."
+
+#: src/main.c:35
+#, c-format
+msgid "Could not load translations."
+msgstr "Impossibile caricare le traduzioni."
+
+#: src/main.c:59
+#, c-format
+msgid "Unknown or incomplete command. Use --help for usage."
+msgstr "Comando sconosciuto o incompleto. Usa --help per visualizzare la sintassi."
+
+#: src/main.c:72 src/appearance.c:85
+#, c-format
+msgid "Invalid arguments. Use --help for command usage."
+msgstr "Argomenti non validi. Usa --help per visualizzare la sintassi del comando."
+
+#: src/main.c:108
+#, c-format
+msgid "Command arguments must be valid UTF-8."
+msgstr "Gli argomenti del comando devono essere UTF-8 validi."
+
+#: src/main.c:167
+#, c-format
+msgid "Unknown command path. Use describe to list command metadata."
+msgstr "Percorso del comando sconosciuto. Usa describe per elencare i metadati dei comandi."
+
+#: src/commands.c:13
+msgid "Command path to describe."
+msgstr "Percorso del comando da descrivere."
+
+#: src/commands.c:17 src/commands.c:21
+msgid "Setting key."
+msgstr "Chiave dell'impostazione."
+
+#: src/commands.c:23
+msgid "Value to store. An empty value clears supported selections."
+msgstr "Valore da salvare. Un valore vuoto cancella le selezioni supportate."
+
+#: src/commands.c:27 src/commands.c:30 src/commands.c:36 src/commands.c:40
+msgid "Stable Wayland output name."
+msgstr "Nome stabile dell'uscita Wayland."
+
+#: src/commands.c:31
+msgid "Wallpaper image path."
+msgstr "Percorso dell'immagine di sfondo."
+
+#: src/commands.c:37
+msgid "Solid wallpaper color in #RRGGBB format."
+msgstr "Colore uniforme dello sfondo nel formato #RRGGBB."
+
+#: src/commands.c:41
+msgid "Enable or disable wallpaper brightness reactivity."
+msgstr "Attiva o disattiva la reattività della luminosità dello sfondo."
+
+#: src/commands.c:44
+msgid "Optional brightness effect gain from 0 to 10."
+msgstr "Guadagno opzionale dell'effetto di luminosità, da 0 a 10."
+
+#: src/commands.c:50
+msgid "Visualizer preference field."
+msgstr "Campo delle preferenze del visualizzatore."
+
+#: src/commands.c:53
+msgid "Field value; source accepts default, input, or output-monitor."
+msgstr "Valore del campo; l'origine accetta default, input o output-monitor."
+
+#: src/commands.c:54
+msgid "Stable PipeWire node.name for an explicit source."
+msgstr "Nome nodo PipeWire stabile per una sorgente specifica."
+
+#: src/commands.c:57
+msgid "Read the current values of the supported settings."
+msgstr "Leggi i valori correnti delle impostazioni supportate."
+
+#: src/commands.c:61
+msgid "Opaque volume ID printed by storage list."
+msgstr "ID opaco del volume mostrato da storage list."
+
+#: src/commands.c:64
+msgid "Opaque mount ID printed by storage list."
+msgstr "ID opaco del montaggio mostrato da storage list."
+
+#: src/commands.c:67
+msgid "Mount the volume read-only."
+msgstr "Monta il volume in sola lettura."
+
+#: src/commands.c:70
+msgid "Confirm the unmount operation."
+msgstr "Conferma lo smontaggio."
+
+#: src/commands.c:73
+msgid "SFTP server host name or address."
+msgstr "Nome host o indirizzo del server SFTP."
+
+#: src/commands.c:76
+msgid "Opaque network mount ID printed by network list."
+msgstr "ID opaco del montaggio di rete mostrato da network list."
+
+#: src/commands.c:79
+msgid "Remote account name; defaults to the local account."
+msgstr "Nome dell'account remoto; per impostazione predefinita viene usato l'account locale."
+
+#: src/commands.c:80
+msgid "SFTP server port (1-65535)."
+msgstr "Porta del server SFTP (1-65535)."
+
+#: src/commands.c:81
+msgid "Absolute path to mount on the server."
+msgstr "Percorso assoluto da montare sul server."
+
+#: src/commands.c:84
+msgid "Confirm disconnecting the network mount."
+msgstr "Conferma la disconnessione del montaggio di rete."
+
+#: src/commands.c:100
+msgid "Filter wallpapers by location."
+msgstr "Filtra gli sfondi per posizione."
+
+#: src/commands.c:107 src/commands.c:127
+msgid "Palette source: nord, solarized, or wallpaper."
+msgstr "Origine della palette: nord, solarized o wallpaper."
+
+#: src/commands.c:111 src/commands.c:131
+msgid "Absolute wallpaper image path; required for wallpaper source."
+msgstr "Percorso assoluto dell'immagine di sfondo; obbligatorio per l'origine wallpaper."
+
+#: src/commands.c:113 src/commands.c:133
+msgid "Generated color variant."
+msgstr "Variante cromatica generata."
+
+#: src/commands.c:117 src/commands.c:137
+msgid "Generated visual style profile."
+msgstr "Profilo di stile visivo generato."
+
+#: src/commands.c:121 src/commands.c:141
+msgid "Wallpaper color extraction strategy."
+msgstr "Strategia di estrazione dei colori dallo sfondo."
+
+#: src/commands.c:145
+msgid ""
+"Stable output name; uses the saved default for wallpaper source when omitted."
+msgstr "Nome stabile dell'uscita; se omesso per l'origine wallpaper, usa il monitor predefinito salvato."
+
+#: src/commands.c:150
+msgid "List available commands."
+msgstr "Elenca i comandi disponibili."
+
+#: src/commands.c:151
+msgid "List commands and their summaries without connecting to settingsd."
+msgstr "Elenca i comandi e i relativi riepiloghi senza connettersi a settingsd."
+
+#: src/commands.c:154
+msgid "Show command metadata."
+msgstr "Mostra i metadati del comando."
+
+#: src/commands.c:155
+msgid "Show command paths, argument types, choices, options, and descriptions."
+msgstr "Mostra percorsi dei comandi, tipi di argomento, scelte, opzioni e descrizioni."
+
+#: src/commands.c:158
+msgid "Show command help."
+msgstr "Mostra la guida del comando."
+
+#: src/commands.c:159
+msgid "Show general help or help for a command or command group."
+msgstr "Mostra la guida generale o quella di un comando o gruppo di comandi."
+
+#: src/commands.c:162
+msgid "Show the client version."
+msgstr "Mostra la versione del client."
+
+#: src/commands.c:162
+msgid "Print the plainroot-ctl version."
+msgstr "Stampa la versione di plainroot-ctl."
+
+#: src/commands.c:165
+msgid "List supported settings."
+msgstr "Elenca le impostazioni supportate."
+
+#: src/commands.c:166
+msgid "List the supported setting keys, or read their current values."
+msgstr "Elenca le chiavi delle impostazioni supportate o ne legge i valori correnti."
+
+#: src/commands.c:171
+msgid "Read a setting."
+msgstr "Leggi un'impostazione."
+
+#: src/commands.c:171
+msgid "Read one supported setting value."
+msgstr "Leggi il valore di un'impostazione supportata."
+
+#: src/commands.c:176
+msgid "Update a setting."
+msgstr "Aggiorna un'impostazione."
+
+#: src/commands.c:176
+msgid "Store one supported setting value."
+msgstr "Salva il valore di un'impostazione supportata."
+
+#: src/commands.c:181
+msgid "Read an output wallpaper."
+msgstr "Leggi lo sfondo di un'uscita."
+
+#: src/commands.c:182
+msgid "Read the saved wallpaper assignment for one output."
+msgstr "Leggi l'assegnazione dello sfondo salvata per un'uscita."
+
+#: src/commands.c:187
+msgid "Set an output wallpaper."
+msgstr "Imposta lo sfondo di un'uscita."
+
+#: src/commands.c:188
+msgid "Save an absolute wallpaper path for one output."
+msgstr "Salva il percorso assoluto dello sfondo per un'uscita."
+
+#: src/commands.c:193
+msgid "Clear an output wallpaper."
+msgstr "Cancella lo sfondo di un'uscita."
+
+#: src/commands.c:194
+msgid "Remove the saved wallpaper assignment for one output."
+msgstr "Rimuovi l'assegnazione dello sfondo salvata per un'uscita."
+
+#: src/commands.c:199
+msgid "Read a complete output wallpaper state."
+msgstr "Leggi lo stato completo dello sfondo di un'uscita."
+
+#: src/commands.c:200
+msgid "Read image or solid-color assignment and brightness reactivity."
+msgstr "Leggi l'assegnazione di un'immagine o di un colore uniforme e la reattività della luminosità."
+
+#: src/commands.c:204
+msgid "Set an output to a solid wallpaper color."
+msgstr "Imposta un colore uniforme come sfondo di un'uscita."
+
+#: src/commands.c:205
+msgid "Save a solid color while preserving brightness-reactivity settings."
+msgstr "Salva un colore uniforme mantenendo le impostazioni di reattività della luminosità."
+
+#: src/commands.c:210
+msgid "Set wallpaper brightness reactivity."
+msgstr "Imposta la reattività della luminosità dello sfondo."
+
+#: src/commands.c:211
+msgid "Enable or disable the effect and optionally set its independent gain."
+msgstr "Attiva o disattiva l'effetto e, facoltativamente, imposta il guadagno indipendente."
+
+#: src/commands.c:216
+msgid "Read visualizer overlay settings."
+msgstr "Leggi le impostazioni di sovrapposizione del visualizzatore."
+
+#: src/commands.c:217
+msgid "Read the session-global audio-reactive overlay preferences."
+msgstr "Leggi le preferenze di sovrapposizione audio reattiva per l'intera sessione."
+
+#: src/commands.c:220
+msgid "Update one visualizer overlay setting."
+msgstr "Aggiorna un'impostazione della sovrapposizione del visualizzatore."
+
+#: src/commands.c:221
+msgid "Update one preference without replacing unrelated settings."
+msgstr "Aggiorna una preferenza senza sostituire le altre impostazioni."
+
+#: src/commands.c:226
+msgid "List available audio sources."
+msgstr "Elenca le sorgenti audio disponibili."
+
+#: src/commands.c:227
+msgid "Discover PipeWire inputs and output monitors with stable node names."
+msgstr "Individua gli ingressi PipeWire e i monitor di uscita con nomi nodo stabili."
+
+#: src/commands.c:230
+msgid "List storage volumes and mounts."
+msgstr "Elenca i volumi e i montaggi di archiviazione."
+
+#: src/commands.c:231
+msgid "Show the current storage snapshot, including copyable opaque IDs."
+msgstr "Mostra lo stato corrente dell'archiviazione, inclusi gli ID opachi copiabili."
+
+#: src/commands.c:234
+msgid "Mount a local storage volume."
+msgstr "Monta un volume di archiviazione locale."
+
+#: src/commands.c:235
+msgid ""
+"Request an authorized mount through the storage service and wait for its "
+"result."
+msgstr "Richiede un montaggio autorizzato tramite il servizio di archiviazione e ne attende l'esito."
+
+#: src/commands.c:240
+msgid "Unmount a storage mount."
+msgstr "Smonta un montaggio di archiviazione."
+
+#: src/commands.c:241
+msgid "Request a normal authorized unmount; confirmation is required."
+msgstr "Richiede uno smontaggio autorizzato normale; è necessaria una conferma."
+
+#: src/commands.c:246
+msgid "List managed network mounts."
+msgstr "Elenca i montaggi di rete gestiti."
+
+#: src/commands.c:247
+msgid "Show SFTP mounts managed by the current user's Networkd service."
+msgstr "Mostra i montaggi SFTP gestiti dal servizio Networkd dell'utente corrente."
+
+#: src/commands.c:250
+msgid "Connect an SFTP location."
+msgstr "Connetti una posizione SFTP."
+
+#: src/commands.c:251
+msgid "Create a managed SSHFS mount using the current user's Networkd service."
+msgstr "Crea un montaggio SSHFS gestito tramite il servizio Networkd dell'utente corrente."
+
+#: src/commands.c:256
+msgid "Disconnect a managed network mount."
+msgstr "Disconnetti un montaggio di rete gestito."
+
+#: src/commands.c:257
+msgid ""
+"Normally unmount a network location managed by Networkd; confirmation is "
+"required."
+msgstr "Smonta normalmente una posizione di rete gestita da Networkd; è necessaria una conferma."
+
+#: src/commands.c:263
+msgid "Preview a generated appearance."
+msgstr "Anteprima di un aspetto generato."
+
+#: src/commands.c:264
+msgid "Generate a theme snapshot without applying it or contacting settingsd."
+msgstr "Genera un'istantanea del tema senza applicarla né contattare settingsd."
+
+#: src/commands.c:270
+msgid "Apply a generated appearance."
+msgstr "Applica un aspetto generato."
+
+#: src/commands.c:271
+msgid "Generate theme files and update settingsd without opening a window."
+msgstr "Genera i file del tema e aggiorna settingsd senza aprire una finestra."
+
+#: src/commands.c:277
+msgid "List available wallpapers."
+msgstr "Elenca gli sfondi disponibili."
+
+#: src/commands.c:278
+msgid "List wallpapers discovered in home or system locations."
+msgstr "Elenca gli sfondi individuati nelle posizioni home o system."
+
+#: src/commands.c:615
+#, c-format
+msgid "Appearance commands are not available in this build."
+msgstr "I comandi di Aspetto non sono disponibili in questa build."
+
+#: src/output.c:86 src/output.c:114
+#, c-format
+msgid "required"
+msgstr "obbligatorio"
+
+#: src/output.c:86 src/output.c:114
+#, c-format
+msgid "optional"
+msgstr "facoltativo"
+
+#: src/output.c:89 src/output.c:117
+#, c-format
+msgid "Choices"
+msgstr "Scelte"
+
+#: src/output.c:97
+#, c-format
+msgid "Command"
+msgstr "Comando"
+
+#: src/output.c:98 src/output.c:245
+#, c-format
+msgid "Usage"
+msgstr "Uso"
+
+#: src/output.c:99
+#, c-format
+msgid "Summary"
+msgstr "Riepilogo"
+
+#: src/output.c:100
+#, c-format
+msgid "Description"
+msgstr "Descrizione"
+
+#: src/output.c:103
+#, c-format
+msgid "Arguments"
+msgstr "Argomenti"
+
+#: src/output.c:108
+#, c-format
+msgid "Options"
+msgstr "Opzioni"
+
+#: src/output.c:178
+#, c-format
+msgid "Available commands:"
+msgstr "Comandi disponibili:"
+
+#: src/output.c:195
+#, c-format
+msgid "Command metadata:"
+msgstr "Metadati del comando:"
+
+#: src/output.c:251
+#, c-format
+msgid "Use --help after a command for details."
+msgstr "Usa --help dopo un comando per i dettagli."
+
+#: src/output.c:253
+#, c-format
+msgid "Commands:"
+msgstr "Comandi:"
+
+#: src/output.c:284
+#, c-format
+msgid "Supported settings:"
+msgstr "Impostazioni supportate:"
+
+#: src/output.c:307 src/output.c:326
+#, c-format
+msgid "%s: %s\n"
+msgstr "%s: %s\n"
+
+#: src/output.c:308 src/output.c:322 src/output.c:340
+#, c-format
+msgid "<unset>"
+msgstr "<non impostato>"
+
+#: src/output.c:324
+#, c-format
+msgid "Updated %s: %s\n"
+msgstr "Aggiornato %s: %s\n"
+
+#: src/output.c:342
+#, c-format
+msgid "Updated wallpaper for %s: %s\n"
+msgstr "Sfondo di %s aggiornato: %s\n"
+
+#: src/output.c:345
+#, c-format
+msgid "Wallpaper for %s: %s\n"
+msgstr "Sfondo di %s: %s\n"
+
+#: src/output.c:374
+#, c-format
+msgid "Wallpaper state for %s:\n"
+msgstr "Stato dello sfondo di %s:\n"
+
+#: src/output.c:375
+#, c-format
+msgid "  Assignment: %s\n"
+msgstr "  Assegnazione: %s\n"
+
+#: src/output.c:377
+#, c-format
+msgid "  Image: %s\n"
+msgstr "  Immagine: %s\n"
+
+#: src/output.c:379
+#, c-format
+msgid "  Color: %s\n"
+msgstr "  Colore: %s\n"
+
+#: src/output.c:380
+#, c-format
+msgid "  Brightness reactivity: %s\n"
+msgstr "  Reattività della luminosità: %s\n"
+
+#: src/output.c:381
+#, c-format
+msgid "on"
+msgstr "attivo"
+
+#: src/output.c:381
+#, c-format
+msgid "off"
+msgstr "disattivato"
+
+#: src/output.c:382
+#, c-format
+msgid "  Effect gain: %.2f\n"
+msgstr "  Guadagno dell'effetto: %.2f\n"
+
+#: src/output.c:383 src/output.c:435
+#, c-format
+msgid "  Revision: %llu\n"
+msgstr "  Revisione: %llu\n"
+
+#: src/output.c:385 src/output.c:437
+#, c-format
+msgid "Update accepted."
+msgstr "Aggiornamento accettato."
+
+#: src/output.c:422
+#, c-format
+msgid "Visualizer settings:"
+msgstr "Impostazioni del visualizzatore:"
+
+#: src/output.c:423
+#, c-format
+msgid "  Enabled: %s\n"
+msgstr "  Attivato: %s\n"
+
+#: src/output.c:424
+#, c-format
+msgid "yes"
+msgstr "sì"
+
+#: src/output.c:424
+#, c-format
+msgid "no"
+msgstr "no"
+
+#: src/output.c:425
+#, c-format
+msgid "  Output: %s\n"
+msgstr "  Uscita: %s\n"
+
+#: src/output.c:426
+#, c-format
+msgid "default output"
+msgstr "uscita predefinita"
+
+#: src/output.c:427
+#, c-format
+msgid "  Source: %s\n"
+msgstr "  Sorgente: %s\n"
+
+#: src/output.c:429
+#, c-format
+msgid "  Source node: %s\n"
+msgstr "  Nodo sorgente: %s\n"
+
+#: src/output.c:430
+#, c-format
+msgid "  View: %s\n"
+msgstr "  Vista: %s\n"
+
+#: src/output.c:431
+#, c-format
+msgid "  Gain: %.2f\n"
+msgstr "  Guadagno: %.2f\n"
+
+#: src/output.c:432
+#, c-format
+msgid "  Accent color: %s\n"
+msgstr "  Colore di accento: %s\n"
+
+#: src/output.c:433
+#, c-format
+msgid "theme accent"
+msgstr "accento del tema"
+
+#: src/output.c:434
+#, c-format
+msgid "  Bar count: %u\n"
+msgstr "  Numero di barre: %u\n"
+
+#: src/output.c:459
+#, c-format
+msgid "Invalid setting or command argument."
+msgstr "Impostazione o argomento del comando non valido."
+
+#: src/output.c:462
+#, c-format
+msgid "Value exceeds the supported size."
+msgstr "Il valore supera la dimensione supportata."
+
+#: src/output.c:466
+#, c-format
+msgid "Settings service is unavailable."
+msgstr "Il servizio delle impostazioni non è disponibile."
+
+#: src/output.c:469
+#, c-format
+msgid "The request timed out."
+msgstr "La richiesta è scaduta."
+
+#: src/output.c:472
+#, c-format
+msgid "Permission denied."
+msgstr "Accesso negato."
+
+#: src/output.c:475
+#, c-format
+msgid "Settings storage failed."
+msgstr "Errore durante il salvataggio delle impostazioni."
+
+#: src/output.c:478
+#, c-format
+msgid "The settings changed during the operation; try again."
+msgstr "Le impostazioni sono cambiate durante l'operazione; riprova."
+
+#: src/output.c:480
+#, c-format
+msgid "Settings operation failed."
+msgstr "Operazione sulle impostazioni non riuscita."
+
+#: src/appearance.c:141
+#, c-format
+msgid ""
+"Appearance changed during the operation; review the current selection and "
+"try again."
+msgstr "L'aspetto è cambiato durante l'operazione; controlla la selezione corrente e riprova."
+
+#: src/appearance.c:143
+#, c-format
+msgid "Could not save appearance settings."
+msgstr "Impossibile salvare le impostazioni dell'aspetto."
+
+#: src/appearance.c:145
+#, c-format
+msgid "Appearance files could not be written."
+msgstr "Impossibile scrivere i file dell'aspetto."
+
+#: src/appearance.c:146
+#, c-format
+msgid "Could not apply the appearance."
+msgstr "Impossibile applicare l'aspetto."
+
+#: src/appearance.c:203 src/appearance.c:209
+#, c-format
+msgid "Could not load the wallpaper image."
+msgstr "Impossibile caricare l'immagine dello sfondo."
+
+#: src/appearance.c:226 src/appearance.c:231
+#, c-format
+msgid "Could not generate the appearance theme."
+msgstr "Impossibile generare il tema dell'aspetto."
+
+#: src/appearance.c:242
+#, c-format
+msgid "Could not identify the generated theme."
+msgstr "Impossibile identificare il tema generato."
+
+#: src/appearance.c:273
+#, c-format
+msgid "No output was supplied and no default output is configured."
+msgstr "Non è stata fornita alcuna uscita e non è configurata un'uscita predefinita."
+
+#: src/appearance_output.c:50
+#, c-format
+msgid "Theme bundle"
+msgstr "Bundle del tema"
+
+#: src/appearance_output.c:52
+#, c-format
+msgid "GTK theme"
+msgstr "Tema GTK"
+
+#: src/appearance_output.c:54
+#, c-format
+msgid "Terminal themes"
+msgstr "Temi del terminale"
+
+#: src/appearance_output.c:56
+#, c-format
+msgid "Terminal theme"
+msgstr "Tema del terminale"
+
+#: src/appearance_output.c:58
+#, c-format
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: src/appearance_output.c:60
+#, c-format
+msgid "Wallpaper"
+msgstr "Sfondo"
+
+#: src/appearance_output.c:61
+#, c-format
+msgid "Unknown target"
+msgstr "Destinazione sconosciuta"
+
+#: src/appearance_output.c:68
+#, c-format
+msgid "Not attempted"
+msgstr "Non tentato"
+
+#: src/appearance_output.c:70
+#, c-format
+msgid "Succeeded"
+msgstr "Riuscito"
+
+#: src/appearance_output.c:72
+#, c-format
+msgid "Failed"
+msgstr "Non riuscito"
+
+#: src/appearance_output.c:74
+#, c-format
+msgid "Not requested"
+msgstr "Non richiesto"
+
+#: src/appearance_output.c:75
+#, c-format
+msgid "Unknown status"
+msgstr "Stato sconosciuto"
+
+#: src/appearance_output.c:158
+#, c-format
+msgid "Appearance theme preview"
+msgstr "Anteprima del tema dell'aspetto"
+
+#: src/appearance_output.c:159
+#, c-format
+msgid "Theme ID"
+msgstr "ID del tema"
+
+#: src/appearance_output.c:160
+#, c-format
+msgid "Source"
+msgstr "Origine"
+
+#: src/appearance_output.c:162
+#, c-format
+msgid "Profile"
+msgstr "Profilo"
+
+#: src/appearance_output.c:164
+#, c-format
+msgid "Variant"
+msgstr "Variante"
+
+#: src/appearance_output.c:169
+#, c-format
+msgid "Primary color"
+msgstr "Colore principale"
+
+#: src/appearance_output.c:170
+#, c-format
+msgid "Semantic colors"
+msgstr "Colori semantici"
+
+#: src/appearance_output.c:218
+#, c-format
+msgid "Applied appearance"
+msgstr "Aspetto applicato"
+
+#: src/appearance_output.c:219
+#, c-format
+msgid "Appearance apply failed"
+msgstr "Applicazione dell'aspetto non riuscita"
+
+#: src/appearance_output.c:222
+#, c-format
+msgid "Output"
+msgstr "Uscita"
+
+#: src/appearance_output.c:245
+#, c-format
+msgid "Home"
+msgstr "Home"
+
+#: src/appearance_output.c:247
+#, c-format
+msgid "System"
+msgstr "Sistema"
+
+#: src/appearance_output.c:248
+#, c-format
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+#: src/appearance_output.c:275
+#, c-format
+msgid "No wallpapers were found."
+msgstr "Non è stato trovato alcuno sfondo."
+
+#: src/appearance_output.c:278
+#, c-format
+msgid "Available wallpapers: %zu\n"
+msgstr "Sfondi disponibili: %zu\n"
+
+#: src/appearance_wallpapers.c:9
+#, c-format
+msgid "Could not list available wallpapers."
+msgstr "Impossibile elencare gli sfondi disponibili."
+
+#: src/appearance_wallpapers.c:39
+#, c-format
+msgid "Not enough memory to list wallpapers."
+msgstr "Memoria insufficiente per elencare gli sfondi."
+
+#: src/storage.c:79
+#, c-format
+msgid "Invalid storage command argument."
+msgstr "Argomento del comando di archiviazione non valido."
+
+#: src/storage.c:82
+#, c-format
+msgid "Storage information is not ready yet."
+msgstr "Le informazioni sull'archiviazione non sono ancora pronte."
+
+#: src/storage.c:86 src/storage.c:456
+#, c-format
+msgid "Storage data is incomplete; no operation was started."
+msgstr "I dati di archiviazione sono incompleti; non è stata avviata alcuna operazione."
+
+#: src/storage.c:89 src/storage.c:459
+#, c-format
+msgid "The selected storage item changed; list storage and try again."
+msgstr "L'elemento di archiviazione selezionato è cambiato; elenca di nuovo gli elementi e riprova."
+
+#: src/storage.c:92 src/storage.c:471
+#, c-format
+msgid "The storage item is busy."
+msgstr "L'elemento di archiviazione è occupato."
+
+#: src/storage.c:95
+#, c-format
+msgid "The storage item was not found."
+msgstr "Elemento di archiviazione non trovato."
+
+#: src/storage.c:99 src/storage.c:453 src/network.c:165
+#, c-format
+msgid "Permission was denied."
+msgstr "Autorizzazione negata."
+
+#: src/storage.c:103
+#, c-format
+msgid "The storage service is unavailable."
+msgstr "Il servizio di archiviazione non è disponibile."
+
+#: src/storage.c:107 src/storage.c:486
+#, c-format
+msgid "The storage operation failed."
+msgstr "Operazione di archiviazione non riuscita."
+
+#: src/storage.c:114 src/storage.c:480
+#, c-format
+msgid "The operation outcome is unknown; refresh storage before retrying."
+msgstr "Esito dell'operazione sconosciuto; aggiorna l'elenco di archiviazione prima di riprovare."
+
+#: src/storage.c:128 src/storage.c:505 src/network.c:358
+#, c-format
+msgid "Operation ID"
+msgstr "ID operazione"
+
+#: src/storage.c:316
+#, c-format
+msgid "Storage revision"
+msgstr "Revisione dell'archiviazione"
+
+#: src/storage.c:317
+#, c-format
+msgid "partial"
+msgstr "parziale"
+
+#: src/storage.c:317
+#, c-format
+msgid "complete"
+msgstr "completo"
+
+#: src/storage.c:318
+#, c-format
+msgid "Volumes"
+msgstr "Volumi"
+
+#: src/storage.c:333
+#, c-format
+msgid "Unnamed volume"
+msgstr "Volume senza nome"
+
+#: src/storage.c:337
+#, c-format
+msgid "mounted"
+msgstr "montato"
+
+#: src/storage.c:337
+#, c-format
+msgid "not mounted"
+msgstr "non montato"
+
+#: src/storage.c:341
+#, c-format
+msgid "read-only"
+msgstr "sola lettura"
+
+#: src/storage.c:348
+#, c-format
+msgid "Mounts"
+msgstr "Montaggi"
+
+#: src/storage.c:364
+#, c-format
+msgid "network"
+msgstr "rete"
+
+#: src/storage.c:373
+#, c-format
+msgid "Warning: this snapshot is partial; storage operations are disabled."
+msgstr "Attenzione: questa istantanea è parziale; le operazioni di archiviazione sono disattivate."
+
+#: src/storage.c:462
+#, c-format
+msgid "This filesystem is not supported for mounting."
+msgstr "Questo file system non supporta il montaggio."
+
+#: src/storage.c:465
+#, c-format
+msgid "The volume is already mounted."
+msgstr "Il volume è già montato."
+
+#: src/storage.c:468
+#, c-format
+msgid "This mount is not managed by Plainroot."
+msgstr "Questo montaggio non è gestito da Plainroot."
+
+#: src/storage.c:474
+#, c-format
+msgid "The authorization service is unavailable."
+msgstr "Il servizio di autorizzazione non è disponibile."
+
+#: src/storage.c:477
+#, c-format
+msgid "The storage catalog failed."
+msgstr "Errore nel catalogo di archiviazione."
+
+#: src/storage.c:483
+#, c-format
+msgid "A mount location could not be created."
+msgstr "Impossibile creare una posizione di montaggio."
+
+#: src/storage.c:504
+#, c-format
+msgid "Storage operation completed successfully."
+msgstr "Operazione di archiviazione completata."
+
+#: src/storage.c:517
+#, c-format
+msgid "Storage IDs must be hexadecimal values printed by storage list."
+msgstr "Gli ID di archiviazione devono essere valori esadecimali mostrati da storage list."
+
+#: src/network.c:157
+#, c-format
+msgid "Invalid network command argument."
+msgstr "Argomento del comando di rete non valido."
+
+#: src/network.c:161
+#, c-format
+msgid "SFTP mounting requires sshfs and fusermount3."
+msgstr "Per montare SFTP sono necessari sshfs e fusermount3."
+
+#: src/network.c:170
+#, c-format
+msgid "The network service is unavailable."
+msgstr "Il servizio di rete non è disponibile."
+
+#: src/network.c:173
+#, c-format
+msgid "The network mount or operation was not found."
+msgstr "Il montaggio di rete o l'operazione non sono stati trovati."
+
+#: src/network.c:177
+#, c-format
+msgid "The network request could not be allocated."
+msgstr "Impossibile allocare la richiesta di rete."
+
+#: src/network.c:181
+#, c-format
+msgid "The network operation failed."
+msgstr "Operazione di rete non riuscita."
+
+#: src/network.c:233
+#, c-format
+msgid "Network mounts revision"
+msgstr "Revisione dei montaggi di rete"
+
+#: src/network.c:234
+#, c-format
+msgid "No managed network mounts."
+msgstr "Nessun montaggio di rete gestito."
+
+#: src/network.c:344
+#, c-format
+msgid "The operation outcome is unknown; list network mounts before retrying."
+msgstr "Esito dell'operazione sconosciuto; elenca i montaggi di rete prima di riprovare."
+
+#: src/network.c:501
+#, c-format
+msgid "Network operation"
+msgstr "Operazione di rete"
+
+#: src/network.c:503
+#, c-format
+msgid "SFTP connected."
+msgstr "Connessione SFTP stabilita."
+
+#: src/network.c:505
+#, c-format
+msgid "Mount path"
+msgstr "Percorso di montaggio"
+
+#: src/network.c:508
+#, c-format
+msgid "Network operation failed"
+msgstr "Operazione di rete non riuscita"
+
+#: src/network.c:570
+#, c-format
+msgid "Invalid network mount ID."
+msgstr "ID del montaggio di rete non valido."
+
+#, c-format
+#~ msgid "The storage request timed out."
+#~ msgstr "Zeitüberschreitung bei der Speicheranfrage."
+
+#, c-format
+#~ msgid "State"
+#~ msgstr "Status"
+
+#, c-format
+#~ msgid "Details"
+#~ msgstr "Details"
+
+msgid "Enable, disable, or query desktop widget edit mode."
+msgstr "Attiva, disattiva o interroga la modalità di modifica dei widget del desktop."
+
+msgid "Control desktop widget edit mode."
+msgstr "Controlla la modalità di modifica dei widget del desktop."
+
+msgid "Edit the position and size of widgets in the running desktop session."
+msgstr "Modifica la posizione e le dimensioni dei widget nella sessione desktop in esecuzione."
+
+msgid "The desktop widget host is unavailable."
+msgstr "L'host dei widget del desktop non è disponibile."
+
+msgid "Could not control desktop widget edit mode."
+msgstr "Impossibile controllare la modalità di modifica dei widget del desktop."
+
+msgid "Desktop widget edit mode is on."
+msgstr "La modalità di modifica dei widget del desktop è attiva."
+
+msgid "Desktop widget edit mode is off."
+msgstr "La modalità di modifica dei widget del desktop è disattivata."
+
+msgid "Show desktop widgets."
+msgstr "Mostra i widget del desktop."
+
+msgid "Hide desktop widgets."
+msgstr "Nascondi i widget del desktop."
+
+msgid "Hide all widgets and leave edit mode, keeping the saved layout."
+msgstr "Nascondi tutti i widget e disattiva la modalità di modifica, mantenendo il layout salvato."
+
+msgid "Show whether desktop widgets are enabled."
+msgstr "Mostra se i widget del desktop sono attivi."
+
+msgid "Could not change or read desktop widget visibility."
+msgstr "Impossibile modificare o leggere la visibilità dei widget del desktop."
+
+msgid "Desktop widgets are on."
+msgstr "I widget del desktop sono visibili."
+
+msgid "Desktop widgets are off."
+msgstr "I widget del desktop sono nascosti."
+
+msgid "Show all configured widgets using the saved layout."
+msgstr "Mostra tutti i widget configurati usando il layout salvato."
+
+msgid "Read visibility from the running widget host."
+msgstr "Leggi la visibilità dall'host dei widget in esecuzione."
+
+msgid "Notification summary."
+msgstr "Riepilogo della notifica."
+
+msgid "Optional notification body."
+msgstr "Corpo facoltativo della notifica."
+
+msgid "Notification ID."
+msgstr "ID della notifica."
+
+msgid "Set the application name."
+msgstr "Imposta il nome dell'applicazione."
+
+msgid "Set the desktop file ID used to look up the application icon."
+msgstr "Imposta l'ID del file desktop usato per trovare l'icona dell'applicazione."
+
+msgid "Set the notification icon."
+msgstr "Imposta l'icona della notifica."
+
+msgid "Set the notification urgency."
+msgstr "Imposta l'urgenza della notifica."
+
+msgid "Set the timeout in milliseconds."
+msgstr "Imposta la durata in millisecondi."
+
+msgid "Replace an active notification."
+msgstr "Sostituisci una notifica attiva."
+
+msgid "Print the notification ID."
+msgstr "Stampa l'ID della notifica."
+
+msgid "Send a desktop notification."
+msgstr "Invia una notifica desktop."
+
+msgid "Send a message through the session notification service."
+msgstr "Invia un messaggio tramite il servizio di notifica della sessione."
+
+msgid "Close a desktop notification."
+msgstr "Chiudi una notifica desktop."
+
+msgid "Dismiss a notification by its ID."
+msgstr "Ignora una notifica tramite il suo ID."
+
+msgid "Invalid notification arguments."
+msgstr "Argomenti della notifica non validi."
+
+msgid "The notification service is unavailable."
+msgstr "Il servizio di notifica non è disponibile."
+
+msgid "The notification request failed."
+msgstr "Richiesta di notifica non riuscita."
+
+#: src/commands.c:156
+msgid "Saved GitHub credential profile."
+msgstr "Profilo delle credenziali GitHub salvato."
+
+#: src/commands.c:307
+msgid "List recently updated GitHub repositories."
+msgstr "Elenca i repository GitHub aggiornati di recente."
+
+#: src/commands.c:308
+msgid "Show up to 30 repositories visible to the saved GitHub profile."
+msgstr "Mostra fino a 30 repository visibili al profilo GitHub salvato."
+
+#: src/auth.c:47
+msgid "The GitHub profile name is invalid."
+msgstr "Il nome del profilo GitHub non è valido."
+
+#: src/auth.c:50
+msgid "The GitHub profile has no saved credential."
+msgstr "Il profilo GitHub non ha credenziali salvate."
+
+#: src/auth.c:53
+msgid "Unlock the desktop keyring and try again."
+msgstr "Sblocca il portachiavi del desktop e riprova."
+
+#: src/auth.c:56
+msgid "The desktop keyring is unavailable."
+msgstr "Il portachiavi del desktop non è disponibile."
+
+#: src/auth.c:59
+msgid "More than one credential matches the GitHub profile."
+msgstr "Più credenziali corrispondono al profilo GitHub."
+
+#: src/auth.c:63
+msgid "GitHub denied access for the selected profile."
+msgstr "GitHub ha negato l'accesso al profilo selezionato."
+
+#: src/auth.c:65
+msgid "Could not list GitHub repositories."
+msgstr "Impossibile elencare i repository GitHub."
+
+#: src/commands.c:160
+msgid "Public client ID of a GitHub App."
+msgstr "ID pubblico client di un'app GitHub."
+
+#: src/commands.c:163
+msgid "Use a GitHub device sign-in profile."
+msgstr "Usa un profilo di accesso a GitHub con codice dispositivo."
+
+#: src/commands.c:318
+msgid "Sign in to GitHub using a device code."
+msgstr "Accedi a GitHub usando un codice dispositivo."
+
+#: src/commands.c:319
+msgid "Verify a GitHub account and save its authorization in the desktop keyring."
+msgstr "Verifica un account GitHub e salva l'autorizzazione nel portachiavi del desktop."
+
+#: src/auth.c:65
+msgid "Sign in to GitHub again for this profile."
+msgstr "Accedi di nuovo a GitHub per questo profilo."
+
+#: src/auth.c:68
+msgid "Another operation is using this GitHub profile. Try again."
+msgstr "Un'altra operazione sta usando questo profilo GitHub. Riprova."
+
+#: src/auth.c:126
+msgid "GitHub sign-in was denied."
+msgstr "Accesso a GitHub negato."
+
+#: src/auth.c:129
+msgid "The GitHub sign-in code expired. Start sign-in again."
+msgstr "Il codice di accesso a GitHub è scaduto. Avvia di nuovo l'accesso."
+
+#: src/auth.c:132
+msgid "The saved profile belongs to a different GitHub account or app."
+msgstr "Il profilo salvato appartiene a un altro account o a un'altra app GitHub."
+
+#: src/auth.c:141
+msgid "Could not complete GitHub sign-in."
+msgstr "Impossibile completare l'accesso a GitHub."
+
+#: src/auth.c:156
+msgid "The GitHub App client ID is invalid."
+msgstr "L'ID client dell'app GitHub non è valido."
+
+#: src/auth.c:162
+#, c-format
+msgid "Open %s in your browser and enter the code %s."
+msgstr "Apri %s nel browser e inserisci il codice %s."
+
+#: src/auth.c:200
+#, c-format
+msgid "Saved the GitHub profile %s for %s."
+msgstr "Profilo GitHub %s salvato per %s."
+
+#: src/commands.c:167
+msgid "Confirm local removal of the saved credential."
+msgstr "Conferma la rimozione locale delle credenziali salvate."
+
+#: src/commands.c:326
+msgid "Remove a saved GitHub credential."
+msgstr "Rimuovi credenziali GitHub salvate."
+
+#: src/commands.c:327
+msgid "Remove the selected GitHub credential from the desktop keyring."
+msgstr "Rimuovi dal portachiavi del desktop le credenziali GitHub selezionate."
+
+#: src/auth.c:226
+#, c-format
+msgid "Removed the local GitHub credential for %s."
+msgstr "Credenziali GitHub locali rimosse per %s."
+
+#: src/commands.c:322
+msgid "Inspect a saved GitHub profile."
+msgstr "Esamina un profilo GitHub salvato."
+
+#: src/commands.c:323
+msgid "Read the credential state and any verified account ID from the local keyring."
+msgstr "Leggi lo stato delle credenziali e l'eventuale ID dell'account verificato dal portachiavi locale."
+
+#: src/auth.c:100
+msgid "Could not inspect the GitHub profile."
+msgstr "Impossibile esaminare il profilo GitHub."
+
+#: src/auth.c:118
+#, c-format
+msgid "GitHub profile %s has a credential in the desktop keyring."
+msgstr "Il profilo GitHub %s ha credenziali nel portachiavi del desktop."
+
+#: src/auth.c:123
+#, c-format
+msgid "Verified GitHub account ID %s."
+msgstr "ID account GitHub verificato: %s."
+
+#: src/auth.c:60
+msgid "The desktop keyring needs confirmation."
+msgstr "È necessaria una conferma del portachiavi del desktop."
+
+#: src/auth.c:63
+msgid "The operation was canceled."
+msgstr "Operazione annullata."

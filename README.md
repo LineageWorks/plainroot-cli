@@ -71,7 +71,7 @@ remains open: storage needs an installed Storaged service and a disposable
 mount target, while network needs an installed Networkd service and a
 disposable SFTP endpoint.
 
-Localized text is provided in English, German, Russian, Arabic, and Hebrew.
+Localized text is provided in English, German, Italian, Russian, Arabic, and Hebrew.
 `just run-ctl` uses the workspace `locale` selection and staged build libraries.
 JSON success payloads retain schema version 1. Help and metadata have stable
 schema-versioned JSON forms, while errors keep machine-readable codes separate
